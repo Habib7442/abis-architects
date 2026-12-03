@@ -21,7 +21,7 @@ export const galleryCategories: GalleryCategory[] = [
 export type ProjectStatus = "completed" | "under-construction";
 export const statusLabel: Record<ProjectStatus, string> = {
   completed: "Completed",
-  "under-construction": "Under construction",
+  "under-construction": "In progress",
 };
 
 export type ProjectImage = Omit<RawImage, "watermark"> & {
@@ -109,7 +109,7 @@ function toProjectImage(img: RawImage): ProjectImage {
   const watermark = img.id in WATERMARK_OVERRIDES ? WATERMARK_OVERRIDES[img.id] : isRender ? img.watermark : null;
   // TODO(content): per-image alt text (what, where, status) once ABIS names each project.
   const kind = isRender ? "3D design" : status === "under-construction" ? "Site photo" : "Photo";
-  const alt = `${kind} of ${NOUN[category]}${status === "under-construction" ? " under construction" : ""} by The ABIS Architects${location ? ` in ${location}` : ""}`;
+  const alt = `${kind} of ${NOUN[category]}${status === "under-construction" ? " in progress" : ""} by The ABIS Architects${location ? ` in ${location}` : ""}`;
   return { ...img, category, location, status, watermark, alt };
 }
 

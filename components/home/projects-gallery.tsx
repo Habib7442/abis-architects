@@ -106,7 +106,11 @@ export function ProjectsGallery({
 
   return (
     <>
-      <div role="group" aria-label="Filter projects" className="mt-10 flex flex-wrap gap-2 lg:mt-14">
+      <div
+        role="group"
+        aria-label="Filter projects"
+        className="-mx-(--pad) mt-10 flex gap-2 overflow-x-auto px-(--pad) [scrollbar-width:none] lg:mx-0 lg:mt-14 lg:flex-wrap lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
+      >
         {tabs.map((t) => {
           const active = t.value === filter;
           return (
@@ -116,7 +120,7 @@ export function ProjectsGallery({
               aria-pressed={active}
               onClick={() => choose(t.value)}
               className={cn(
-                "inline-flex min-h-11 items-center rounded-full border px-5 text-base font-semibold transition-[background-color,border-color,color] duration-200 ease-arch motion-reduce:transition-none",
+                "inline-flex h-10 shrink-0 items-center rounded-full border px-[18px] font-sub text-sm font-bold whitespace-nowrap transition-[background-color,border-color,color] duration-200 ease-arch motion-reduce:transition-none",
                 active ? "border-white bg-white text-ink-fixed" : "border-white/35 text-white hover:border-white/70",
               )}
             >

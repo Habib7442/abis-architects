@@ -189,7 +189,7 @@ export const home = {
         built: {
           label: "On site",
           src: "/validation/grand-villa-built.webp",
-          alt: "The Grand Villa in Silchar on site, under construction, at sunset",
+          alt: "The Grand Villa in Silchar on site, in progress, at sunset",
         },
       },
       {

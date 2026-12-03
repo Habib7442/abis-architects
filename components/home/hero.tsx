@@ -223,7 +223,7 @@ export function Hero() {
  */
 function TrustBand() {
   return (
-    <section data-theme="dark" aria-label="Awards and location" className="border-t-0! bg-[#08090a] p-6 lg:hidden">
+    <section data-theme="dark" data-flow="keep" aria-label="Awards and location" className="border-t-0! bg-[#08090a] p-6 lg:hidden">
       <Reveal>
         <ul aria-label="Awards" className="reveal-item grid grid-cols-2" style={step(0)}>
           {site.awards.map((a, i) => (

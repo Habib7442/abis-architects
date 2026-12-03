@@ -8,12 +8,12 @@ import { WhatWeBuild } from "@/components/home/what-we-build";
 
 export default function Home() {
   return (
-    <main>
+    <main className="home-flow">
       <Hero />
       <ThumbnailMarquee />
+      <ProjectsShowcase />
       <FounderStats />
       <WhatWeBuild />
-      <ProjectsShowcase />
       <HowItWorks />
       <DesignVsReality />
     </main>

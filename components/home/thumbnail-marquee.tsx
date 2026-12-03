@@ -25,7 +25,7 @@ export function ThumbnailMarquee() {
   const [playing, setPlaying] = useState<OnScreenVideo | null>(null);
 
   return (
-    <section aria-labelledby="on-screen-title" className="bg-paper py-16 lg:py-24">
+    <section aria-labelledby="on-screen-title" data-flow-end="tight" className="bg-paper py-16 lg:py-24">
       <Reveal>
         <div className="mx-auto max-w-[1320px] px-(--pad)">
           <div>

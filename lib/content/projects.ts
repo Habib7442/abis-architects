@@ -28,7 +28,7 @@ export const projectCategories: ProjectCategory[] = ["Homes", "Commercial", "Rel
 
 export const projectStatusLabel: Record<ProjectStatus, string> = {
   completed: "Completed",
-  "under-construction": "Under construction",
+  "under-construction": "In progress",
 };
 
 export const projects: Project[] = [
@@ -82,7 +82,7 @@ export const projects: Project[] = [
       // TODO(content): confirm with ABIS that this photo is The Grand Villa; get the original
       // (this is 1670px wide, likely an Instagram export, DESIGN §8.2).
       src: "/projects/grand-villa.webp",
-      alt: "The Grand Villa in Silchar under construction: a white classical home with tall columns, at sunset",
+      alt: "The Grand Villa in Silchar, in progress: a white classical home with tall columns, at sunset",
       width: 1670,
       height: 940,
     },

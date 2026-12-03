@@ -697,29 +697,14 @@
   }
 }
 
-/* Gold social badges (components/site/gold-socials.tsx). Hover: lift 3px + scale 1.08, and a
-   soft gold glow fades in behind (a blurred layer, opacity only). Reduced motion: glow only. */
+/* Gold social badges (components/site/gold-socials.tsx): the image only, nothing layered on
+   top. Hover: lift 3px + scale 1.08. Reduced motion: no movement. */
 .gold-social {
-  position: relative;
   transition: transform 250ms var(--ease-arch);
-}
-.gold-social::before {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: 9999px;
-  background: radial-gradient(closest-side, rgb(207 165 72 / 0.5), transparent);
-  opacity: 0;
-  transition: opacity 250ms ease;
-  pointer-events: none;
 }
 .gold-social:hover,
 .gold-social:focus-visible {
   transform: translateY(-3px) scale(1.08);
-}
-.gold-social:hover::before,
-.gold-social:focus-visible::before {
-  opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
   .gold-social {
@@ -728,5 +713,40 @@
   .gold-social:hover,
   .gold-social:focus-visible {
     transform: none;
+  }
+}
+
+/* Home: every section sits on black, so neighbouring sections share one dark surface. Each
+   section below the hero gets ~80px top and bottom (64px on phones) instead of its own larger
+   padding, and the dark-band hairline between them is dropped, so there are no big black gaps
+   or divider lines. The mobile trust band keeps its own 24px. */
+.home-flow > section:not(:first-child):not([data-flow="keep"]) {
+  padding-block: 64px;
+}
+@media (min-width: 1024px) {
+  .home-flow > section:not(:first-child):not([data-flow="keep"]) {
+    padding-block: 80px;
+  }
+}
+.home-flow > section,
+:root[data-mode] .home-flow > section[data-theme] {
+  border-block: 0;
+}
+/* "On screen" (2nd) into "Our projects" (3rd): a shorter gap below the video row. */
+.home-flow > section:not(:first-child):not([data-flow="keep"])[data-flow-end="tight"] {
+  padding-bottom: 24px;
+}
+@media (min-width: 1024px) {
+  .home-flow > section:not(:first-child):not([data-flow="keep"])[data-flow-end="tight"] {
+    padding-bottom: 32px;
+  }
+}
+/* ...and a shorter top on "Our projects", so the two sections sit closer. */
+.home-flow > section:not(:first-child):not([data-flow="keep"])[data-flow-start="tight"] {
+  padding-top: 32px;
+}
+@media (min-width: 1024px) {
+  .home-flow > section:not(:first-child):not([data-flow="keep"])[data-flow-start="tight"] {
+    padding-top: 48px;
   }
 }

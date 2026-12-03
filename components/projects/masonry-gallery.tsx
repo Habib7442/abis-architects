@@ -68,7 +68,7 @@ export function MasonryGallery({
   images: ProjectImage[];
   /** Omit to hide the filter bar. */
   categories?: GalleryCategory[];
-  /** Status filter (All · Completed · Under construction); only images with a known status match. */
+  /** Status filter (All · Completed · In progress); only images with a known status match. */
   statuses?: ProjectStatus[];
   allLabel?: string;
   /** Omit to show every image. */
