@@ -479,6 +479,10 @@
 .hero-late {
   animation: fade-in 700ms var(--ease-arch) 1000ms both;
 }
+/* Mobile founder name card: fades in ~0.6s after the founder starts rising. */
+.hero-card-mobile {
+  animation: fade-in 700ms var(--ease-arch) 800ms both;
+}
 /* Gold text with a lighter band that passes once, 1.2s after load. The gradient is gold at
    both ends, so the text is plain gold before and after the sweep. */
 .hero-sweep {
@@ -579,6 +583,7 @@
   .hero-founder-in,
   .hero-item,
   .hero-late,
+  .hero-card-mobile,
   .hero-sweep,
   .hero-badge {
     animation: none;

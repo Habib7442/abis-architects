@@ -67,9 +67,12 @@ function categoryOf(img: RawImage): GalleryCategory {
   if (n === "09") return "Villas";
   if (["11", "12", "13", "25"].includes(n)) return "Commercial & Hotels";
   if (["14", "15", "19"].includes(n)) return "Religious & Institutional";
-  if (["16", "17", "20", "22", "24"].includes(n)) return "Interiors";
+  if (["16", "17", "20", "22", "24", "33"].includes(n)) return "Interiors";
+  if (["32-002", "32-003"].includes(img.id)) return "Religious & Institutional"; // lit mosque
+  // 32 "completed": finished projects sent by ABIS (WhatsApp, 26 Nov 2026).
   // 26/27 "hospitality-residential": the photos are homes under construction in Silchar.
-  // TODO(content): confirm these with ABIS (category and project).
+  // 31 "site-progress": in-progress site photos sent by ABIS (WhatsApp, 26 Nov 2026).
+  // TODO(content): confirm these with ABIS (category, project and location).
   return "Homes";
 }
 
@@ -78,6 +81,8 @@ function locationOf(img: RawImage): string | null {
   const n = img.folder.slice(0, 2);
   if (["12", "13", "19"].includes(n)) return "Silchar";
   if (n === "25") return "Hailakandi";
+  // The classical home on Ashram Road, Silchar, and its interiors (named in ABIS's own stories).
+  if (img.id === "32-001" || n === "33") return "Silchar";
   if (img.id === "26-104") return "Silchar"; // The Grand Villa
   // TODO(content): the other 26/27 construction sites are in Silchar, Hailakandi or Bhaga
   // (Silchar); ABIS to confirm which is where. Hidden until then.
@@ -87,8 +92,10 @@ function locationOf(img: RawImage): string | null {
 /** Status only where the photo shows it. */
 function statusOf(img: RawImage): ProjectStatus | null {
   const n = img.folder.slice(0, 2);
-  if (n === "26" || n === "27") return "under-construction"; // site photos of work in progress
+  if (img.id === "26-104") return "completed"; // The Grand Villa, finished
+  if (n === "26" || n === "27" || n === "31") return "under-construction"; // site photos of work in progress
   if (n === "19") return "completed"; // Masjid-e-Bilal, finished and in use
+  if (n === "32" || n === "33") return "completed"; // finished projects and interiors (ABIS, Nov 2026)
   if (["25-091", "25-092", "25-096"].includes(img.id)) return "completed"; // SP Office gate, built
   return null;
 }
@@ -161,11 +168,11 @@ export const flagships: Flagship[] = [
     name: "The Grand Villa",
     category: "Villas",
     location: "Silchar",
-    status: "under-construction",
+    status: "completed",
     services: ["Design", "Construction"], // both ABIS logos on the project's own post (26-103)
     description: [
       "A classical villa in Silchar with tall columns, a covered entrance and wide balconies.",
-      "We designed it in 3D first, and our own team is building it now.",
+      "We designed it in 3D first, then our own team built it.",
       // TODO(content): plot size, floors and completion date from ABIS.
     ],
     // Renders 09-037/09-038 match the photo's wide columned front; 09-039/09-040 show a
@@ -235,8 +242,10 @@ export const galleryImages: ProjectImage[] = allImages;
 
 export type BuildingItem = { image: ProjectImage; href?: string; title?: string };
 
-/** Real site photos of work in progress; The Grand Villa first, linking to its page. */
+/** Real site photos of work in progress, newest (31, Nov 2026) first. */
 export const currentlyBuilding: BuildingItem[] = [
-  { image: imageById("26-104"), href: "/projects/the-grand-villa", title: "The Grand Villa" },
-  ...allImages.filter((i) => i.status === "under-construction" && i.id !== "26-104").map((image) => ({ image })),
+  ...allImages
+    .filter((i) => i.status === "under-construction")
+    .sort((a, b) => Number(b.folder.startsWith("31")) - Number(a.folder.startsWith("31")))
+    .map((image) => ({ image })),
 ];

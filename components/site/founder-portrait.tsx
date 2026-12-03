@@ -39,17 +39,45 @@ function PortraitPhoto({ person, sizes }: { person: Person; sizes: string }) {
 }
 
 /**
- * Home page "About ABIS" portrait, with a name card overlapping its bottom-left corner.
- * Shows Biswajit Das, not Abhijit: Abhijit is already in the hero, so he isn't shown twice.
+ * Home page "About ABIS" portrait: Biswajit Das on a dark 4:5 panel (warm gold glow and a faint
+ * blueprint grid behind him), anchored to the bottom at 95% of the panel's height, with a glass
+ * name card (same style as the hero card) over the panel's bottom-left corner.
+ * Shows Biswajit, not Abhijit: Abhijit is already in the hero, so he isn't shown twice.
+ * TODO(content): confirm with ABIS that the name matches this photo.
  */
 export function FounderPortrait({ className, style }: { className?: string; style?: CSSProperties }) {
   const person = site.coFounder;
   return (
     <figure className={cn("relative mb-6 lg:mb-0", className)} style={style}>
-      <PortraitPhoto person={person} sizes="(min-width: 1080px) 40vw, 100vw" />
-      <figcaption className="absolute -bottom-6 left-4 rounded-sm border border-line bg-card px-5 py-3.5 shadow-[0_24px_60px_rgb(12_13_13/0.12)] lg:left-6">
-        <span className="block type-h3 text-base text-ink">Ar. {person.name}</span>
-        <span className="mt-0.5 block text-base text-slate">{person.role} · NIT Trichy</span>
+      <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-[#121416]">
+        {/* Faint blueprint grid (4%) */}
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.04)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.04)_1px,transparent_1px)] bg-size-[40px_40px]"
+        />
+        {/* Warm gold glow behind his head and shoulders */}
+        <div
+          aria-hidden
+          className="absolute top-[32%] left-1/2 aspect-square w-[95%] -translate-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(207_165_72/0.12),transparent)]"
+        />
+        {/* The person: bottom-anchored, 95% tall, centred (head ~8% below the top). The 2px dark
+            drop-shadow hides the cut-out's pale edge pixels; the bottom 12% fades into the panel. */}
+        <div className="absolute inset-x-0 bottom-0 h-[95%]">
+          <Image
+            src={person.photo}
+            alt={`Portrait of ${person.name}, ${person.role} of ${site.name}`}
+            fill
+            sizes="(min-width: 1080px) 40vw, 100vw"
+            className="object-contain object-bottom drop-shadow-[0_0_2px_#000] mask-[linear-gradient(to_bottom,black_88%,transparent_100%)]"
+          />
+        </div>
+      </div>
+      <figcaption className="absolute -bottom-6 left-4 rounded-sm border border-[rgb(207_165_72/0.35)] bg-[rgb(12_13_13/0.75)] px-3.5 py-2.5 shadow-[0_8px_24px_rgb(0_0_0/0.5)] backdrop-blur-[14px] lg:left-6">
+        <span className="flex items-center gap-2 font-sub text-sm leading-tight text-white">
+          <span aria-hidden className="h-px w-4 bg-gold" />
+          Ar. {person.name}
+        </span>
+        <span className="mt-1 block pl-6 text-xs leading-tight text-[#d4d8dc]">{person.role} · NIT Trichy</span>
       </figcaption>
     </figure>
   );

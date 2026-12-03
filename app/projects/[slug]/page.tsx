@@ -29,6 +29,13 @@ const c = projectsPage.detail;
 const container = "mx-auto max-w-[1320px] px-(--pad)";
 const item = (i: number) => ({ "--i": i }) as CSSProperties;
 
+/**
+ * The whole page depends on the slug, so there is no URL-independent shell to show first.
+ * Every slug is prerendered below, so the route blocks on a static file: opt out of the
+ * dev-only "URL data outside of Suspense" check instead of wrapping the page in Suspense.
+ */
+export const instant = false;
+
 /** Cache Components needs at least one param; all four flagship pages are prerendered. */
 export function generateStaticParams() {
   return flagships.map((f) => ({ slug: f.slug }));

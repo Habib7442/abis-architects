@@ -940,5 +940,185 @@ export const rawImages: RawImage[] = [
     "height": 1280,
     "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoMABAAA4BaJZgCdADhZWqvqFUAAP7JypB4YasDdyyf67msjR6BytKtmedwitzVMGCMfZbGVYClQOpVm4Jhuq3u7R1YqsXrfSZcorlppWJuyD8f3j0dOK9MAAA=",
     "watermark": "bl"
+  },
+  {
+    "id": "31-001",
+    "folder": "31-site-progress",
+    "src": "/projects/raw/31-site-progress/31-001.webp",
+    "width": 1200,
+    "height": 1600,
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoJAAwAA4BaJZQAAlINP3KAAP7I9NF8APW0uFsZmCL/M7MEcr8mkWcTnak63j3dFdDB6MzgUElYgAAA",
+    "watermark": null
+  },
+  {
+    "id": "31-002",
+    "folder": "31-site-progress",
+    "src": "/projects/raw/31-site-progress/31-002.webp",
+    "width": 1200,
+    "height": 1600,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAQAgCdASoJAAwAA4BaJZQCdAYt9uJZoCwwAPfNN88VRAPZ9CZZ1d1a4po6PPvPiVPzBssFIpOtGQTNpujZ8xKyvoigliXQVEDUAA==",
+    "watermark": null
+  },
+  {
+    "id": "31-003",
+    "folder": "31-site-progress",
+    "src": "/projects/raw/31-site-progress/31-003.webp",
+    "width": 1200,
+    "height": 1600,
+    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoJAAwAA4BaJaACdADZqczxoAAA/rQNv3bR56t1wu9264lKctQeJnzL+xAWOaCuX66UOOB5mrmpwxT+u4XEKGQ7xYAAAA==",
+    "watermark": null
+  },
+  {
+    "id": "31-004",
+    "folder": "31-site-progress",
+    "src": "/projects/raw/31-site-progress/31-004.webp",
+    "width": 1200,
+    "height": 1600,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoJAAwAA4BaJZgCdADZu8jgYAD94n5ReCX4v/6AP5qTR4WjpZ5JX6rYqSyyZT6/Q4AZz4BuJdqAZOeAY12Pdo7zlbIuVvGLDbdBAAAA",
+    "watermark": null
+  },
+  {
+    "id": "31-005",
+    "folder": "31-site-progress",
+    "src": "/projects/raw/31-site-progress/31-005.webp",
+    "width": 1200,
+    "height": 1600,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQAgCdASoJAAwAA4BaJYwCw7ELMS4foIQAAP7gzd/mFbIOWX6nVTUfC8BaKDlh4ZOeTP4h3Jre3CDZhhhLL5eyAAA=",
+    "watermark": null
+  },
+  {
+    "id": "31-006",
+    "folder": "31-site-progress",
+    "src": "/projects/raw/31-site-progress/31-006.webp",
+    "width": 1200,
+    "height": 1600,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoJAAwAA4BaJQBOgCHM4u4hAAD+lQdiBmsiRF4UhqRVvfvEifYFH4dOkqTSp7Aht89Nvq7qGiSCNPnLIYoNXpDi2sUJ5fZAAIEAAA==",
+    "watermark": null
+  },
+  {
+    "id": "31-007",
+    "folder": "31-site-progress",
+    "src": "/projects/raw/31-site-progress/31-007.webp",
+    "width": 1200,
+    "height": 1600,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoJAAwAA4BaJaACdAD5ZL3wAAD6nDrZr+6EJO5pxb1W0CH+g6R1IrVkEJH8HyuwNIdmc+7Zv/SXNuAKYBs2m3MwjaikQjbzBpfL+AAA",
+    "watermark": null
+  },
+  {
+    "id": "31-008",
+    "folder": "31-site-progress",
+    "src": "/projects/raw/31-site-progress/31-008.webp",
+    "width": 1120,
+    "height": 1600,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoIAAwAA4BaJYwCdAD0uMtQ5ogA/gedX6XVqpOm5A7C6O6gR7KWFpY3udmMn5OYkz+xbH8cnR2snG98l7BcxcDYQosiKoy9EAA=",
+    "watermark": null
+  },
+  {
+    "id": "31-009",
+    "folder": "31-site-progress",
+    "src": "/projects/raw/31-site-progress/31-009.webp",
+    "width": 1200,
+    "height": 1600,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoJAAwAA4BaJZgCsAEPyxc02X59gAD+9N7ENXeijK5JoZ/bV0fFWVj4e/Rhf7l5lqIP1ZVF0erbzUgPIEgEk9rhZEcIFv6QAAA=",
+    "watermark": null
+  },
+  {
+    "id": "31-010",
+    "folder": "31-site-progress",
+    "src": "/projects/raw/31-site-progress/31-010.webp",
+    "width": 1200,
+    "height": 1600,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAwAgCdASoJAAwAA4BaJQBOj+ACdwW4i30euAD+tdU+x7k+CeWZM2JowUEDDXRVl7/dVoX0zcXqkdW/NFijkkNwAAA=",
+    "watermark": null
+  },
+  {
+    "id": "32-001",
+    "folder": "32-completed",
+    "src": "/projects/raw/32-completed/32-001.webp",
+    "width": 1200,
+    "height": 1376,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoKAAwAA4BaJZQC7AD0ZG5dwDWQAP7Q/qjqNT3VdF96Q8kc4tdR7rmyhzHyCb+O/t9W73AtVpv1AAmwGmgAAA==",
+    "watermark": null
+  },
+  {
+    "id": "32-002",
+    "folder": "32-completed",
+    "src": "/projects/raw/32-completed/32-002.webp",
+    "width": 960,
+    "height": 1280,
+    "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAQCdASoJAAwAA4BaJYwCdAD0Zj7tEAAAyuE5m9I8BU+UrNmnQGm5l4oJsyhxUBXh4+s+ZgA=",
+    "watermark": null
+  },
+  {
+    "id": "32-003",
+    "folder": "32-completed",
+    "src": "/projects/raw/32-completed/32-003.webp",
+    "width": 960,
+    "height": 1280,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAwAgCdASoJAAwAA4BaJQBOkCYjG7iNTeRIAAD+H6XKplGXFtnpbgTSXhSPW8LQYG7dEXDAe65gm/8KT3FwAA==",
+    "watermark": null
+  },
+  {
+    "id": "32-004",
+    "folder": "32-completed",
+    "src": "/projects/raw/32-completed/32-004.webp",
+    "width": 1445,
+    "height": 1088,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoMAAkAA4BaJagCdGuAAkJu6AAAzZroxK3ROFAG0JuqxHTl5bxE8Bx4Fr+DEJUxPYyCmwgI3UetvNKn2WUL6WTMgAA=",
+    "watermark": null
+  },
+  {
+    "id": "32-005",
+    "folder": "32-completed",
+    "src": "/projects/raw/32-completed/32-005.webp",
+    "width": 1448,
+    "height": 1086,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoMAAkAA4BaJYwCdAEQg9h0+8YAAP70wGbww0PCF1ha7X7D6D5835olAa07EwQof3GdXCQ/icEa1KJZ3beG7wgA",
+    "watermark": null
+  },
+  {
+    "id": "32-006",
+    "folder": "32-completed",
+    "src": "/projects/raw/32-completed/32-006.webp",
+    "width": 1200,
+    "height": 1600,
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoJAAwAA4BaJQBOgCHgLTHgsLAA/tByp27Kj9F9QuxLib3ytdLcnmxkv77rPdvgzG0jQUUbRwAAAA==",
+    "watermark": null
+  },
+  {
+    "id": "32-007",
+    "folder": "32-completed",
+    "src": "/projects/raw/32-completed/32-007.webp",
+    "width": 1200,
+    "height": 1600,
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoJAAwAA4BaJYgCdAEegI5UkAD9mTtJCycWw/k9OHkRolVka3Z0SdSRHj/5U+yA8/71L4oNLeW9DgAA",
+    "watermark": null
+  },
+  {
+    "id": "33-001",
+    "folder": "33-interiors",
+    "src": "/projects/raw/33-interiors/33-001.webp",
+    "width": 960,
+    "height": 1280,
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoJAAwAA4BaJZQC7AD0pqNCQWAA/rImgeYiXAKxH2vsjvGceJwaU3jrvY/h00ho5gfjIp68I9L8b4N5wrxZVj8AAAA=",
+    "watermark": null
+  },
+  {
+    "id": "33-002",
+    "folder": "33-interiors",
+    "src": "/projects/raw/33-interiors/33-002.webp",
+    "width": 1200,
+    "height": 1600,
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoJAAwAA4BaJaACdAEKzRYoGHoAAP37LFtPdOa5G5G9Gh+mAmLEjy9oIpDMPd5HnuJdak5n/cQFgAAA",
+    "watermark": null
+  },
+  {
+    "id": "33-003",
+    "folder": "33-interiors",
+    "src": "/projects/raw/33-interiors/33-003.webp",
+    "width": 960,
+    "height": 1280,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoJAAwAA4BaJQBdgB5ND4AAAP7HK164ucF0g1vpXxGS/wL5NyyO1NZIwGuKVvseolgLRno/V6ywlL4AAAA=",
+    "watermark": null
   }
 ];

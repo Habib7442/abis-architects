@@ -25,11 +25,11 @@ export function FounderStats() {
                 {about.chip}
               </Chip>
               <p
-                className="reveal-item mt-6 max-w-[34ch] text-[clamp(20px,1.9vw,26px)] leading-[1.45] font-medium text-ink"
+                className="reveal-item mt-6 max-w-[560px] font-body text-lg leading-[1.5] font-medium text-ink lg:text-2xl"
                 style={item(2)}
               >
                 {about.leadBefore}{" "}
-                <em className="type-accent whitespace-nowrap">{about.leadAccent}</em>{" "}
+                <span className="font-semibold whitespace-nowrap text-gold">{about.leadAccent}</span>{" "}
                 {about.leadAfter}
               </p>
             </div>

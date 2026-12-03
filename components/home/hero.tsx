@@ -164,6 +164,15 @@ export function Hero() {
             <p className="font-sub text-sm leading-tight font-bold whitespace-nowrap text-white">Ar. {site.founder.name}</p>
             <p className="mt-1 text-xs leading-tight whitespace-nowrap text-[#a0a9b2]">Founder &amp; Architect · NIT Trichy</p>
           </div>
+          {/* Glass name card (mobile): 16px from the screen's left edge, level with his chest, above the bottom fade.
+              `left` is relative to this box (right-aligned in the hero), hence the calc. */}
+          <div className="hero-card-mobile absolute top-[50%] left-[calc(16px-100vw+var(--pad)+100%)] z-30 rounded-sm border border-[rgb(207_165_72/0.35)] bg-[rgb(12_13_13/0.75)] px-3.5 py-2.5 shadow-[0_8px_24px_rgb(0_0_0/0.5)] backdrop-blur-[14px] lg:hidden">
+            <p className="flex items-center gap-2 font-sub text-[13px] leading-tight whitespace-nowrap text-white">
+              <span aria-hidden className="h-px w-4 bg-gold" />
+              Ar. {site.founder.name}
+            </p>
+            <p className="mt-1 pl-6 text-[11px] leading-tight whitespace-nowrap text-[#d4d8dc]">{site.founder.role} · NIT Trichy</p>
+          </div>
         </div>
 
         {/* Satisfaction badge. Desktop: bottom-right, ~40px in, centred on the strip line (line is

@@ -73,8 +73,8 @@ export const site = {
   coFounder: {
     name: "Biswajit Das",
     role: "Founder & Architect",
-    // Studio cut-out (transparent background), from bd.png.
-    photo: "/team/co-founder.webp",
+    // Clean transparent cut-out (3:4), supplied 3 Dec 2026.
+    photo: "/team/biswajit-das-portrait.webp",
   },
 };
 

@@ -14,7 +14,7 @@ export type OnScreenVideo = {
 export const home = {
   about: {
     chip: "About ABIS",
-    // "one team" is set in gold Conthrax by the component.
+    // "one team" is set in gold Poppins 600 by the component.
     leadBefore: `Since ${site.foundedYear}, we've helped families and businesses go from an empty plot to a finished building, with`,
     leadAccent: "one team",
     leadAfter: "handling the design, the construction and the interiors.",
@@ -177,19 +177,15 @@ export const home = {
       {
         name: "The Grand Villa",
         location: "Silchar",
-        // TODO(content): need clean version of grand-villa-design.webp (09-039) without watermark;
-        // at 1.1 a corner of the logo still shows bottom-left.
-        // TODO(content): confirm with ABIS that this render (09-039) is The Grand Villa's design;
-        // its facade differs from the site photo (symmetrical front vs. a wide front).
+        // Design render cropped from ABIS's own "The Design / Final civil execution" post (29-113).
         design: {
-          src: "/validation/grand-villa-design.webp",
+          src: "/validation/grand-villa-3d.webp",
           alt: "3D render of The Grand Villa, Silchar: a white classical home with a columned portico",
-          crop: { position: "85% 50%", origin: "100% 0%" }, // watermark bottom-left
         },
         built: {
           label: "On site",
           src: "/validation/grand-villa-built.webp",
-          alt: "The Grand Villa in Silchar on site, in progress, at sunset",
+          alt: "The Grand Villa in Silchar, built to the 3D design",
         },
       },
       {
