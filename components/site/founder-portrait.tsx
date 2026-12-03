@@ -38,17 +38,18 @@ function PortraitPhoto({ person, sizes }: { person: Person; sizes: string }) {
   );
 }
 
-/** The founder's photo with a white name card overlapping its bottom-left corner (home page). */
+/**
+ * Home page "About ABIS" portrait, with a name card overlapping its bottom-left corner.
+ * Shows Biswajit Das, not Abhijit: Abhijit is already in the hero, so he isn't shown twice.
+ */
 export function FounderPortrait({ className, style }: { className?: string; style?: CSSProperties }) {
-  const person = site.founder;
+  const person = site.coFounder;
   return (
     <figure className={cn("relative mb-6 lg:mb-0", className)} style={style}>
       <PortraitPhoto person={person} sizes="(min-width: 1080px) 40vw, 100vw" />
       <figcaption className="absolute -bottom-6 left-4 rounded-sm border border-line bg-card px-5 py-3.5 shadow-[0_24px_60px_rgb(12_13_13/0.12)] lg:left-6">
-        <span className="block type-h3 text-base text-ink">
-          {person.name}
-        </span>
-        <span className="mt-0.5 block text-base text-slate">{person.role}</span>
+        <span className="block type-h3 text-base text-ink">Ar. {person.name}</span>
+        <span className="mt-0.5 block text-base text-slate">{person.role} · NIT Trichy</span>
       </figcaption>
     </figure>
   );

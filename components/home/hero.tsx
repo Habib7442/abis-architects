@@ -3,6 +3,8 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowRight, MapPin } from "lucide-react";
 import { HeroParallax } from "@/components/home/hero-parallax";
+import { Reveal } from "@/components/motion/reveal";
+import { Laurel } from "@/components/site/laurel";
 import { buttonVariants } from "@/components/ui/button";
 import { estimateHref, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -14,12 +16,6 @@ const step = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /** Frosted dark glass: card, stat pills, secondary button. */
 const glass = "border border-white/10 bg-black/40 backdrop-blur-[12px]";
-
-const stats = [
-  { value: `${site.yearsExperience}+`, label: "Years" },
-  { value: `${site.designsDelivered}+`, label: "Designs" },
-  { value: `${site.googleRating}`, label: "Google", star: true },
-];
 
 /**
  * Home hero (prompts/015): calm, cinematic, always dark (data-theme="dark").
@@ -45,10 +41,11 @@ export function Hero() {
   const { props: heroImg } = getImageProps({ ...common, src: "/hero/hero-dusk-mobile.webp", width: 941, height: 1672 });
 
   return (
+    <>
     <section
       data-theme="dark"
       aria-labelledby="hero-title"
-      className="relative isolate flex h-svh flex-col overflow-hidden bg-[#08090a] lg:h-auto lg:min-h-svh"
+      className="relative isolate flex h-svh flex-col overflow-hidden bg-[#08090a] max-lg:border-b-0! lg:h-auto lg:min-h-svh"
     >
       {/* Background: fades in from black, then a slow one-off zoom */}
       <HeroParallax className="absolute inset-x-0 top-0 -bottom-6 -z-30">
@@ -142,13 +139,13 @@ export function Hero() {
           </div>
 
           {/* Stat pills (desktop; mobile has a vertical stack next to the founder) */}
-          <StatPills className="hero-item mt-10 hidden gap-2 text-[13px] lg:flex" style={step(4)} />
+          <Awards className="hero-item mt-10 hidden lg:flex" style={step(4)} />
         </div>
       </div>
 
       {/* Founder: mobile in flow under the text; desktop bottom-right, above the strip */}
       <div className="pointer-events-none relative z-20 mx-auto mt-3 flex min-h-0 w-full max-w-[1320px] flex-1 items-end justify-end px-(--pad) lg:absolute lg:flex-none lg:items-stretch lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-[84%] lg:pb-0 lg:pr-[calc(var(--pad)+64px)]">
-        <div className="hero-founder-in relative aspect-[2/3] h-full max-h-[56svh] max-w-[88vw] lg:max-h-none lg:max-w-[44vw]">
+        <div className="hero-founder-in relative aspect-[2/3] h-full max-h-[58svh] max-w-[88vw] lg:max-h-none lg:max-w-[44vw]">
           {/* Warm gold glow, ~600px */}
           <div
             aria-hidden
@@ -163,7 +160,7 @@ export function Hero() {
             className="object-contain object-bottom drop-shadow-[0_0_28px_rgb(8_9_10/0.75)]"
           />
           {/* Glass name card by his elbow (desktop) */}
-          <div className={cn(glass, "hero-late absolute top-[74%] left-[8%] hidden -translate-x-full rounded-sm px-4 py-3 lg:block")}>
+          <div className={cn(glass, "hero-late absolute top-[71%] left-[34%] hidden -translate-x-full rounded-sm px-4 py-3 lg:block")}>
             <p className="font-sub text-sm leading-tight font-bold whitespace-nowrap text-white">Ar. {site.founder.name}</p>
             <p className="mt-1 text-xs leading-tight whitespace-nowrap text-[#a0a9b2]">Founder &amp; Architect · NIT Trichy</p>
           </div>
@@ -178,30 +175,23 @@ export function Hero() {
 
       </div>
 
-      {/* Mobile: dark fade over the founder's legs so the strip text sits on a dark area.
-          Starts ~70px above the cities line, ends at #08090A 95%. Under the strip text, over him. */}
+      {/* Mobile: his legs fade into the dark, ending in solid #08090A so the trust band below
+          joins the hero with no visible line (the dark-band hairline is off on this edge, both
+          sides). Nothing sits on top of him on mobile. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[25] h-[154px] bg-[linear-gradient(to_bottom,transparent_0%,rgb(8_9_10/0.95)_55%,rgb(8_9_10/0.95)_100%)] lg:hidden"
+        className="pointer-events-none absolute inset-x-0 -bottom-px z-[25] h-[130px] bg-[linear-gradient(to_bottom,transparent,#08090a_70%)] lg:hidden"
       />
 
-      {/* Mobile: stat pills (vertical) and the badge, bottom-left beside the founder, above the fade */}
-      <div className="absolute bottom-[92px] left-(--pad) z-30 flex flex-col items-start gap-1.5 lg:hidden">
-        <StatPills compact className="hero-item flex-col items-start gap-1.5 text-xs" style={step(4)} />
-        <div className="hero-badge relative mt-2 size-[72px]">
-          <Badge sizes="72px" />
-        </div>
-      </div>
-
       {/* Bottom strip line: its own layer under the founder (he stands in front of it) */}
-      <div aria-hidden className="hero-late pointer-events-none absolute inset-x-0 bottom-0 z-10 lg:bottom-8">
+      <div aria-hidden className="hero-late pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden lg:bottom-8 lg:block">
         <div className="mx-auto max-w-[1320px] px-(--pad)">
           <div className="h-[84px] border-t border-white/10 lg:h-14" />
         </div>
       </div>
 
       {/* Bottom strip text: above the founder, so he never hides the cities or address */}
-      <div className="hero-late absolute inset-x-0 bottom-0 z-30 w-full lg:bottom-8">
+      <div className="hero-late absolute inset-x-0 bottom-0 z-30 hidden w-full lg:bottom-8 lg:block">
         <div className="mx-auto max-w-[1320px] px-(--pad)">
           <div className="flex h-[84px] flex-col items-center justify-center gap-0.5 pt-1 text-center lg:h-14 lg:flex-row lg:justify-start lg:gap-10 lg:pt-0 lg:text-left">
             <p className="font-sub text-[10px] font-bold tracking-[0.08em] whitespace-nowrap text-[#a0a9b2] uppercase min-[380px]:text-[11px] lg:text-xs lg:tracking-[0.12em]">
@@ -222,24 +212,68 @@ export function Hero() {
         </div>
       </div>
     </section>
+    <TrustBand />
+    </>
   );
 }
 
-/** Glass stat pills; the layout (row or column) comes from `className`. */
-function StatPills({ className, style, compact }: { className?: string; style?: CSSProperties; compact?: boolean }) {
-  // Compact (mobile): Years and Designs only.
-  const items = compact ? stats.filter((s) => !s.star) : stats;
+/**
+ * Mobile only: the trust band right under the hero (awards, badge, cities, address), so nothing
+ * sits on the founder. Same #08090A as the hero's bottom edge, so the two read as one block.
+ */
+function TrustBand() {
   return (
-    <ul style={style} aria-label="ABIS in numbers" className={cn("flex", className)}>
-      {items.map((s) => (
-        <li key={s.label} className={cn(glass, "flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 leading-none text-[#c9ced3] lg:px-4 lg:py-2")}>
-          {s.star && (
-            <span aria-hidden className="text-gold">
-              ★
-            </span>
-          )}
-          <span className="font-semibold text-white">{s.value}</span>
-          {s.label}
+    <section data-theme="dark" aria-label="Awards and location" className="border-t-0! bg-[#08090a] p-6 lg:hidden">
+      <Reveal>
+        <ul aria-label="Awards" className="reveal-item grid grid-cols-2" style={step(0)}>
+          {site.awards.map((a, i) => (
+            <li key={a.title} className={cn("flex flex-col items-center px-3 text-center", i > 0 && "border-l border-white/12")}>
+              <Laurel className="h-[30px] w-[26px] text-gold" />
+              <span className="mt-2 font-sub text-xs font-bold tracking-[0.04em] text-white">{a.title}</span>
+              <span className="mt-1 text-[11px] leading-snug text-[#a3a8a4]">{a.sub}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="reveal-item mt-6 flex items-center justify-center gap-3" style={step(1)}>
+          <div className="relative size-16 shrink-0">
+            <Badge sizes="64px" decorative />
+          </div>
+          <p className="text-[11px] text-[#a3a8a4]">100% satisfaction guarantee</p>
+        </div>
+
+        <div className="reveal-item mt-6 flex flex-col items-center gap-1 border-t border-white/10 pt-5 text-center" style={step(2)}>
+          <p className="font-sub text-[10px] font-bold tracking-[0.08em] whitespace-nowrap text-[#a0a9b2] uppercase min-[380px]:text-[11px]">
+            Bengaluru <span aria-hidden className="mx-1 text-gold">&bull;</span> Northeast{" "}
+            <span aria-hidden className="mx-1 text-gold">&bull;</span> Silchar
+          </p>
+          <a
+            href={site.directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 rounded-sm text-xs text-[#a0a9b2] transition-colors hover:text-white"
+          >
+            <MapPin aria-hidden strokeWidth={1.5} className="size-4 shrink-0 text-gold" />
+            Sonai Road, Opp. Kia Showroom, Silchar
+            <span className="sr-only">(opens Google Maps in a new tab)</span>
+          </a>
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
+/** Desktop hero awards: gold laurel + title + sub line, no box, divider between them. */
+function Awards({ className, style }: { className?: string; style?: CSSProperties }) {
+  return (
+    <ul style={style} aria-label="Awards" className={cn("flex", className)}>
+      {site.awards.map((a, i) => (
+        <li key={a.title} className={cn("flex items-center gap-3 px-3.5 first:pl-0", i > 0 && "border-l border-white/12")}>
+          <Laurel className="h-[30px] w-[26px] shrink-0 text-gold" />
+          <span>
+            <span className="block font-sub text-[13px] font-bold tracking-[0.04em] whitespace-nowrap text-white">{a.title}</span>
+            <span className="mt-0.5 block text-xs whitespace-nowrap text-[#a3a8a4]">{a.sub}</span>
+          </span>
         </li>
       ))}
     </ul>
@@ -247,13 +281,13 @@ function StatPills({ className, style, compact }: { className?: string; style?: 
 }
 
 /** 100% satisfaction guarantee badge with a soft gold glow behind it. */
-function Badge({ sizes }: { sizes: string }) {
+function Badge({ sizes, decorative }: { sizes: string; decorative?: boolean }) {
   return (
     <>
       <div aria-hidden className="absolute -inset-1/4 rounded-full bg-[radial-gradient(closest-side,rgb(207_165_72/0.3),transparent)]" />
       <Image
         src="/badges/satisfaction-guarantee.webp"
-        alt="100% satisfaction guarantee"
+        alt={decorative ? "" : "100% satisfaction guarantee"}
         width={440}
         height={440}
         sizes={sizes}

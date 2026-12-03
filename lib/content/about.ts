@@ -66,7 +66,19 @@ export const about = {
         title: `${site.designsDelivered}+ designs, ${site.projectsBuilt}+ built`,
         text: "Every one designed in-house by our own team.",
       },
+      {
+        year: "2026",
+        title: "Two national awards",
+        text: `${site.awards[0].title} (${site.awards[0].sub}) and ${site.awards[1].title} (${site.awards[1].sub}).`,
+      },
     ],
+  },
+
+  awards: {
+    chip: "Awards & recognition",
+    title: "Recognised for our work",
+    // TODO(content): award photos / certificates from ABIS; show them on these cards when they arrive.
+    items: site.awards,
   },
 
   mission: {

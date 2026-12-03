@@ -4,9 +4,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { ArrowUpRight, BadgeCheck, Compass, House, ShieldCheck, Target } from "lucide-react";
+import { ArrowUpRight, Award, BadgeCheck, Compass, House, ShieldCheck, Target } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { FoundersPair } from "@/components/site/founder-portrait";
+import { Laurel } from "@/components/site/laurel";
 import { StatsRow } from "@/components/site/stats-row";
 import { Chip, Eyebrow } from "@/components/ui/chip";
 import { about } from "@/lib/content/about";
@@ -168,13 +169,13 @@ function AboutVision() {
           <h3 className="reveal-item type-chip text-mist" style={item(6)}>
             {vision.journeyTitle}
           </h3>
-          <ol className="relative mt-8 grid gap-10 lg:mt-10 lg:grid-cols-3 lg:gap-8">
+          <ol className="relative mt-8 grid gap-10 lg:mt-10 lg:grid-cols-4 lg:gap-8">
             <span
               aria-hidden
               className="absolute top-2 bottom-2 left-[5px] w-px bg-gold/40 lg:top-[5px] lg:right-0 lg:bottom-auto lg:left-0 lg:h-px lg:w-auto"
             />
             {vision.journey.map((step, i) => (
-              <li key={step.year} className="reveal-item relative pl-9 lg:pt-10 lg:pl-0" style={item(7 + i)}>
+              <li key={`${step.year}-${i}`} className="reveal-item relative pl-9 lg:pt-10 lg:pl-0" style={item(7 + i)}>
                 <span aria-hidden className="absolute top-1.5 left-0 size-3 rounded-full bg-gold ring-4 ring-ink-fixed lg:top-0" />
                 <p className="type-stat text-[clamp(26px,2.3vw,34px)] text-gold">
                   {step.year}
@@ -190,7 +191,36 @@ function AboutVision() {
   );
 }
 
-/* ------------------------------------------------------------------ 4. Mission (paper) */
+/* ------------------------------------------------------------------ 4. Awards (concrete) */
+function AboutAwards() {
+  const { awards } = about;
+  return (
+    <section aria-labelledby="about-awards-title" className="bg-concrete py-16 lg:py-20">
+      <Reveal className={container}>
+        <Chip icon={<Award aria-hidden strokeWidth={1.5} />} className="reveal-item" style={item(0)}>
+          {awards.chip}
+        </Chip>
+        <h2 id="about-awards-title" className={cn("type-h2-sm", "reveal-item mt-6 text-ink")} style={item(1)}>
+          {awards.title}
+        </h2>
+        {/* TODO(content): add each award's photo or certificate here when ABIS sends them. */}
+        <ul className="mt-8 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 lg:mt-10">
+          {awards.items.map((a, i) => (
+            <li key={a.title} className="reveal-item flex items-center gap-5 bg-paper p-6 lg:p-8" style={item(2 + i)}>
+              <Laurel className="h-11 w-[38px] shrink-0 text-accent-gold" />
+              <div>
+                <p className="type-h3 text-[clamp(17px,1.4vw,19px)] text-ink">{a.title}</p>
+                <p className="mt-1 text-base leading-[1.5] text-slate">{a.sub}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ 5. Mission (paper) */
 function AboutMission() {
   const { mission } = about;
   return (
@@ -262,6 +292,7 @@ export default function AboutPage() {
       <AboutHero />
       <AboutFounders />
       <AboutVision />
+      <AboutAwards />
       <AboutMission />
       {/* Closing CTA: the site-wide band in the layout (components/site/site-cta.tsx). */}
     </main>
