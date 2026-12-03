@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check, CircleCheck } from "lucide-react";
+import { Field, fieldError, fieldInput, fieldLabel, fieldSelect, PhonePrefix } from "@/components/forms/fields";
 import { buttonVariants } from "@/components/ui/button";
 import { estimate } from "@/lib/content/estimate";
 import { cn } from "@/lib/utils";
+import { isIndianMobile, toPhoneDigits } from "@/lib/validation";
 
 const { steps, errors } = estimate;
 const TOTAL = 5;
@@ -52,7 +54,7 @@ function validate(step: number, a: Answers): Errors {
   if (step === 4 && !a.start) e.start = errors.choose;
   if (step === 5) {
     if (!a.name.trim()) e.name = errors.name;
-    if (!/^[6-9]\d{9}$/.test(a.phone)) e.phone = errors.phone;
+    if (!isIndianMobile(a.phone)) e.phone = errors.phone;
     if (!a.consent) e.consent = errors.consent;
   }
   return e;
@@ -74,12 +76,9 @@ function buildMessage(a: Answers) {
   return `Hi ABIS, I'd like a free estimate.\n\n${lines.filter(Boolean).join("\n")}`;
 }
 
-/* ------------------------------------------------------------------ Shared styles */
-
-const label = "block font-sub text-[13px] font-bold tracking-[0.04em] text-white";
-const input =
-  "h-12 w-full rounded-sm border border-white/15 bg-black/40 px-4 text-base text-white placeholder:text-[#8a9096] outline-none transition-colors focus:border-gold aria-invalid:border-[#f87171]";
-const errorText = "mt-2 text-sm text-[#f87171]";
+const label = fieldLabel;
+const input = fieldInput;
+const errorText = fieldError;
 
 /**
  * /estimate enquiry: 5 steps, one at a time, then "Send on WhatsApp" opens wa.me with the
@@ -252,7 +251,7 @@ export function EstimateForm() {
                   />
                   <select
                     aria-label="Plot size unit"
-                    className={cn(input, "w-32 shrink-0 appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22none%22 stroke=%22%23cfa548%22 stroke-width=%221.5%22><path d=%22m4 6 4 4 4-4%22/></svg>')] bg-position-[right_12px_center] bg-no-repeat pr-9")}
+                    className={cn(input, fieldSelect, "w-32 shrink-0")}
                     value={a.unit}
                     onChange={(e) => set("unit", e.target.value)}
                   >
@@ -318,9 +317,7 @@ export function EstimateForm() {
               </Field>
               <Field id={`${id}-phone`} labelText={steps.details.phone.label} error={err.phone}>
                 <div className="flex">
-                  <span className="flex h-12 items-center rounded-l-sm border border-r-0 border-white/15 bg-white/[0.06] px-3.5 text-base text-[#c9ced3]">
-                    +91
-                  </span>
+                  <PhonePrefix />
                   <input
                     id={`${id}-phone`}
                     data-field="phone"
@@ -329,7 +326,7 @@ export function EstimateForm() {
                     inputMode="numeric"
                     maxLength={10}
                     value={a.phone}
-                    onChange={(e) => set("phone", e.target.value.replace(/\D/g, "").slice(0, 10))}
+                    onChange={(e) => set("phone", toPhoneDigits(e.target.value))}
                     autoComplete="tel-national"
                     aria-invalid={!!err.phone || undefined}
                     aria-describedby={err.phone ? `${id}-phone-err` : undefined}
@@ -410,22 +407,6 @@ function StepTitle({ children, headingRef }: { children: ReactNode; headingRef: 
         {children}
       </h2>
     </legend>
-  );
-}
-
-function Field({ id, labelText, error, children }: { id: string; labelText: string; error?: string; children: ReactNode }) {
-  return (
-    <div>
-      <label htmlFor={id} className={label}>
-        {labelText}
-      </label>
-      <div className="mt-2">{children}</div>
-      {error && (
-        <p id={`${id}-err`} className={errorText}>
-          {error}
-        </p>
-      )}
-    </div>
   );
 }
 

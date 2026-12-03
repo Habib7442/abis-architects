@@ -6,7 +6,8 @@ import { cn } from "@/lib/utils";
  * Header lockup: the client's gold "abis" monogram (raster, from abis_construction_logo_square.webp)
  * with the name set as live text beside it. At header size the logo's own 3D wordmark is only
  * ~7px tall and smudges on 1× screens, so the name is typeset in ink instead: sharp at any DPI.
- * The full raster lockup (/brand/abis-logo.webp) is for larger uses (footer, OG image, PDFs).
+ * Used in the header and the footer. The full raster lockup (/brand/abis-logo.webp) is for the
+ * JSON-LD logo, OG image and PDFs.
  */
 export function Logo({ className }: { className?: string }) {
   return (

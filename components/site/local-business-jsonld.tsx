@@ -13,6 +13,16 @@ export function LocalBusinessJsonLd() {
     image: new URL("/projects/raw/10-contemporary-tropical-homes/10-044.webp", siteUrl).toString(),
     telephone: "+919051633891",
     email: site.email,
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        telephone: "+919051633891",
+        email: site.email,
+        areaServed: "IN",
+        hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: site.hours.days, opens: site.hours.opens, closes: site.hours.closes },
+      },
+    ],
     foundingDate: String(site.foundedYear),
     address: {
       "@type": "PostalAddress",

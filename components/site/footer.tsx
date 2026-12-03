@@ -1,11 +1,11 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
-import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { BackToTop } from "@/components/site/back-to-top";
+import { Logo } from "@/components/site/logo";
 import { GoldSocials } from "@/components/site/gold-socials";
 import { estimateHref, site } from "@/lib/site";
 
@@ -47,9 +47,8 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-[1320px] gap-12 px-(--pad) pt-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:gap-10 lg:pt-20">
         {/* 1. Brand */}
         <div className="max-w-[36ch]">
-          <Link href="/" aria-label={`${site.name}, home`} className="inline-block rounded-sm">
-            <Image src="/brand/abis-logo.webp" alt="" width={698} height={240} sizes="160px" className="h-12 w-auto" />
-          </Link>
+          {/* Same lockup as the header, so the brand reads the same everywhere. */}
+          <Logo />
           <p className="mt-6 text-base leading-[1.6] text-white/85">
             Architects and builders from Silchar. Design, construction and interiors by one team, since {site.foundedYear}.
           </p>

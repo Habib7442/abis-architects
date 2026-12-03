@@ -33,6 +33,10 @@ export const site = {
   hoursDisplay: "Mon to Sat, 10:00 AM to 7:00 PM",
   hours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "19:00" },
   directionsUrl: "https://www.google.com/maps/search/?api=1&query=The+ABIS+Architects+Silchar",
+  // Keyless Google Maps embed for /contact. TODO(content): swap for the Business Profile "Share > Embed" URL.
+  // `iwloc=` (empty) hides the big place info box, so only the pin shows.
+  mapEmbedUrl:
+    "https://maps.google.com/maps?q=The%20ABIS%20Architects%2C%20Sonai%20Road%2C%20Kanakpur%2C%20Silchar&z=16&iwloc=&output=embed",
   // TODO(content): exact coordinates of the office for LocalBusiness geo (omitted until known).
   geo: null as { latitude: number; longitude: number } | null,
   socials: {
