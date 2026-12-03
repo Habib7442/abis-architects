@@ -75,8 +75,8 @@ export function Hero() {
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(8_9_10/0.9)_0%,transparent_45%)] lg:hidden" />
         {/* Bottom 30% */}
         <div className="absolute inset-x-0 bottom-0 h-[30%] bg-[linear-gradient(to_top,rgb(8_9_10/0.9),transparent)]" />
-        {/* Blueprint grid: 80px, white at 4%, left side only, fading toward the centre */}
-        <div className="absolute inset-y-0 left-0 w-full bg-[linear-gradient(rgb(255_255_255/0.04)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.04)_1px,transparent_1px)] bg-size-[80px_80px] mask-[linear-gradient(to_right,black_0%,black_20%,transparent_50%)]" />
+        {/* Blueprint grid: 80px, white at 4%, left side only, fading toward the centre. Desktop only. */}
+        <div className="absolute inset-y-0 left-0 hidden w-full bg-[linear-gradient(rgb(255_255_255/0.04)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.04)_1px,transparent_1px)] bg-size-[80px_80px] mask-[linear-gradient(to_right,black_0%,black_20%,transparent_50%)] lg:block" />
       </div>
 
       {/* Text */}
