@@ -49,13 +49,13 @@ export const site = {
   architectLicences: ["CA/2015/66899", "CA/2019/107263"],
   founder: {
     name: "Abhijit Das",
-    role: "Co-founder & Architect",
+    role: "Founder & Architect",
     // Clean transparent cut-out (2:3), supplied 3 Dec 2026.
     photo: "/team/founder-portrait.webp",
   },
   coFounder: {
     name: "Biswajit Das",
-    role: "Co-founder & Architect",
+    role: "Founder & Architect",
     // Studio cut-out (transparent background), from bd.png.
     photo: "/team/co-founder.webp",
   },

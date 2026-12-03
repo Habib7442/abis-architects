@@ -48,7 +48,7 @@ export const about = {
       src: "/about/vision-poster.webp",
       width: 1672,
       height: 941,
-      alt: "Abhijit Das, co-founder of The ABIS Architects, standing in front of a modern three-storey home at dusk. Poster text: Where Vision Becomes Reality. Designing spaces, creating legacies. Crafting timeless spaces with purpose.",
+      alt: "Abhijit Das, founder of The ABIS Architects, standing in front of a modern three-storey home at dusk. Poster text: Where Vision Becomes Reality. Designing spaces, creating legacies. Crafting timeless spaces with purpose.",
     },
     statement:
       "We want ABIS to be the name families in the Northeast trust with their home. Not just for how it looks, but for how well it's built.",
