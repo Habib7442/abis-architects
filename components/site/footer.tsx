@@ -54,7 +54,8 @@ export function SiteFooter() {
             Architects and builders from Silchar. Design, construction and interiors by one team, since {site.foundedYear}.
           </p>
           <p className="mt-3 text-base text-mist">A venture by alumni of NIT Trichy and IIT Bombay.</p>
-          <GoldSocials linkedin sizeClass="size-9" sizes="36px" className="mt-6" />
+          {/* TODO(content): add LinkedIn back once there is a gold badge matching the others. */}
+          <GoldSocials sizeClass="size-9" sizes="36px" className="mt-6" />
         </div>
 
         {/* 2. Services */}

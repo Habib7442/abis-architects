@@ -58,6 +58,7 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
       url: `/projects/${p.slug}`,
       images: [{ url: cover.src, width: cover.width, height: cover.height, alt: cover.alt }],
     },
+    twitter: { card: "summary_large_image", title, description, images: [cover.src] },
   };
 }
 

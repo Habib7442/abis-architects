@@ -11,12 +11,14 @@ import { Laurel } from "@/components/site/laurel";
 import { StatsRow } from "@/components/site/stats-row";
 import { Chip, Eyebrow } from "@/components/ui/chip";
 import { about } from "@/lib/content/about";
-import { estimateHref } from "@/lib/site";
+import { estimateHref, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: about.meta.title,
   description: about.meta.description,
+  alternates: { canonical: "/about" },
+  openGraph: { title: about.meta.title, description: about.meta.description, url: "/about", images: [site.ogImage] },
 };
 
 const item = (i: number) => ({ "--i": i }) as CSSProperties;

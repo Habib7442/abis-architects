@@ -40,9 +40,14 @@ export const site = {
     facebook: "https://www.facebook.com/abisarchitects",
     linkedin: "https://www.linkedin.com/company/theabisarchitects",
   },
-  // TODO(content): the ABIS YouTube channel URL. Until it's known, the YouTube badge opens a
-  // YouTube search for the firm's name.
-  youtubeChannel: "https://www.youtube.com/results?search_query=The+ABIS+Architects",
+  youtubeChannel: "https://www.youtube.com/@abisarchitects",
+  /** Shared Open Graph / Twitter image (1200x630). Project pages use their own cover photo. */
+  ogImage: {
+    url: "/og-image.jpg",
+    width: 1200,
+    height: 630,
+    alt: "The ABIS Architects: Where Vision Becomes Reality. Ar. Biswajit Das and Ar. Abhijit Das in front of a classical villa.",
+  },
   legalName: "The ABIS Architects & The ABIS Construction",
   // TODO(content): confirm the typical response time with ABIS.
   responseTime: "within one working day",

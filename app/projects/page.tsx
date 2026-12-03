@@ -8,10 +8,8 @@ import { MasonryGallery } from "@/components/projects/masonry-gallery";
 import { CurrentlyBuilding } from "@/components/sections/currently-building";
 import { Chip } from "@/components/ui/chip";
 import { projectsPage as c } from "@/lib/content/projects-page";
-import { flagshipImages, flagships, galleryCategories, galleryImages, galleryStatuses } from "@/lib/projects";
+import { flagships, galleryCategories, galleryImages, galleryStatuses } from "@/lib/projects";
 import { site } from "@/lib/site";
-
-const cover = flagshipImages(flagships[0])[0];
 
 export const metadata: Metadata = {
   title: c.meta.title,
@@ -21,7 +19,7 @@ export const metadata: Metadata = {
     title: c.meta.title,
     description: c.meta.description,
     url: "/projects",
-    images: [{ url: cover.src, width: cover.width, height: cover.height, alt: cover.alt }],
+    images: [site.ogImage],
   },
 };
 

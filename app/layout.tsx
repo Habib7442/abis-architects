@@ -7,7 +7,7 @@ import { SiteCta } from "@/components/site/site-cta";
 import { ScrollProgress } from "@/components/site/scroll-progress";
 import { ThemeSync } from "@/components/site/theme-toggle";
 import { InlineScript } from "@/components/site/inline-script";
-import { siteUrl } from "@/lib/site";
+import { site, siteUrl } from "@/lib/site";
 import { themeInitScript } from "@/lib/theme-script";
 import { fontVariables } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
@@ -17,6 +17,22 @@ export const metadata: Metadata = {
   // Brief had an em dash after "Architects"; a colon is used instead (no dashes in copy, AGENTS §8).
   title: "The ABIS Architects: Where Vision Becomes Reality | Architects & Builders in Silchar",
   description: "The ABIS Architects: Where Vision Becomes Reality | Architects & Builders in Silchar",
+  // Shared preview image for every page that doesn't set its own (project pages use their cover).
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    locale: "en_IN",
+    url: "/",
+    title: "The ABIS Architects: Where Vision Becomes Reality",
+    description: "Architects and builders in Silchar. Design, construction and interiors by one team, since 2014.",
+    images: [site.ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The ABIS Architects: Where Vision Becomes Reality",
+    description: "Architects and builders in Silchar. Design, construction and interiors by one team, since 2014.",
+    images: [site.ogImage],
+  },
 };
 
 export const viewport: Viewport = {

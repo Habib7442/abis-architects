@@ -27,7 +27,7 @@ export function LocalBusinessJsonLd() {
     openingHoursSpecification: [
       { "@type": "OpeningHoursSpecification", dayOfWeek: site.hours.days, opens: site.hours.opens, closes: site.hours.closes },
     ],
-    sameAs: Object.values(site.socials),
+    sameAs: [...Object.values(site.socials), site.youtubeChannel],
     award: site.awards.map((a) => a.schemaName),
     // Genuine Google Business Profile figures (lib/site.ts), never invented (AGENTS §12).
     aggregateRating: {

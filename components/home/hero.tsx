@@ -157,16 +157,18 @@ export function Hero() {
             fill
             sizes="(min-width: 1024px) 44vw, 75vw"
             loading="eager"
-            className="object-contain object-bottom drop-shadow-[0_0_28px_rgb(8_9_10/0.75)]"
+            className="object-contain object-bottom drop-shadow-[0_0_28px_rgb(8_9_10/0.75)] max-lg:mask-[linear-gradient(to_bottom,black_80%,transparent_100%)]"
           />
           {/* Glass name card by his elbow (desktop) */}
           <div className={cn(glass, "hero-late absolute top-[71%] left-[34%] hidden -translate-x-full rounded-sm px-4 py-3 lg:block")}>
             <p className="font-sub text-sm leading-tight font-bold whitespace-nowrap text-white">Ar. {site.founder.name}</p>
             <p className="mt-1 text-xs leading-tight whitespace-nowrap text-[#a0a9b2]">Founder &amp; Architect · NIT Trichy</p>
           </div>
-          {/* Glass name card (mobile): 16px from the screen's left edge, level with his chest, above the bottom fade.
+          {/* Glass name card (mobile): 16px from the screen's left edge, level with his belt.
+              Anchored 48px above the hero's bottom edge (not a % of his height), so it is never clipped.
+              It stays crisp: the founder fades via his own mask, and the full-width fade sits under this layer.
               `left` is relative to this box (right-aligned in the hero), hence the calc. */}
-          <div className="hero-card-mobile absolute top-[50%] left-[calc(16px-100vw+var(--pad)+100%)] z-30 rounded-sm border border-[rgb(207_165_72/0.35)] bg-[rgb(12_13_13/0.75)] px-3.5 py-2.5 shadow-[0_8px_24px_rgb(0_0_0/0.5)] backdrop-blur-[14px] lg:hidden">
+          <div className="hero-card-mobile absolute bottom-12 left-[calc(16px-100vw+var(--pad)+100%)] z-30 rounded-sm border border-[rgb(207_165_72/0.35)] bg-[rgb(12_13_13/0.75)] px-3.5 py-2.5 shadow-[0_8px_24px_rgb(0_0_0/0.5)] backdrop-blur-[14px] lg:hidden">
             <p className="flex items-center gap-2 font-sub text-[13px] leading-tight whitespace-nowrap text-white">
               <span aria-hidden className="h-px w-4 bg-gold" />
               Ar. {site.founder.name}
@@ -184,12 +186,12 @@ export function Hero() {
 
       </div>
 
-      {/* Mobile: his legs fade into the dark, ending in solid #08090A so the trust band below
-          joins the hero with no visible line (the dark-band hairline is off on this edge, both
-          sides). Nothing sits on top of him on mobile. */}
+      {/* Mobile: the background fades to solid #08090A right at the hero's bottom edge, so the
+          trust band below joins with no visible line and no blank gap. It sits under the founder
+          layer: he fades out through his own mask (bottom 20%), and his name card stays crisp. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 -bottom-px z-[25] h-[130px] bg-[linear-gradient(to_bottom,transparent,#08090a_70%)] lg:hidden"
+        className="pointer-events-none absolute inset-x-0 -bottom-px z-[15] h-[110px] bg-[linear-gradient(to_bottom,transparent,#08090a)] lg:hidden"
       />
 
       {/* Bottom strip line: its own layer under the founder (he stands in front of it) */}
