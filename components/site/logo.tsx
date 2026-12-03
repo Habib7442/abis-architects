@@ -26,9 +26,9 @@ export function Logo({ className }: { className?: string }) {
       />
       <span aria-hidden className="font-sub leading-none text-ink uppercase sm:border-l sm:border-line sm:pl-3">
         {/* Eurostile Extended is wide (16.8em / 19.6em), so tracking stays small. Phones: mark +
-            one line; the sub-line shows from 420px. */}
+            the name, with the sub-line under it at every width. */}
         <span className="block text-[11px] font-bold whitespace-nowrap tracking-[0.04em] min-[380px]:text-[12px] lg:text-[13px]">The ABIS Architects</span>
-        <span className="mt-1 block text-[9px] font-bold whitespace-nowrap tracking-[0.08em] text-slate max-[419px]:hidden lg:text-[10px]">
+        <span className="mt-1 block text-[9px] font-bold whitespace-nowrap tracking-[0.08em] text-slate lg:text-[10px]">
           Design &amp; Construction
         </span>
       </span>

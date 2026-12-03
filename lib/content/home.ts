@@ -1,5 +1,15 @@
 import { estimateHref, site } from "@/lib/site";
 
+/** One "On screen" video card. Without `youtubeId` or `instagramUrl` it links to the Instagram profile. */
+export type OnScreenVideo = {
+  src: string;
+  title: string;
+  youtubeId?: string;
+  instagramUrl?: string;
+  /** e.g. "4:32". Hidden when unknown. */
+  duration?: string;
+};
+
 /** Home page copy. Stand-in for Sanity content until the CMS exists. */
 export const home = {
   about: {
@@ -14,6 +24,35 @@ export const home = {
       "Our own team designs and builds every project",
     ],
     link: { label: "Our story", href: "/about" },
+  },
+
+  // ABIS's own videos, shown by their thumbnails (from "PROJECT POSTERS/Thumbnails", Dec 2026).
+  // 960x540 WebP in /public/thumbnails.
+  // TODO(content): each video's YouTube ID (or Instagram reel URL) and duration. Until a card has
+  // one, it opens the ABIS Instagram profile instead of playing, and shows no duration.
+  onScreen: {
+    chip: "On screen",
+    titleLead: "Our projects,",
+    titleAccent: "start to finish.",
+    lead: "Villas, homes, mosques and temples we've designed and built, and the stories behind them.",
+    videos: [
+      { src: "/thumbnails/joyjyoti-5300-sqft.webp", title: "5300 sq.ft. three-storey luxury residence" },
+      { src: "/thumbnails/grand-villa-15600-sqft.webp", title: "The Grand Villa: a 15600 sq.ft. turnkey project" },
+      { src: "/thumbnails/doctor-couple-9100-sqft.webp", title: "9100 sq.ft. luxury residence for a doctor couple" },
+      { src: "/thumbnails/shani-mandir-sadarghat.webp", title: "Shani Mandir at Sadarghat, Silchar" },
+      { src: "/thumbnails/dream-house-26x75.webp", title: "26 x 75 ft dream house, complete turnkey" },
+      { src: "/thumbnails/hawaithang-mosque.webp", title: "The Grand Hawaithang Mosque" },
+      { src: "/thumbnails/budget-home-4550-sqft.webp", title: "4550 sq.ft. budget home, complete turnkey" },
+      { src: "/thumbnails/kabir-ahmed-house.webp", title: "Kabir Ahmed House" },
+      { src: "/thumbnails/architectural-styles.webp", title: "The architectural styles we practise" },
+      { src: "/thumbnails/podcast-visionary-founder.webp", title: "Podcast: the story of how and why we started" },
+      { src: "/thumbnails/crafting-your-dreams.webp", title: "Crafting your dreams with excellence" },
+      { src: "/thumbnails/grand-villa-render.webp", title: "The Grand Villa, from render to reality" },
+      { src: "/thumbnails/secret-dream-home.webp", title: "The secret to building a dream home" },
+      { src: "/thumbnails/dhriti-residence.webp", title: "Dhriti residence" },
+      { src: "/thumbnails/grand-villa-site-update.webp", title: "Site update: The Grand Villa" },
+      { src: "/thumbnails/our-vision.webp", title: "Our vision, by Ar. Abhijit Das" },
+    ] as OnScreenVideo[],
   },
 
   whatWeBuild: {

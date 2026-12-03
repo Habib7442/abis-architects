@@ -590,3 +590,143 @@
     scroll-behavior: auto;
   }
 }
+
+/* "On screen" video row (home). One row slides right to left forever: the cards are rendered
+   twice and the track moves by -50%, so the loop has no gap or jump. Only transform animates.
+   It never pauses. The edges fade into the
+   page over 100px (40px below 768px). Reduced motion: no slide; the row scrolls by hand. */
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee {
+  --fade: 40px;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black var(--fade), black calc(100% - var(--fade)), transparent);
+}
+@media (min-width: 768px) {
+  .marquee {
+    --fade: 100px;
+  }
+}
+.marquee-track {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+  will-change: transform;
+}
+
+/* Video card frame: a 1.5px gold border drawn by a rotating conic gradient (dark gold with one
+   bright highlight) showing through the frame's padding, ~4s a turn, started at a different
+   angle per card (--i). Hover: the card lifts 4px and a gold glow fades in (opacity only). */
+.shine-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 1.5px;
+  border-radius: 2px;
+  background: #6b5420;
+}
+.shine-frame::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  background: conic-gradient(from 0deg, #6b5420 0deg, #6b5420 250deg, #f2d27a 300deg, #6b5420 350deg);
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: shine-spin 4s linear infinite;
+  animation-delay: calc(var(--i, 0) * -0.53s);
+}
+@keyframes shine-spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+.shine-card {
+  position: relative;
+  transition: transform 300ms var(--ease-arch, ease);
+}
+.shine-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 2px;
+  box-shadow: 0 0 24px rgb(207 165 72 / 0.35);
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+.group:hover .shine-card,
+.group:focus-visible .shine-card {
+  transform: translateY(-4px);
+}
+.group:hover .shine-card::after,
+.group:focus-visible .shine-card::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+    mask-image: none;
+    scrollbar-width: none;
+  }
+  .marquee::-webkit-scrollbar {
+    display: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .marquee-copy {
+    display: none;
+  }
+  .shine-frame::before {
+    animation: none;
+    background: #cfa548;
+  }
+  .shine-card,
+  .shine-card::after {
+    transition: none;
+  }
+  .group:hover .shine-card,
+  .group:focus-visible .shine-card {
+    transform: none;
+  }
+}
+
+/* Gold social badges (components/site/gold-socials.tsx). Hover: lift 3px + scale 1.08, and a
+   soft gold glow fades in behind (a blurred layer, opacity only). Reduced motion: glow only. */
+.gold-social {
+  position: relative;
+  transition: transform 250ms var(--ease-arch);
+}
+.gold-social::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgb(207 165 72 / 0.5), transparent);
+  opacity: 0;
+  transition: opacity 250ms ease;
+  pointer-events: none;
+}
+.gold-social:hover,
+.gold-social:focus-visible {
+  transform: translateY(-3px) scale(1.08);
+}
+.gold-social:hover::before,
+.gold-social:focus-visible::before {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gold-social {
+    transition: none;
+  }
+  .gold-social:hover,
+  .gold-social:focus-visible {
+    transform: none;
+  }
+}

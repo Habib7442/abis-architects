@@ -6,7 +6,7 @@ import { cacheLife } from "next/cache";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { BackToTop } from "@/components/site/back-to-top";
-import { FacebookIcon, InstagramIcon, LinkedinIcon, WhatsappIcon } from "@/components/site/social-icons";
+import { GoldSocials } from "@/components/site/gold-socials";
 import { estimateHref, site } from "@/lib/site";
 
 /** Careers shows only once the page exists (with a "Hiring" pill). */
@@ -30,12 +30,6 @@ async function CopyrightYear() {
 }
 
 export function SiteFooter() {
-  const socials = [
-    { label: "Instagram", href: site.socials.instagram, Icon: InstagramIcon },
-    { label: "Facebook", href: site.socials.facebook, Icon: FacebookIcon },
-    { label: "LinkedIn", href: site.socials.linkedin, Icon: LinkedinIcon },
-    { label: "WhatsApp", href: site.whatsappHref, Icon: WhatsappIcon },
-  ];
   const services = [
     { label: "Design", href: "/design" },
     { label: "Construction", href: "/construction" },
@@ -60,21 +54,7 @@ export function SiteFooter() {
             Architects and builders from Silchar. Design, construction and interiors by one team, since {site.foundedYear}.
           </p>
           <p className="mt-3 text-base text-mist">A venture by alumni of NIT Trichy and IIT Bombay.</p>
-          <ul className="mt-6 flex gap-2">
-            {socials.map(({ label, href, Icon }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${label} (opens in a new tab)`}
-                  className="grid size-11 place-items-center rounded-full border border-line text-white/85 transition-colors duration-300 ease-arch hover:border-gold hover:text-gold motion-reduce:transition-none"
-                >
-                  <Icon className="size-5" />
-                </a>
-              </li>
-            ))}
-          </ul>
+          <GoldSocials linkedin sizeClass="size-9" sizes="36px" className="mt-6" />
         </div>
 
         {/* 2. Services */}

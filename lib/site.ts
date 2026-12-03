@@ -40,6 +40,9 @@ export const site = {
     facebook: "https://www.facebook.com/abisarchitects",
     linkedin: "https://www.linkedin.com/company/theabisarchitects",
   },
+  // TODO(content): the ABIS YouTube channel URL. Until it's known, the YouTube badge opens a
+  // YouTube search for the firm's name.
+  youtubeChannel: "https://www.youtube.com/results?search_query=The+ABIS+Architects",
   legalName: "The ABIS Architects & The ABIS Construction",
   // TODO(content): confirm the typical response time with ABIS.
   responseTime: "within one working day",
