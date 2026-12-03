@@ -46,11 +46,11 @@ export function WhatWeBuild() {
               </Chip>
               <h2
                 id="what-we-build-title"
-                className="reveal-item mt-6 max-w-[18ch] font-display text-[clamp(30px,3.4vw,52px)] leading-[1.1] font-medium tracking-[-0.02em] text-ink"
+                className="reveal-item mt-6 max-w-[18ch] type-h2 text-ink"
                 style={item(1)}
               >
                 {c.titleLead}{" "}
-                <em className="font-serif text-[1.08em] font-normal tracking-normal whitespace-nowrap italic">
+                <em className="type-accent whitespace-nowrap">
                   {c.titleAccent}
                 </em>
               </h2>
@@ -82,7 +82,7 @@ export function WhatWeBuild() {
                 <span aria-hidden className="h-px w-8 bg-gold" />
                 {featured.label}
               </p>
-              <h3 className="font-display text-[clamp(28px,2.6vw,40px)] leading-[1.1] font-medium tracking-[-0.02em] text-ink">
+              <h3 className="type-h3 text-[clamp(22px,2vw,30px)] text-ink">
                 {featured.title}
               </h3>
               <p className="max-w-[46ch] text-base leading-[1.65] text-slate">{featured.text}</p>
@@ -112,7 +112,7 @@ export function WhatWeBuild() {
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-display text-xl leading-tight font-medium tracking-[-0.015em] text-ink">{s.title}</h3>
+                    <h3 className="type-h3 text-lg text-ink">{s.title}</h3>
                     <p className="mt-2 text-base leading-[1.55] text-slate">{s.text}</p>
                     <span className="mt-auto inline-flex items-center gap-2 pt-5 text-base font-semibold text-ink">
                       {c.linkLabel}

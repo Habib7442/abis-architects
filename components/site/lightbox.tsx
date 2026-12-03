@@ -105,7 +105,7 @@ export function Lightbox({
               <div className="flex shrink-0 items-end justify-between gap-4 px-(--pad) pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
                 <div className="flex min-w-0 flex-col gap-1.5">
                   {item.label && <span className="type-chip text-gold">{item.label}</span>}
-                  <Dialog.Title className="font-display text-[clamp(22px,2.4vw,32px)] leading-tight font-medium tracking-[-0.015em]">
+                  <Dialog.Title className="type-h3 text-[clamp(18px,1.8vw,24px)]">
                     {item.title}
                   </Dialog.Title>
                   {item.meta && (

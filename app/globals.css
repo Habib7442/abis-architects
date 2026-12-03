@@ -29,8 +29,6 @@
   --whatsapp: #25d366;
   --whatsapp-text: #0c0d0d;
   --sky: #cfe0ee;
-  /* Sampled from /hero/hero-desktop.webp at ~30% height, where its masked-in sky becomes opaque. */
-  --hero-sky: #c8e1fa;
 
   /* Scrollbar (light). Dark scrollable boxes override these under [data-theme="dark"]. */
   --scrollbar-size: 8px;
@@ -73,18 +71,18 @@
    dark bands and for text on gold / WhatsApp fills.
    ------------------------------------------------------------------ */
 :root {
-  --ink-fixed: #0c0d0d;
+  --ink-fixed: #000000;
   /* Always-dark gallery band (home "Our projects"), the same in both page modes. */
-  --night: #08090a;
+  --night: #000000;
   color-scheme: light;
 
-  /* Home hero (prompts/005): day photo in light mode, night render in dark mode. */
+  /* Home hero (prompts/013): always-dark dusk render; these only set its base and bottom fade. */
   --hero-base: var(--paper); /* behind the photo's masked-in top */
-  --hero-heading: var(--ink);
-  --hero-accent: var(--ink);
-  --hero-lead: var(--slate);
   /* The bottom fades into the section below it (FounderStats, concrete) in the active mode. */
   --page-below-hero: var(--concrete);
+  /* Gold accent words in headings (prompts/014). #CFA548 on dark; on light it is only 2.3:1, so
+     a deeper gold (3.56:1, AA for large text) is used there. */
+  --accent-gold: #a8822a;
   --hero-fade-h: 80px;
 }
 
@@ -93,25 +91,23 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --paper: #0c0d0d;
-  --concrete: #141616;
-  --concrete-2: #1d2020;
-  /* Portrait panel: a touch lighter so the cut-outs' pale edges don't halo. */
-  --concrete-tint: #1c2024;
+  --paper: #000000;
+  --concrete: #000000;
+  --concrete-2: #000000;
+  /* Portrait panel: pure black like every dark surface. */
+  --concrete-tint: #000000;
   --ink: #f5f6f4;
   --ink-2: #e3e7eb;
   --ink-3: #d3d9de;
   --slate: #a0a9b2;
   --line: rgb(255 255 255 / 0.1);
   --ink-muted: rgb(245 246 244 / 0.5);
-  --hero-base: #0e1012;
-  --hero-heading: #ffffff;
-  --hero-accent: var(--gold); /* gold accent on a dark surface (DESIGN §3.2) */
-  --hero-lead: #9aa3ab;
+  --hero-base: #000000;
   --hero-fade-h: 120px;
+  --accent-gold: var(--gold);
 
-  --card: #1d2020;
-  --popover: #1d2020;
+  --card: #000000;
+  --popover: #000000;
   --primary-foreground: var(--paper);
   --ring: var(--gold);
   --focus: var(--gold);
@@ -126,58 +122,12 @@
   border-block: 1px solid var(--line-dark);
 }
 
-/* Colour fade, only while a click switches the mode (never on load, off under reduced motion). */
-.theme-switching,
-.theme-switching *:not(.hero-xfade),
-.theme-switching *::before,
-.theme-switching *::after {
-  transition-property: background-color, color, border-color, fill, stroke, outline-color !important;
-  transition-duration: 200ms !important;
-  transition-timing-function: var(--ease-arch) !important;
-  transition-delay: 0ms !important;
-}
-
-/* ------------------------------------------------------------------
-   Home hero day/night crossfade (prompts/005), 400ms on a theme switch only.
-   The night layer is display:none in light mode, so its lazy image is never fetched there.
-   On first load there is no transition (nothing changes), and the fade-in from 0 only runs
-   while .theme-switching is on <html>.
-   ------------------------------------------------------------------ */
-.hero-xfade {
-  transition: opacity 400ms var(--ease-arch);
-}
-.hero-night {
-  display: none;
-  opacity: 0;
-  transition:
-    opacity 400ms var(--ease-arch),
-    display 400ms allow-discrete;
-}
-:root[data-mode="dark"] .hero-night {
-  display: block;
-  opacity: 1;
-}
-:root[data-mode="dark"] .hero-day {
-  opacity: 0;
-}
-@starting-style {
-  :root.theme-switching[data-mode="dark"] .hero-night {
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-xfade,
-  .hero-night {
-    transition: none;
-  }
-}
-
 /* Tailwind `dark:` follows the page mode, not the system. */
 @custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
 
 [data-theme="dark"] {
   --focus: var(--gold);
-  --scrollbar-track: #141616; /* fixed: --ink-2 flips to light inside dark bands */
+  --scrollbar-track: #000000; /* fixed: --ink-2 flips to light inside dark bands */
   --scrollbar-thumb: rgb(255 255 255 / 0.25);
   --scrollbar-thumb-hover: var(--gold);
   --scrollbar-thumb-active: var(--gold);
@@ -197,6 +147,7 @@
   --color-mist: var(--mist);
   --color-gold: var(--gold);
   --color-gold-tint: var(--gold-tint);
+  --color-accent-gold: var(--accent-gold);
   --color-line: var(--line);
   --color-ink-muted: var(--ink-muted);
   --color-success: var(--success);
@@ -204,7 +155,6 @@
   --color-error: var(--error);
   --color-whatsapp: var(--whatsapp);
   --color-sky: var(--sky);
-  --color-hero-sky: var(--hero-sky);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -225,11 +175,13 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* next/font CSS variables (set in app/layout.tsx) */
-  --font-sans: var(--font-manrope), system-ui, sans-serif;
-  --font-display: var(--font-archivo), system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
-  --font-heading: var(--font-archivo), system-ui, sans-serif;
+  /* The only three fonts (lib/fonts.ts, prompts/014). next/font's variables already include
+     the size-adjusted fallback face; the generic names after it are the last resort. */
+  --font-display: var(--font-conthrax), Arial, sans-serif; /* Conthrax SemiBold */
+  --font-sub: var(--font-eurostile), Arial, sans-serif; /* Eurostile BQ */
+  --font-body: var(--font-poppins), system-ui, sans-serif; /* Poppins */
+  /* Tailwind's default family (html, preflight, `font-sans`) is Poppins too. */
+  --font-sans: var(--font-body);
 
   /* Everything is 2px (DESIGN §5.3); pills use rounded-full. */
   --radius-sm: var(--radius);
@@ -248,7 +200,9 @@
     @apply border-border;
   }
   html {
-    @apply font-sans;
+    font-family: var(--font-body);
+    /* Only the weights we ship: no faux bold or italic. Conthrax and Eurostile have one weight. */
+    font-synthesis: none;
     -webkit-text-size-adjust: 100%;
     /* Reserve the scrollbar's space so layout doesn't jump between short and long pages. */
     scrollbar-gutter: stable;
@@ -356,24 +310,84 @@
 /* ------------------------------------------------------------------
    Type helpers (DESIGN §4.2)
    ------------------------------------------------------------------ */
+/* Headings: Conthrax is very wide, so sizes are ~20-25% below the old Archivo ones,
+   letter-spacing is 0 and line-height 1.15. Short text only. */
 @utility type-display {
   font-family: var(--font-display);
-  font-size: clamp(44px, 5.6vw, 88px);
-  line-height: 1.02;
-  font-weight: 500;
-  letter-spacing: -0.03em;
+  font-size: clamp(30px, 4vw, 58px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Page H1 (About, Projects). */
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.8vw, 56px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+/* Section H2. */
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.6vw, 40px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+/* Smaller H2 (project detail sections). */
+@utility type-h2-sm {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.2vw, 32px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+/* H3 and card titles: Eurostile. */
+@utility type-h3 {
+  font-family: var(--font-sub);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+/* Big stat numbers: Conthrax. */
+@utility type-stat {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gold accent word(s) in a heading: Conthrax, no italic (replaces the old serif italic). */
+@utility type-accent {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: 0;
+  color: var(--accent-gold);
 }
 
 @utility type-lead {
   font-size: clamp(18px, 1.5vw, 22px);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
+/* Chips, eyebrows, uppercase labels: Eurostile, +0.08em. */
 @utility type-chip {
+  font-family: var(--font-sub);
   font-size: 12px;
-  line-height: 1;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -407,6 +421,106 @@
 
 .anim-fade {
   animation: fade-in 1200ms var(--ease-arch) both;
+}
+
+/* Home hero (prompts/015). Runs once on load; all off under reduced motion (below).
+   Only transform and opacity animate, except the one-off 1.5s light sweep on the heading,
+   which moves a gradient across the text (paint only, no layout). */
+@keyframes hero-rise-20 {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-rise-30 {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+@keyframes hero-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+.hero-bg-in {
+  animation: fade-in 600ms ease-out both;
+}
+.hero-kenburns {
+  animation: hero-kenburns 20s ease-out both;
+}
+.hero-founder-in {
+  animation: hero-rise-30 900ms var(--ease-arch) 200ms both;
+}
+.hero-item {
+  animation: hero-rise-20 700ms var(--ease-arch) both;
+  animation-delay: calc(300ms + var(--i, 0) * 80ms);
+}
+/* Glass card and bottom strip: last, ~1s after load. */
+.hero-late {
+  animation: fade-in 700ms var(--ease-arch) 1000ms both;
+}
+/* Gold text with a lighter band that passes once, 1.2s after load. The gradient is gold at
+   both ends, so the text is plain gold before and after the sweep. */
+.hero-sweep {
+  background: linear-gradient(100deg, var(--gold) 0%, var(--gold) 40%, #fff1c9 50%, var(--gold) 60%, var(--gold) 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hero-sweep 1.5s ease-in-out 1.2s both;
+}
+/* Satisfaction badge: fades in last, then floats 4px up and down every 4s. */
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.hero-badge {
+  animation:
+    fade-in 700ms var(--ease-arch) 1300ms both,
+    hero-float 4s ease-in-out 2000ms infinite;
+}
+/* Button shine on hover: a light band slides across. */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.7) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.btn-shine:hover::after {
+  transform: translateX(120%);
+  transition: transform 700ms var(--ease-arch);
 }
 
 /* Scroll reveal (components/motion/reveal.tsx): only armed once JS runs, so no-JS shows content. */
@@ -459,8 +573,18 @@
 
 @media (prefers-reduced-motion: reduce) {
   .anim-rise,
-  .anim-fade {
+  .anim-fade,
+  .hero-bg-in,
+  .hero-kenburns,
+  .hero-founder-in,
+  .hero-item,
+  .hero-late,
+  .hero-sweep,
+  .hero-badge {
     animation: none;
+  }
+  .btn-shine::after {
+    display: none;
   }
   html {
     scroll-behavior: auto;

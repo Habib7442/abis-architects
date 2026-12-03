@@ -4,7 +4,7 @@ import { estimateHref, site } from "@/lib/site";
 export const home = {
   about: {
     chip: "About ABIS",
-    // "one team" is set in italics by the component.
+    // "one team" is set in gold Conthrax by the component.
     leadBefore: `Since ${site.foundedYear}, we've helped families and businesses go from an empty plot to a finished building, with`,
     leadAccent: "one team",
     leadAfter: "handling the design, the construction and the interiors.",
@@ -18,7 +18,7 @@ export const home = {
 
   whatWeBuild: {
     chip: "What we build",
-    // "plan to keys." is set in italics by the component.
+    // "plan to keys." is set in gold Conthrax by the component.
     titleLead: "Everything you need, from",
     titleAccent: "plan to keys.",
     aside: "Design only, build only, or both. We handle homes, businesses and places of worship.",
@@ -77,7 +77,7 @@ export const home = {
   // The projects themselves are fixtures in lib/content/projects.ts.
   projects: {
     eyebrow: "Our work",
-    // "Real families." is set in gold italics by the component.
+    // "Real families." is set in gold Conthrax by the component.
     titleLead: "Real projects.",
     titleAccent: "Real families.",
     aside: "Every project here is designed by our in-house team. No stock photos, no AI images.",
@@ -88,7 +88,7 @@ export const home = {
   // Stand-in for Sanity `processStep` documents (AGENTS §9).
   howItWorks: {
     chip: "How it works",
-    // "five clear steps." is set in italics by the component.
+    // "five clear steps." is set in gold Conthrax by the component.
     titleLead: "From your plot to your keys, in",
     titleAccent: "five clear steps.",
     lead: "No running between architects, contractors and interior designers. You talk to one team the whole way.",
@@ -126,7 +126,7 @@ export const home = {
 
   designVsReality: {
     eyebrow: "Design validation",
-    // "what we build." is set in gold italics by the component.
+    // "what we build." is set in gold Conthrax by the component.
     titleLead: "What you approve is",
     titleAccent: "what we build.",
     lead: "Our 3D designs next to the real buildings. Same team, same details.",

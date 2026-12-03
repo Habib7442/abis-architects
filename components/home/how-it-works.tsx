@@ -28,11 +28,11 @@ export function HowItWorks() {
             </Chip>
             <h2
               id="how-it-works-title"
-              className="reveal-item mt-6 font-display text-[clamp(30px,3.4vw,52px)] leading-[1.1] font-medium tracking-[-0.02em] text-ink"
+              className="reveal-item mt-6 type-h2 text-ink"
               style={item(1)}
             >
               {c.titleLead}{" "}
-              <em className="font-serif text-[1.08em] font-normal tracking-normal whitespace-nowrap italic">{c.titleAccent}</em>
+              <em className="type-accent whitespace-nowrap">{c.titleAccent}</em>
             </h2>
             <p className="reveal-item mt-6 max-w-[44ch] text-[17px] leading-[1.6] text-slate" style={item(2)}>
               {c.lead}

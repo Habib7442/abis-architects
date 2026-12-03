@@ -159,9 +159,9 @@ export function SiteFooter() {
 
       {/* Giant wordmark: top 75% shown, rises slightly into view (off under reduced motion) */}
       <Reveal className="mx-auto mt-14 max-w-[1320px] px-(--pad) lg:mt-20">
-        {/* Sized to span the container: "ABIS" at 120% width is ~2.86em wide. */}
-        <div aria-hidden className="h-[calc(var(--wm)*0.75)] overflow-hidden select-none [--wm:min(28vw,412px)]">
-          <p className="wordmark-rise text-center font-display text-(length:--wm) leading-[0.8] font-extrabold tracking-[-0.02em] text-gold/12 [font-stretch:120%]">
+        {/* Sized to span the container: "ABIS" in Conthrax is ~3.04em wide. */}
+        <div aria-hidden className="h-[calc(var(--wm)*0.75)] overflow-hidden select-none [--wm:min(27vw,380px)]">
+          <p className="wordmark-rise text-center font-display text-(length:--wm) leading-[0.8] font-semibold text-gold/12">
             ABIS
           </p>
         </div>

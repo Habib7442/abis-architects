@@ -43,11 +43,11 @@ export function SiteCta() {
           <Eyebrow className="reveal-item">Have a plot?</Eyebrow>
           <h2
             id="site-cta-title"
-            className="reveal-item mt-6 max-w-[16ch] font-display text-[clamp(36px,5vw,72px)] leading-[1.04] font-medium tracking-[-0.03em] text-white"
+            className="reveal-item mt-6 max-w-[16ch] type-h1 text-white"
             style={item(1)}
           >
             Let&apos;s build something{" "}
-            <em className="font-serif text-[1.08em] font-normal tracking-normal text-gold italic">you&apos;ll be proud of.</em>
+            <em className="type-accent">you&apos;ll be proud of.</em>
           </h2>
           <p className="reveal-item mt-6 max-w-[46ch] text-[17px] leading-[1.6] text-white/80" style={item(2)}>
             Tell us about your plot and your plans. We&apos;ll get back to you {site.responseTime}.

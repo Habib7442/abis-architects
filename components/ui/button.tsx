@@ -7,7 +7,7 @@ import { cn } from "cn"
  * Use `buttonVariants` on <Link> / <a> for navigational buttons.
  */
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center gap-2.5 rounded-sm border border-transparent font-sans text-sm font-bold tracking-[0.02em] whitespace-nowrap transition-[transform,background-color,border-color,color] duration-300 ease-arch outline-none select-none hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--focus) disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:hover:translate-y-0 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center gap-2.5 rounded-sm border border-transparent font-sub text-[13px] font-bold tracking-[0.04em] whitespace-nowrap transition-[transform,background-color,border-color,color] duration-300 ease-arch outline-none select-none hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--focus) disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:hover:translate-y-0 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {

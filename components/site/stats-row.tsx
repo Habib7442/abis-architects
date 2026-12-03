@@ -43,7 +43,7 @@ const stats: Stat[] = [
 
 function StatValue({ stat }: { stat: Stat }) {
   return (
-    <span className="font-display text-[clamp(44px,4.4vw,64px)] leading-none font-medium tracking-[-0.03em] text-ink tabular-nums">
+    <span className="type-stat text-[clamp(34px,3.4vw,48px)] text-ink">
       <CountUp value={stat.value} decimals={stat.decimals} />
       {stat.suffix === "★" ? (
         // Decorative: rating stars are one of the few places gold is used on light surfaces.

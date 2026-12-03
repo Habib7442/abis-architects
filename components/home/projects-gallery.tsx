@@ -176,7 +176,7 @@ export function ProjectsGallery({
 
                 <span className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 p-5 lg:p-6">
                   <span className="type-chip text-gold [text-shadow:0_1px_8px_rgb(0_0_0/0.6)]">{p.category}</span>
-                  <span className={cn("font-display [text-shadow:0_1px_12px_rgb(0_0_0/0.55)] leading-tight font-medium tracking-[-0.015em] text-white", i === 0 ? "text-[clamp(22px,2.2vw,32px)]" : "text-xl")}>
+                  <span className={cn("type-h3 [text-shadow:0_1px_12px_rgb(0_0_0/0.55)] text-white", i === 0 ? "text-[clamp(18px,1.7vw,24px)]" : "text-base")}>
                     {p.name}
                   </span>
                   {/* Unconfirmed locations are hidden (TODO(content) in lib/content/projects.ts). */}

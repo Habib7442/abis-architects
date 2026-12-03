@@ -21,8 +21,8 @@ export const metadata: Metadata = {
 const item = (i: number) => ({ "--i": i }) as CSSProperties;
 
 const container = "mx-auto max-w-[1320px] px-(--pad)";
-const h2 = "font-display text-[clamp(30px,3.4vw,52px)] leading-[1.1] font-medium tracking-[-0.02em]";
-const accent = "font-serif text-[1.08em] font-normal tracking-normal italic";
+const h2 = "type-h2";
+const accent = "type-accent";
 
 /** Use the preferred photo once it's in /public, otherwise the real-project fallback. */
 function pickImage(img: { preferred: string; preferredAlt: string; fallback: string; fallbackAlt: string }) {
@@ -63,7 +63,7 @@ function AboutHero() {
         </Chip>
         <h1
           id="about-hero-title"
-          className="reveal-item mt-8 font-display text-[clamp(40px,5vw,76px)] leading-[1.04] font-medium tracking-[-0.03em] text-ink"
+          className="reveal-item mt-8 type-h1 text-ink"
           style={item(1)}
         >
           <span className="lg:whitespace-nowrap">{hero.titleLead}</span>{" "}
@@ -133,7 +133,7 @@ function AboutVision() {
             </h2>
           </div>
           <p
-            className="reveal-item font-serif text-[clamp(22px,2vw,28px)] leading-snug text-mist italic lg:col-span-4 lg:pb-2 lg:text-right"
+            className="reveal-item text-[clamp(18px,1.6vw,22px)] leading-snug font-medium text-mist lg:col-span-4 lg:pb-2 lg:text-right"
             style={item(2)}
           >
             {vision.tagline}
@@ -176,10 +176,10 @@ function AboutVision() {
             {vision.journey.map((step, i) => (
               <li key={step.year} className="reveal-item relative pl-9 lg:pt-10 lg:pl-0" style={item(7 + i)}>
                 <span aria-hidden className="absolute top-1.5 left-0 size-3 rounded-full bg-gold ring-4 ring-ink-fixed lg:top-0" />
-                <p className="font-display text-[clamp(32px,3vw,44px)] leading-none font-medium tracking-[-0.03em] text-gold tabular-nums">
+                <p className="type-stat text-[clamp(26px,2.3vw,34px)] text-gold">
                   {step.year}
                 </p>
-                <p className="mt-4 font-display text-lg leading-tight font-medium text-white">{step.title}</p>
+                <p className="mt-4 type-h3 text-lg text-white">{step.title}</p>
                 <p className="mt-2 max-w-[30ch] text-base leading-[1.6] text-mist">{step.text}</p>
               </li>
             ))}
@@ -223,11 +223,11 @@ function AboutMission() {
                 className="reveal-item flex flex-col gap-5 bg-paper p-6 lg:min-h-60 lg:justify-between lg:gap-10 lg:p-7"
                 style={item(4 + i)}
               >
-                <span className="font-display text-sm font-semibold tracking-[0.04em] text-ink-muted tabular-nums">
+                <span className="font-sub text-sm font-bold tracking-[0.08em] text-ink-muted tabular-nums">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>
-                  <p className="font-display text-[clamp(20px,1.6vw,22px)] leading-tight font-medium tracking-[-0.015em] text-ink">
+                  <p className="type-h3 text-[clamp(17px,1.4vw,19px)] text-ink">
                     {pillar.title}
                   </p>
                   <p className="mt-2 text-base leading-[1.55] text-slate">{pillar.text}</p>
@@ -244,7 +244,7 @@ function AboutMission() {
                   strokeWidth={1.5}
                   className="size-6 text-gold transition-transform duration-300 ease-arch group-hover:translate-x-1 group-hover:-translate-y-1 motion-reduce:transition-none"
                 />
-                <span className="font-display text-[clamp(20px,1.6vw,22px)] leading-tight font-medium tracking-[-0.015em]">
+                <span className="type-h3 text-[clamp(17px,1.4vw,19px)]">
                   Start your project
                 </span>
               </Link>

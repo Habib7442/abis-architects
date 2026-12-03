@@ -68,7 +68,7 @@ export function CurrentlyBuilding({ className, headingLevel = "h2" }: { classNam
     <div className={className}>
       <div className="flex items-end justify-between gap-6">
         <div>
-          <Heading className="flex items-center gap-3 font-display text-[clamp(22px,2vw,28px)] leading-tight font-medium tracking-[-0.015em] text-ink">
+          <Heading className="flex items-center gap-3 type-h3 text-[clamp(18px,1.6vw,22px)] text-ink">
             <span aria-hidden className="relative flex size-2.5">
               <span className="absolute inset-0 rounded-full bg-[#e0893a] opacity-60 motion-safe:animate-ping" />
               <span className="relative size-2.5 rounded-full bg-[#e0893a]" />
@@ -115,7 +115,7 @@ export function CurrentlyBuilding({ className, headingLevel = "h2" }: { classNam
                   <>
                     <span aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-black/80 to-transparent" />
                     <span className="absolute inset-x-0 bottom-0 p-5 text-left [text-shadow:0_1px_10px_rgb(0_0_0/0.5)]">
-                      {b.title && <span className="block font-display text-lg leading-tight font-medium text-white">{b.title}</span>}
+                      {b.title && <span className="block type-h3 text-lg text-white">{b.title}</span>}
                       {img.location && <span className="mt-1 block text-base text-white/85">{img.location}</span>}
                     </span>
                   </>

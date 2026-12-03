@@ -6,7 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-/** Light closing CTA: heading with an italic accent, a line, estimate + WhatsApp buttons. */
+/** Light closing CTA: heading with a gold accent, a line, estimate + WhatsApp buttons. */
 export function CtaBand({
   id,
   titleLead,
@@ -31,10 +31,10 @@ export function CtaBand({
       <Reveal className="mx-auto flex max-w-[1320px] flex-col items-center px-(--pad) text-center">
         <h2
           id={id}
-          className="reveal-item font-display text-[clamp(30px,3.4vw,52px)] leading-[1.1] font-medium tracking-[-0.02em] text-ink"
+          className="reveal-item type-h2 text-ink"
         >
           {titleLead}{" "}
-          <em className="font-serif text-[1.08em] font-normal tracking-normal whitespace-nowrap italic">{titleAccent}</em>
+          <em className="type-accent whitespace-nowrap">{titleAccent}</em>
         </h2>
         <p className="reveal-item mt-5 max-w-[48ch] text-[17px] leading-[1.6] text-balance text-slate" style={{ "--i": 1 } as CSSProperties}>
           {text}

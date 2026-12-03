@@ -47,10 +47,10 @@ function Header() {
         </Chip>
         <h1
           id="projects-page-title"
-          className="reveal-item mt-8 max-w-[18ch] font-display text-[clamp(40px,5vw,76px)] leading-[1.04] font-medium tracking-[-0.03em] text-ink"
+          className="reveal-item mt-8 max-w-[18ch] type-h1 text-ink"
           style={item(1)}
         >
-          {h.titleLead} <em className="font-serif text-[1.08em] font-normal tracking-normal italic">{h.titleAccent}</em>
+          {h.titleLead} <em className="type-accent">{h.titleAccent}</em>
         </h1>
         <p className="reveal-item mt-6 max-w-[62ch] type-lead text-slate lg:mt-8" style={item(2)}>
           {h.lead}
@@ -58,7 +58,7 @@ function Header() {
         <ul className="reveal-item mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-6" style={item(3)}>
           {stats.map((s) => (
             <li key={s.label} className="flex items-baseline gap-2 text-base text-slate">
-              <span className="font-display text-2xl font-medium tracking-[-0.02em] text-ink tabular-nums">
+              <span className="type-stat text-xl text-ink">
                 {s.value}
                 {s.star && (
                   // Rating stars are one of the few places gold is used on light surfaces.
@@ -110,7 +110,7 @@ function Gallery() {
         <Reveal className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
           <h2
             id="gallery-title"
-            className="reveal-item font-display text-[clamp(30px,3.4vw,52px)] leading-[1.1] font-medium tracking-[-0.02em] text-ink"
+            className="reveal-item type-h2 text-ink"
           >
             {c.gallery.title}
           </h2>

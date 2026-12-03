@@ -89,7 +89,7 @@ export function ValidationPairs({ pairs, designLabel }: { pairs: readonly Pair[]
                   <ArrowRight strokeWidth={1.5} className="size-5 max-md:rotate-90" />
                 </span>
               </div>
-              <p className="mt-5 font-display text-xl leading-tight font-medium tracking-[-0.015em] text-white">{p.name}</p>
+              <p className="mt-5 type-h3 text-lg text-white">{p.name}</p>
               <p className="mt-1 text-base text-mist">{p.location}</p>
             </Reveal>
           </li>

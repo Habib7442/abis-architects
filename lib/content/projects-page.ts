@@ -7,7 +7,7 @@ export const projectsPage = {
   },
   header: {
     chip: "Our work",
-    // "built by our own team." is set in italics by the component.
+    // "built by our own team." is set in gold Conthrax by the component.
     titleLead: "Real projects,",
     titleAccent: "built by our own team.",
     lead: "Homes, villas, hotels, temples, mosques and interiors, from Silchar to across India. Every image here is a real ABIS project. No stock photos, no AI images.",

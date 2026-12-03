@@ -25,11 +25,11 @@ export function DesignVsReality({ showViewAll = true }: { showViewAll?: boolean 
             <Eyebrow className="reveal-item">{c.eyebrow}</Eyebrow>
             <h2
               id="design-vs-reality-title"
-              className="reveal-item mt-6 font-display text-[clamp(30px,3.4vw,52px)] leading-[1.1] font-medium tracking-[-0.02em] text-white"
+              className="reveal-item mt-6 type-h2 text-white"
               style={item(1)}
             >
               {c.titleLead}{" "}
-              <em className="font-serif text-[1.08em] font-normal tracking-normal whitespace-nowrap text-gold italic">
+              <em className="type-accent whitespace-nowrap">
                 {c.titleAccent}
               </em>
             </h2>

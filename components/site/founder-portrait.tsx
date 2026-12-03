@@ -45,7 +45,7 @@ export function FounderPortrait({ className, style }: { className?: string; styl
     <figure className={cn("relative mb-6 lg:mb-0", className)} style={style}>
       <PortraitPhoto person={person} sizes="(min-width: 1080px) 40vw, 100vw" />
       <figcaption className="absolute -bottom-6 left-4 rounded-sm border border-line bg-card px-5 py-3.5 shadow-[0_24px_60px_rgb(12_13_13/0.12)] lg:left-6">
-        <span className="block font-display text-lg leading-tight font-medium tracking-[-0.02em] text-ink">
+        <span className="block type-h3 text-base text-ink">
           {person.name}
         </span>
         <span className="mt-0.5 block text-base text-slate">{person.role}</span>
@@ -66,7 +66,7 @@ export function FoundersPair({ className, style }: { className?: string; style?:
         <figure key={person.photo} className="relative">
           <PortraitPhoto person={person} sizes="(min-width: 1080px) 25vw, 50vw" />
           <figcaption className="absolute -bottom-8 left-2 max-w-[calc(100%-16px)] rounded-sm border border-line bg-card px-3 py-2.5 shadow-[0_24px_60px_rgb(12_13_13/0.12)] sm:left-4 sm:px-4 sm:py-3">
-            <span className="block font-display text-base leading-tight font-medium tracking-[-0.02em] text-ink sm:text-lg">
+            <span className="block type-h3 text-sm text-ink sm:text-base">
               {person.name}
             </span>
             <span className="mt-0.5 block text-base leading-snug text-slate">{person.role}</span>

@@ -111,7 +111,7 @@ export function ProcessSteps({ steps, youGetLabel }: { steps: readonly Step[]; y
           <Reveal>
             <div className="reveal-item">
               {/* Faint number, with the full-strength copy crossfaded on top when this step is current */}
-              <span aria-hidden className="relative block w-fit font-display text-[56px] leading-none font-medium tracking-[-0.03em] tabular-nums">
+              <span aria-hidden className="relative block w-fit type-stat text-[42px]">
                 <span className="text-ink/15">{String(i + 1).padStart(2, "0")}</span>
                 <span
                   className={cn(
@@ -122,7 +122,7 @@ export function ProcessSteps({ steps, youGetLabel }: { steps: readonly Step[]; y
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </span>
-              <h3 className="mt-4 font-display text-[clamp(22px,2vw,28px)] leading-tight font-medium tracking-[-0.015em] text-ink">
+              <h3 className="mt-4 type-h3 text-[clamp(18px,1.6vw,22px)] text-ink">
                 {s.title}
               </h3>
               <p className="mt-3 max-w-[52ch] text-[17px] leading-[1.65] text-slate">{s.text}</p>

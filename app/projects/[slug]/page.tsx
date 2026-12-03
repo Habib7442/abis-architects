@@ -155,7 +155,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               <p className="type-chip text-gold [text-shadow:0_1px_8px_rgb(0_0_0/0.6)]">{p.category}</p>
               <h1
                 id="project-title"
-                className="mt-2 font-display text-[clamp(32px,4.4vw,64px)] leading-[1.04] font-medium tracking-[-0.03em] [text-shadow:0_1px_14px_rgb(0_0_0/0.5)]"
+                className="mt-2 type-h1 [text-shadow:0_1px_14px_rgb(0_0_0/0.5)]"
               >
                 {p.name}
               </h1>
@@ -171,7 +171,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               {facts.map((f) => (
                 <div key={f.label} className="bg-paper p-5">
                   <dt className="type-chip text-slate">{f.label}</dt>
-                  <dd className="mt-2 font-display text-lg leading-tight font-medium text-ink">{f.value}</dd>
+                  <dd className="mt-2 type-h3 text-base text-ink">{f.value}</dd>
                 </div>
               ))}
             </dl>
@@ -192,7 +192,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           <Reveal className="flex flex-wrap items-baseline justify-between gap-3">
             <h2
               id="project-gallery-title"
-              className="reveal-item font-display text-[clamp(28px,3vw,44px)] leading-[1.1] font-medium tracking-[-0.02em] text-ink"
+              className="reveal-item type-h2-sm text-ink"
             >
               {c.galleryTitle}
             </h2>
@@ -212,7 +212,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               <Eyebrow className="reveal-item">{c.pairTitle}</Eyebrow>
               <h2
                 id="project-pair-title"
-                className="reveal-item mt-6 font-display text-[clamp(28px,3vw,44px)] leading-[1.1] font-medium tracking-[-0.02em] text-white"
+                className="reveal-item mt-6 type-h2-sm text-white"
                 style={item(1)}
               >
                 {c.pairLead}
@@ -240,7 +240,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <div className={container}>
           <h2
             id="more-projects-title"
-            className="font-display text-[clamp(28px,3vw,44px)] leading-[1.1] font-medium tracking-[-0.02em] text-ink"
+            className="type-h2-sm text-ink"
           >
             {c.moreTitle}
           </h2>

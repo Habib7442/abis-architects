@@ -12,8 +12,8 @@ export function Logo({ className }: { className?: string }) {
   return (
     <Link
       href="/"
-      aria-label="The ABIS Construction, home"
-      className={cn("inline-flex min-h-11 items-center gap-3 rounded-sm", className)}
+      aria-label="The ABIS Architects, home"
+      className={cn("inline-flex min-h-11 items-center gap-2.5 rounded-sm sm:gap-3", className)}
     >
       <Image
         src="/brand/abis-mark.webp"
@@ -22,12 +22,14 @@ export function Logo({ className }: { className?: string }) {
         height={240}
         loading="eager"
         sizes="96px"
-        className="h-9 w-auto lg:h-10"
+        className="h-7 w-auto sm:h-9 lg:h-10"
       />
-      <span aria-hidden className="border-l border-line pl-3 font-display leading-none text-ink uppercase">
-        <span className="block text-[13px] font-extrabold tracking-[0.12em] lg:text-[14px]">The ABIS</span>
-        <span className="mt-1 block text-[10px] font-semibold tracking-[0.24em] text-slate lg:text-[11px]">
-          Construction
+      <span aria-hidden className="font-sub leading-none text-ink uppercase sm:border-l sm:border-line sm:pl-3">
+        {/* Eurostile Extended is wide (16.8em / 19.6em), so tracking stays small. Phones: mark +
+            one line; the sub-line shows from 420px. */}
+        <span className="block text-[11px] font-bold whitespace-nowrap tracking-[0.04em] min-[380px]:text-[12px] lg:text-[13px]">The ABIS Architects</span>
+        <span className="mt-1 block text-[9px] font-bold whitespace-nowrap tracking-[0.08em] text-slate max-[419px]:hidden lg:text-[10px]">
+          Design &amp; Construction
         </span>
       </span>
     </Link>

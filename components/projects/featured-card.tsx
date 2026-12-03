@@ -51,7 +51,7 @@ export function FeaturedCard({
           <p className="type-chip text-slate">{project.category}</p>
           <h3
             className={cn(
-              "mt-2 font-display leading-tight font-medium tracking-[-0.02em] text-ink",
+              "mt-2 type-h3 text-ink",
               large ? "text-[clamp(26px,2.6vw,40px)]" : "text-[clamp(20px,1.6vw,24px)]",
             )}
           >
