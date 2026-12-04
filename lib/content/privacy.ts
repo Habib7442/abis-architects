@@ -2,15 +2,9 @@
  * /privacy copy, as supplied by the user (4 Dec 2026), plus the DPDP Act 2023 notice points the user
  * approved: Board complaint, 30-day response, nomination, processing outside India, breach notice,
  * named contact. Not legal advice: TODO(content) have a lawyer review. NAP comes from lib/site.ts only.
- * Blocks: a string is a paragraph, { list } is a bullet list, { contact: true } is the contact block.
  */
+import { fullAddress, type LegalSection } from "@/lib/content/legal";
 import { site } from "@/lib/site";
-
-export type LegalBlock = string | { list: string[] } | { contact: true };
-export type LegalSection = { id: string; title: string; blocks: LegalBlock[] };
-
-const a = site.address;
-export const fullAddress = `${a.street}, ${a.city}, ${a.region} ${a.postalCode}`;
 
 export const privacy = {
   meta: {
@@ -137,7 +131,7 @@ export const privacy = {
           ],
         },
         "To make a request, or if you have any concern or complaint about your data, contact us:",
-        { contact: true },
+        { contact: true, person: { name: site.founder.name, role: site.founder.role } },
         "We will respond within 30 days.",
         "If you are not satisfied with our response, you have the right to complain to the Data Protection Board of India.",
       ],
@@ -170,6 +164,3 @@ privacy.sections = privacy.sections.map((sec) => ({
   ...sec,
   blocks: sec.blocks.map((b) => (typeof b === "string" ? b.replace("{rights}", rightsNo) : b)),
 }));
-
-/** Named contact for privacy requests (DPDP Act notice): one of the founders. */
-export const privacyContact = { name: site.founder.name, role: site.founder.role };

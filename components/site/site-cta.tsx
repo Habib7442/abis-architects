@@ -17,7 +17,7 @@ const item = (i: number) => ({ "--i": i }) as CSSProperties;
  */
 export function SiteCta() {
   return (
-    <HideOnRoutes routes={["/estimate", "/contact", "/interiors", "/design", "/privacy"]}>
+    <HideOnRoutes routes={["/estimate", "/contact", "/interiors", "/design", "/privacy", "/terms"]}>
       <CtaPanel />
     </HideOnRoutes>
   );
