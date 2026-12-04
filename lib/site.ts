@@ -59,18 +59,19 @@ export const site = {
   credentials: "Alumni of NIT Trichy and IIT Bombay",
   // Which licence belongs to which founder is not confirmed, so always show them together.
   architectLicences: ["CA/2015/66899", "CA/2019/107263"],
-  // Awards supplied by ABIS (Dec 2026). `schemaName` is the full name used in the JSON-LD `award`.
+  // Awards supplied by ABIS (Dec 2026). Short form for the hero and About; full details, images and
+  // the exact award names (`schemaName`, used in the JSON-LD `award`) match lib/media.ts.
   // TODO(content): award photos / certificates from ABIS, to show on the About page.
   awards: [
     {
       title: "Excellence Award 2026",
       sub: "Architecture & Interior Design",
-      schemaName: "Architecture & Interior Design Excellence Award 2026",
+      schemaName: "Excellence Award 2026",
     },
     {
       title: "Top 100 Architects",
-      sub: "BAIC 2026 · India",
-      schemaName: "BAIC Top 100 Architects of India 2026",
+      sub: "BAIC 2026 · Northeast India",
+      schemaName: "BAIC Design Wall 2026",
     },
   ],
   founder: {
@@ -94,7 +95,7 @@ export const mainNav = [
   { label: "Design", href: "/design" },
   { label: "Construction", href: "/construction" },
   { label: "Interiors", href: "/interiors" },
-  { label: "Projects", href: "/projects" },
+  { label: "Media", href: "/media" },
   { label: "About", href: "/about" },
 ] as const;
 

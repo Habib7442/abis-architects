@@ -1,7 +1,7 @@
-/** /projects and /projects/[slug] copy. Stand-in for Sanity until the CMS exists. */
+/** /construction (all projects) and /projects/[slug] copy. Stand-in for Sanity until the CMS exists. */
 export const projectsPage = {
   meta: {
-    title: "Our projects | The ABIS Architects",
+    title: "Construction: our projects | The ABIS Architects",
     description:
       "Real homes, villas, hotels, temples, mosques and interiors designed and built by The ABIS Architects, from Silchar to across India. No stock photos, no AI images.",
   },
@@ -27,7 +27,7 @@ export const projectsPage = {
   },
   detail: {
     breadcrumbHome: "Home",
-    breadcrumbProjects: "Projects",
+    breadcrumbProjects: "Construction",
     facts: { category: "Category", location: "Location", status: "Status", services: "Services" },
     galleryTitle: "Project gallery",
     pairTitle: "Design vs Reality",

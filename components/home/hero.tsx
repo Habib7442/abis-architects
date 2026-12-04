@@ -128,7 +128,7 @@ export function Hero() {
               <ArrowRight aria-hidden strokeWidth={1.5} className="transition-transform duration-300 group-hover/button:translate-x-1" />
             </Link>
             <Link
-              href="/projects"
+              href="/construction"
               className={cn(
                 buttonVariants({ variant: "pill", size: "pill" }),
                 "w-full border-white/20 bg-black/30 text-white backdrop-blur-[12px] hover:border-gold sm:w-auto",

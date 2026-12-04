@@ -38,7 +38,7 @@ export function SiteFooter() {
   ];
   const company = [
     { label: "About", href: "/about" },
-    { label: "Projects", href: "/projects" },
+    { label: "Media", href: "/media" },
     { label: "Contact", href: "/contact" },
   ];
 

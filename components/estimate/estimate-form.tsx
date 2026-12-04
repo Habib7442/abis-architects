@@ -12,6 +12,13 @@ import { isIndianMobile, toPhoneDigits } from "@/lib/validation";
 const { steps, errors } = estimate;
 const TOTAL = 5;
 
+/** `?service=` values that preselect a step 1 answer. */
+const SERVICE_PRESETS: Record<string, string> = {
+  interiors: steps.need.options[3],
+  design: steps.need.options[1],
+  construction: steps.need.options[2],
+};
+
 type Answers = {
   need: string;
   type: string;
@@ -94,6 +101,14 @@ export function EstimateForm() {
   const firstRender = useRef(true);
   const id = useId();
 
+  // Preselect step 1 from the link, e.g. /estimate?service=interiors from the /interiors page.
+  useEffect(() => {
+    const service = new URLSearchParams(window.location.search).get("service");
+    const preset = service && SERVICE_PRESETS[service];
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the URL once after hydration
+    if (preset) setA((prev) => (prev.need ? prev : { ...prev, need: preset }));
+  }, []);
+
   // Move focus to the new step's heading (not on first load).
   useEffect(() => {
     if (firstRender.current) {
@@ -147,7 +162,7 @@ export function EstimateForm() {
           <Link href="/" className={buttonVariants({ variant: "pill-light", size: "pill" })}>
             Back to home
           </Link>
-          <Link href="/projects" className={cn(buttonVariants({ variant: "secondary-dark", size: "pill" }), "rounded-full")}>
+          <Link href="/construction" className={cn(buttonVariants({ variant: "secondary-dark", size: "pill" }), "rounded-full")}>
             See our projects
           </Link>
         </div>

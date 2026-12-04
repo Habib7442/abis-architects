@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
 function Breadcrumbs({ p }: { p: Flagship }) {
   const crumbs = [
     { name: c.breadcrumbHome, href: "/" },
-    { name: c.breadcrumbProjects, href: "/projects" },
+    { name: c.breadcrumbProjects, href: "/construction" },
     { name: p.name, href: `/projects/${p.slug}` },
   ];
   const jsonLd = {

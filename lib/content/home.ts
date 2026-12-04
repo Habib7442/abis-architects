@@ -121,7 +121,7 @@ export const home = {
     titleAccent: "Real families.",
     aside: "Every project here is designed by our in-house team. No stock photos, no AI images.",
     allLabel: "All",
-    viewAll: { label: "View all projects", href: "/projects" },
+    viewAll: { label: "View all projects", href: "/construction" },
   },
 
   // Stand-in for Sanity `processStep` documents (AGENTS §9).
@@ -171,7 +171,7 @@ export const home = {
     lead: "Our 3D designs next to the real buildings. Same team, same details.",
     // Em dash from the brief replaced with a colon (AGENTS §8).
     proof: "Every project on this site is real: designed and built by our own team.",
-    viewAll: { label: "See all projects", href: "/projects" },
+    viewAll: { label: "See all projects", href: "/construction" },
     designLabel: "3D design",
     pairs: [
       {

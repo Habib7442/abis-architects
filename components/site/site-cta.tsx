@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { HideOnRoutes } from "@/components/site/hide-on-routes";
@@ -17,7 +17,33 @@ const item = (i: number) => ({ "--i": i }) as CSSProperties;
  */
 export function SiteCta() {
   return (
-    <HideOnRoutes routes={["/estimate", "/contact"]}>
+    <HideOnRoutes routes={["/estimate", "/contact", "/interiors"]}>
+      <CtaPanel />
+    </HideOnRoutes>
+  );
+}
+
+/** The CTA band itself. Pages with their own CTA copy (e.g. /interiors) render it directly. */
+export function CtaPanel({
+  eyebrow = "Have a plot?",
+  title = (
+    <>
+      Let&apos;s build something <em className="type-accent">you&apos;ll be proud of.</em>
+    </>
+  ),
+  text = `Tell us about your plot and your plans. We'll get back to you ${site.responseTime}.`,
+  href = estimateHref,
+  estimateLabel = "Get free estimate",
+  whatsappLabel = "Chat on WhatsApp",
+}: {
+  eyebrow?: string;
+  title?: ReactNode;
+  text?: string;
+  href?: string;
+  estimateLabel?: string;
+  whatsappLabel?: string;
+}) {
+  return (
       <section
         data-theme="dark"
         aria-labelledby="site-cta-title"
@@ -40,21 +66,20 @@ export function SiteCta() {
         />
 
         <Reveal className="mx-auto flex max-w-[1320px] flex-col items-center px-(--pad) text-center">
-          <Eyebrow className="reveal-item">Have a plot?</Eyebrow>
+          <Eyebrow className="reveal-item">{eyebrow}</Eyebrow>
           <h2
             id="site-cta-title"
             className="reveal-item mt-6 max-w-[16ch] type-h1 text-white"
             style={item(1)}
           >
-            Let&apos;s build something{" "}
-            <em className="type-accent">you&apos;ll be proud of.</em>
+            {title}
           </h2>
           <p className="reveal-item mt-6 max-w-[46ch] text-[17px] leading-[1.6] text-white/80" style={item(2)}>
-            Tell us about your plot and your plans. We&apos;ll get back to you {site.responseTime}.
+            {text}
           </p>
           <div className="reveal-item mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row" style={item(3)}>
-            <Link href={estimateHref} className={cn(buttonVariants({ variant: "pill-light", size: "pill" }), "w-full sm:w-auto")}>
-              Get free estimate
+            <Link href={href} className={cn(buttonVariants({ variant: "pill-light", size: "pill" }), "w-full sm:w-auto")}>
+              {estimateLabel}
               <ArrowRight aria-hidden strokeWidth={1.5} className="transition-transform group-hover/button:translate-x-1" />
             </Link>
             <a
@@ -64,7 +89,7 @@ export function SiteCta() {
               className={cn(buttonVariants({ variant: "whatsapp", size: "pill" }), "w-full rounded-full sm:w-auto")}
             >
               <MessageCircle aria-hidden strokeWidth={1.5} />
-              Chat on WhatsApp
+              {whatsappLabel}
             </a>
           </div>
           <p className="reveal-item mt-6 text-base text-white/70" style={item(4)}>
@@ -75,6 +100,5 @@ export function SiteCta() {
           </p>
         </Reveal>
       </section>
-    </HideOnRoutes>
   );
 }

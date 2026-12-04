@@ -17,6 +17,9 @@ export type LightboxItem = {
   label?: string;
   /** Extra line under the title (location, status badge…). */
   meta?: ReactNode;
+  /** Natural size of a small photo: it is shown no larger than this. Omit for full-size photos. */
+  maxWidth?: number;
+  maxHeight?: number;
 };
 
 /**
@@ -95,7 +98,14 @@ export function Lightbox({
                   onPointerUp={onPointerUp}
                   onPointerCancel={() => (startX.current = null)}
                 >
-                  <Image key={item.key} src={item.src} alt={item.alt} fill sizes="100vw" className="object-contain" draggable={false} />
+                  {item.maxWidth ? (
+                    // Small photo: capped at its natural size, centred, never stretched.
+                    <div className="absolute inset-0 m-auto" style={{ maxWidth: item.maxWidth, maxHeight: item.maxHeight }}>
+                      <Image key={item.key} src={item.src} alt={item.alt} fill sizes={`${item.maxWidth}px`} className="object-contain" draggable={false} />
+                    </div>
+                  ) : (
+                    <Image key={item.key} src={item.src} alt={item.alt} fill sizes="100vw" className="object-contain" draggable={false} />
+                  )}
                 </div>
                 <button type="button" onClick={() => go(1)} aria-label={`Next ${noun}`} className={cn(navBtn, "max-md:hidden")}>
                   <ArrowRight aria-hidden strokeWidth={1.5} className="size-5" />

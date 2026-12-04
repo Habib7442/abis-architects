@@ -1,13 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { Reveal } from "@/components/motion/reveal";
 import { Lightbox, type LightboxItem } from "@/components/site/lightbox";
-import { cropStyle, statusLabel, WATERMARK_SCALE, type GalleryCategory, type ProjectImage, type ProjectStatus } from "@/lib/projects";
+import { cropStyle, statusLabel, WATERMARK_SCALE, type ProjectImage, type ProjectStatus } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
-type Filter = GalleryCategory | "all";
+type Filter = string;
 type StatusFilter = ProjectStatus | "all";
 type Selection = { category: Filter; status: StatusFilter };
 const FADE_MS = 200;
@@ -33,6 +33,16 @@ function Pill({ label, n, active, small, onClick }: { label: string; n: number; 
   );
 }
 
+/** Column count from the md (768) / lg (1024) breakpoints; null on the server and during hydration. */
+const MQ = ["(min-width: 1024px)", "(min-width: 768px)"] as const;
+function subscribeCols(cb: () => void) {
+  const lists = MQ.map((q) => window.matchMedia(q));
+  lists.forEach((l) => l.addEventListener("change", cb));
+  return () => lists.forEach((l) => l.removeEventListener("change", cb));
+}
+const getCols = () => (window.matchMedia(MQ[0]).matches ? 3 : window.matchMedia(MQ[1]).matches ? 2 : 1);
+const getServerCols = () => null;
+
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
@@ -53,8 +63,8 @@ function distribute(items: ProjectImage[], cols: number) {
 /**
  * Masonry gallery with optional sticky category filters, "Load more" paging and the shared
  * lightbox (which moves through the whole current filter). Three column layouts (1 / 2 / 3)
- * are rendered and shown per breakpoint with CSS, so there is no layout jump on hydration;
- * lazy images in the hidden layouts (display:none) are never fetched.
+ * are server-rendered and shown per breakpoint with CSS, so there is no layout jump on hydration;
+ * after hydration only the matching layout stays mounted.
  */
 export function MasonryGallery({
   images,
@@ -64,10 +74,16 @@ export function MasonryGallery({
   pageSize,
   loadMoreLabel = "Load more",
   filterLabel = "Filter projects",
+  categoryOf = (i) => i.category,
+  uniform = false,
 }: {
   images: ProjectImage[];
   /** Omit to hide the filter bar. */
-  categories?: GalleryCategory[];
+  categories?: string[];
+  /** What a category pill matches and the tile / lightbox label shows. Default: the project category. */
+  categoryOf?: (img: ProjectImage) => string;
+  /** Uniform 4:3 grid (rows end level, tiles at most ~380px wide) instead of masonry. */
+  uniform?: boolean;
   /** Status filter (All · Completed · In progress); only images with a known status match. */
   statuses?: ProjectStatus[];
   allLabel?: string;
@@ -83,9 +99,12 @@ export function MasonryGallery({
   const [open, setOpen] = useState<number | null>(null);
   const timer = useRef<number | undefined>(undefined);
   const topRef = useRef<HTMLDivElement>(null);
+  // The server HTML has all three layouts (CSS picks one, so nothing jumps). After hydration only
+  // the matching one is rendered, so images in the hidden layouts never load.
+  const cols = useSyncExternalStore(subscribeCols, getCols, getServerCols);
 
   const matches = (i: ProjectImage, sel: Selection) =>
-    (sel.category === "all" || i.category === sel.category) && (sel.status === "all" || i.status === sel.status);
+    (sel.category === "all" || categoryOf(i) === sel.category) && (sel.status === "all" || i.status === sel.status);
   const filtered = images.filter((i) => matches(i, shown));
   const visible = filtered.slice(0, count);
   const remaining = filtered.length - visible.length;
@@ -121,8 +140,8 @@ export function MasonryGallery({
   const countFor = (sel: Selection) => images.filter((i) => matches(i, sel)).length;
   const tabs: { value: Filter; label: string; n: number }[] = categories
     ? [
-        { value: "all" as Filter, label: allLabel, n: countFor({ ...filter, category: "all" }) },
-        ...categories.map((c) => ({ value: c as Filter, label: c as string, n: countFor({ ...filter, category: c }) })),
+        { value: "all", label: allLabel, n: countFor({ ...filter, category: "all" }) },
+        ...categories.map((c) => ({ value: c, label: c, n: countFor({ ...filter, category: c }) })),
       ]
     : [];
   const statusTabs: { value: StatusFilter; label: string; n: number }[] = statuses
@@ -134,6 +153,9 @@ export function MasonryGallery({
 
   const tile = ({ img, index }: { img: ProjectImage; index: number }, sizes: string) => {
     const crop = cropStyle(img);
+    // Uniform tiles are at most ~380x285: a photo smaller than that is shown whole (contain) over a
+    // blurred copy of itself, so it is never stretched past its natural size.
+    const small = uniform && (img.width < 380 || img.height < 285);
     return (
       <Reveal key={img.id}>
         <button
@@ -141,8 +163,17 @@ export function MasonryGallery({
           aria-haspopup="dialog"
           onClick={() => setOpen(index)}
           className="reveal-item group relative block w-full overflow-hidden rounded-sm bg-concrete-2"
-          style={{ aspectRatio: `${img.width} / ${img.height}` }}
+          style={{ aspectRatio: uniform ? "4 / 3" : `${img.width} / ${img.height}` }}
         >
+          {small && (
+            <Image
+              src={img.src}
+              alt=""
+              fill
+              sizes="200px"
+              className="scale-110 object-cover opacity-50 blur-xl"
+            />
+          )}
           <Image
             src={img.src}
             alt={img.alt}
@@ -150,10 +181,11 @@ export function MasonryGallery({
             sizes={sizes}
             placeholder="blur"
             blurDataURL={img.blurDataURL}
-            className="scale-(--base-scale) object-cover transition-transform duration-700 ease-arch group-hover:scale-(--hover-scale) motion-reduce:transition-none motion-reduce:group-hover:scale-(--base-scale)"
+            className="scale-(--base-scale) transition-transform duration-700 ease-arch group-hover:scale-(--hover-scale) motion-reduce:transition-none motion-reduce:group-hover:scale-(--base-scale)"
             style={
               {
                 ...crop,
+                objectFit: small ? "contain" : "cover",
                 "--base-scale": crop ? WATERMARK_SCALE : 1,
                 "--hover-scale": (crop ? WATERMARK_SCALE : 1) * 1.04,
               } as CSSProperties
@@ -168,7 +200,7 @@ export function MasonryGallery({
             aria-hidden
             className="absolute bottom-4 left-4 translate-y-1 type-chip text-white opacity-0 transition-[opacity,transform] duration-300 ease-arch group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
           >
-            {img.category}
+            {categoryOf(img)}
           </span>
           <span className="sr-only">Open larger image</span>
         </button>
@@ -180,8 +212,10 @@ export function MasonryGallery({
     key: i.id,
     src: i.src,
     alt: i.alt,
-    title: i.category,
+    title: categoryOf(i),
     meta: i.location ?? undefined,
+    // Photos under 1000px wide are shown at no more than their natural size.
+    ...(i.width < 1000 && { maxWidth: i.width, maxHeight: i.height }),
   }));
 
   return (
@@ -216,21 +250,33 @@ export function MasonryGallery({
           fading && "opacity-0",
         )}
       >
-        <div className="flex flex-col gap-4 md:hidden">{visible.map((img, index) => tile({ img, index }, "100vw"))}</div>
-        <div className="hidden gap-4 md:flex lg:hidden">
-          {distribute(visible, 2).map((col, c) => (
-            <div key={c} className="flex min-w-0 flex-1 flex-col gap-4">
-              {col.map((t) => tile(t, "50vw"))}
-            </div>
-          ))}
-        </div>
-        <div className="hidden gap-4 lg:flex">
-          {distribute(visible, 3).map((col, c) => (
-            <div key={c} className="flex min-w-0 flex-1 flex-col gap-4">
-              {col.map((t) => tile(t, "(min-width: 1320px) 390px, 33vw"))}
-            </div>
-          ))}
-        </div>
+        {uniform && (
+          // Tiles 280 to ~380px wide: 4 columns at 1440, 2 at 768, 1 on phones.
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,280px),1fr))] gap-4">
+            {visible.map((img, index) => tile({ img, index }, "(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"))}
+          </div>
+        )}
+        {!uniform && (cols === null || cols === 1) && (
+          <div className="flex flex-col gap-4 md:hidden">{visible.map((img, index) => tile({ img, index }, "100vw"))}</div>
+        )}
+        {!uniform && (cols === null || cols === 2) && (
+          <div className="hidden gap-4 md:flex lg:hidden">
+            {distribute(visible, 2).map((col, c) => (
+              <div key={c} className="flex min-w-0 flex-1 flex-col gap-4">
+                {col.map((t) => tile(t, "50vw"))}
+              </div>
+            ))}
+          </div>
+        )}
+        {!uniform && (cols === null || cols === 3) && (
+          <div className="hidden gap-4 lg:flex">
+            {distribute(visible, 3).map((col, c) => (
+              <div key={c} className="flex min-w-0 flex-1 flex-col gap-4">
+                {col.map((t) => tile(t, "(min-width: 1320px) 390px, 33vw"))}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {remaining > 0 && (

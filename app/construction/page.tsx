@@ -14,11 +14,11 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: c.meta.title,
   description: c.meta.description,
-  alternates: { canonical: "/projects" },
+  alternates: { canonical: "/construction" },
   openGraph: {
     title: c.meta.title,
     description: c.meta.description,
-    url: "/projects",
+    url: "/construction",
     images: [site.ogImage],
   },
 };
