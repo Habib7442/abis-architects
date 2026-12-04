@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check, CircleCheck } from "lucide-react";
-import { Field, fieldError, fieldInput, fieldLabel, fieldSelect, PhonePrefix } from "@/components/forms/fields";
+import { Field, fieldError, fieldInput, fieldLabel, fieldSelect, PhonePrefix, PrivacyLink } from "@/components/forms/fields";
 import { buttonVariants } from "@/components/ui/button";
 import { estimate } from "@/lib/content/estimate";
 import { cn } from "@/lib/utils";
@@ -371,7 +371,10 @@ export function EstimateForm() {
                     className="mt-0.5 size-5 shrink-0 cursor-pointer accent-[#cfa548]"
                     required
                   />
-                  {steps.details.consent}
+                  <span>
+                    {steps.details.consent}
+                    <PrivacyLink />
+                  </span>
                 </label>
                 {err.consent && (
                   <p id={`${id}-consent-err`} className={errorText}>

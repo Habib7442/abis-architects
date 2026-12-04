@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
-import { Field, fieldError, fieldInput, fieldSelect, PhonePrefix } from "@/components/forms/fields";
+import { Field, fieldError, fieldInput, fieldSelect, PhonePrefix, PrivacyLink } from "@/components/forms/fields";
 import { buttonVariants } from "@/components/ui/button";
 import { contact } from "@/lib/content/contact";
 import { site } from "@/lib/site";
@@ -211,7 +211,10 @@ export function ContactForm() {
               className="mt-0.5 size-5 shrink-0 cursor-pointer accent-[#cfa548]"
               required
             />
-            {f.consent}
+            <span>
+              {f.consent}
+              <PrivacyLink />
+            </span>
           </label>
           {err.consent && (
             <p id={`${id}-consent-err`} className={fieldError}>

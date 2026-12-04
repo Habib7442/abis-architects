@@ -46,7 +46,7 @@ export const estimate = {
       name: { label: "Your name" },
       phone: { label: "Phone number" },
       message: { label: "Anything else? (optional)", placeholder: "Plot facing, budget, number of rooms…" },
-      consent: "You can contact me on WhatsApp or phone.",
+      consent: "You can contact me by phone or WhatsApp.",
     },
   },
 

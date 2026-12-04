@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 /** Shared dark form styles (/estimate, /contact): 48px inputs, gold border on focus, red on error. */
@@ -32,5 +33,19 @@ export function PhonePrefix() {
     <span className="flex h-12 items-center rounded-l-sm border border-r-0 border-white/15 bg-white/[0.06] px-3.5 text-base text-[#c9ced3]">
       +91
     </span>
+  );
+}
+
+/** Link to /privacy after the consent text on every form. */
+export function PrivacyLink() {
+  return (
+    <>
+      {" "}
+      See our{" "}
+      <Link href="/privacy" className="text-gold underline underline-offset-4 hover:no-underline">
+        Privacy Policy
+      </Link>
+      .
+    </>
   );
 }
