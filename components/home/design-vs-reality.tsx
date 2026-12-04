@@ -15,10 +15,10 @@ const item = (i: number) => ({ "--i": i }) as CSSProperties;
  * (`bg-night` + `data-theme="dark"`), like "Our projects".
  */
 /** `showViewAll={false}` on /projects itself (the button would link to the same page). */
-export function DesignVsReality({ showViewAll = true }: { showViewAll?: boolean }) {
+export function DesignVsReality({ showViewAll = true, className }: { showViewAll?: boolean; className?: string }) {
   const c = home.designVsReality;
   return (
-    <section data-theme="dark" aria-labelledby="design-vs-reality-title" className="bg-night py-16 text-white lg:py-24">
+    <section data-theme="dark" aria-labelledby="design-vs-reality-title" className={cn("bg-night py-16 text-white lg:py-24", className)}>
       <div className="mx-auto max-w-[1320px] px-(--pad)">
         <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16">
           <div className="lg:col-span-7">

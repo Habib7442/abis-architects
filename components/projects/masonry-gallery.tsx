@@ -76,6 +76,7 @@ export function MasonryGallery({
   filterLabel = "Filter projects",
   categoryOf = (i) => i.category,
   uniform = false,
+  hoverTag,
 }: {
   images: ProjectImage[];
   /** Omit to hide the filter bar. */
@@ -84,6 +85,8 @@ export function MasonryGallery({
   categoryOf?: (img: ProjectImage) => string;
   /** Uniform 4:3 grid (rows end level, tiles at most ~380px wide) instead of masonry. */
   uniform?: boolean;
+  /** Hover tag as a small black pill (bottom-left) instead of the default gradient + label. */
+  hoverTag?: (img: ProjectImage) => string;
   /** Status filter (All · Completed · In progress); only images with a known status match. */
   statuses?: ProjectStatus[];
   allLabel?: string;
@@ -191,17 +194,29 @@ export function MasonryGallery({
               } as CSSProperties
             }
           />
-          {/* Category label fades in on hover / focus */}
-          <span
-            aria-hidden
-            className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-black/70 to-transparent opacity-0 transition-opacity duration-300 ease-arch group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
-          />
-          <span
-            aria-hidden
-            className="absolute bottom-4 left-4 translate-y-1 type-chip text-white opacity-0 transition-[opacity,transform] duration-300 ease-arch group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
-          >
-            {categoryOf(img)}
-          </span>
+          {hoverTag ? (
+            /* Category pill fades in on hover / focus */
+            <span
+              aria-hidden
+              className="absolute bottom-3 left-3 translate-y-1 rounded-full bg-black/60 px-2.5 py-1 font-sub text-[11px] leading-none font-bold tracking-[0.08em] text-white uppercase opacity-0 backdrop-blur-sm transition-[opacity,transform] duration-300 ease-arch group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
+            >
+              {hoverTag(img)}
+            </span>
+          ) : (
+            <>
+              {/* Category label fades in on hover / focus */}
+              <span
+                aria-hidden
+                className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-black/70 to-transparent opacity-0 transition-opacity duration-300 ease-arch group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+              />
+              <span
+                aria-hidden
+                className="absolute bottom-4 left-4 translate-y-1 type-chip text-white opacity-0 transition-[opacity,transform] duration-300 ease-arch group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
+              >
+                {categoryOf(img)}
+              </span>
+            </>
+          )}
           <span className="sr-only">Open larger image</span>
         </button>
       </Reveal>

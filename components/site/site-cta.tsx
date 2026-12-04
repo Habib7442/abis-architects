@@ -17,7 +17,7 @@ const item = (i: number) => ({ "--i": i }) as CSSProperties;
  */
 export function SiteCta() {
   return (
-    <HideOnRoutes routes={["/estimate", "/contact", "/interiors"]}>
+    <HideOnRoutes routes={["/estimate", "/contact", "/interiors", "/design"]}>
       <CtaPanel />
     </HideOnRoutes>
   );
@@ -47,17 +47,20 @@ export function CtaPanel({
       <section
         data-theme="dark"
         aria-labelledby="site-cta-title"
-        className="relative isolate overflow-hidden bg-night py-20 text-white lg:py-[120px]"
+        className="relative isolate bg-night py-20 text-white lg:py-[120px]"
       >
-        <Image
-          src="/projects/raw/10-contemporary-tropical-homes/10-044.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          // Render has a watermark bottom-left: scale from the top-right so it falls out of frame.
-          className="-z-20 scale-[1.18] object-cover object-[70%_40%]"
-          style={{ transformOrigin: "100% 0%" }}
-        />
+        {/* Only the scaled background is clipped (its own layer), never the heading. */}
+        <div aria-hidden className="absolute inset-0 -z-20 overflow-hidden">
+          <Image
+            src="/projects/raw/10-contemporary-tropical-homes/10-044.webp"
+            alt=""
+            fill
+            sizes="100vw"
+            // Render has a watermark bottom-left: scale from the top-right so it falls out of frame.
+            className="scale-[1.18] object-cover object-[70%_40%]"
+            style={{ transformOrigin: "100% 0%" }}
+          />
+        </div>
         <div aria-hidden className="absolute inset-0 -z-10 bg-black/70" />
         {/* Blueprint grid (DESIGN §6) */}
         <div
@@ -69,7 +72,7 @@ export function CtaPanel({
           <Eyebrow className="reveal-item">{eyebrow}</Eyebrow>
           <h2
             id="site-cta-title"
-            className="reveal-item mt-6 max-w-[16ch] type-h1 text-white"
+            className="reveal-item mt-6 max-w-[16ch] type-h1 leading-[1.2]! text-white"
             style={item(1)}
           >
             {title}
