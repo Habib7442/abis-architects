@@ -3,7 +3,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { flagshipImages, flagships } from "@/lib/projects";
 import { siteUrl } from "@/lib/site";
 import { sanityImageUrl } from "@/sanity/lib/image";
-import { getPhotosByLegacyId, getSite } from "@/sanity/lib/queries";
+import { getSite } from "@/sanity/lib/queries";
 
 const abs = (path: string) => new URL(path, siteUrl).toString();
 
@@ -17,10 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   cacheLife("max");
   cacheTag("sanity");
 
-  const allFlagshipIds = Array.from(new Set(flagships.flatMap((p) => p.imageIds)));
-  const [site, sanityPhotos] = await Promise.all([getSite(), getPhotosByLegacyId(allFlagshipIds)]);
-
-  const photoById = new Map(sanityPhotos.map((p) => [p.id, p]));
+  const site = await getSite();
   const lastModified = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -90,17 +87,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const projectRoutes: MetadataRoute.Sitemap = flagships.map((project) => {
-    const fallbackImages = flagshipImages(project);
-    const images = project.imageIds
-      .map((id, index) => {
-        const sanityPhoto = photoById.get(id);
-        if (sanityPhoto) {
-          return sanityImageUrl(sanityPhoto.image, { width: 1200 });
-        }
-        const fallback = fallbackImages[index];
-        return fallback ? abs(fallback.src) : null;
-      })
-      .filter((url): url is string => Boolean(url));
+    const images = flagshipImages(project).map((img) => abs(img.src));
 
     return {
       url: abs(`/projects/${project.slug}`),
