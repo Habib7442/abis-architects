@@ -1,7 +1,7 @@
 # Verify: Sanity CMS phase 1 · spec 0001 (with 0002) · updated 2026-12-05
 _Steps derived from spec 0001 and 0002 acceptance criteria. `/check verify` runs these; `/test` locks the durable ones._
 
-Covers build plan tasks 5, 6, 8 and 9. Steps for later tasks get appended as they land.
+Covers build plan tasks 5, 6, 8, 9 and 11. Steps for later tasks get appended as they land.
 
 ## UI / manual
 - [ ] Run `npm run dev`, open `http://localhost:3000/studio`, sign in with Sanity → the Studio loads with no site header, footer, mobile action bar or WhatsApp button → AC-1
@@ -64,6 +64,15 @@ Covers build plan tasks 5, 6, 8 and 9. Steps for later tasks get appended as the
 - [ ] After deploy: change the phone in Site settings and publish → within 60 seconds the header, footer, contact form and the page source JSON-LD all show the new number, with no redeploy; change it back → AC-2
 - [ ] After deploy: unpublish then republish an interiors gallery photo → the webhook's attempt log in sanity.io/manage shows 200 for both → AC-3
 
+## All photos migrated (task 11)
+- [ ] `npm run sanity:migrate -- --dry` → prints 125 photos (0 to create once migrated), 113 in the gallery order, 23 other images, and writes nothing → AC-10
+- [ ] `npx sanity exec scripts/sanity/check-uploads.ts --with-user-token` → "Every local file is in Sanity" (149 files, 137 distinct; 12 are byte for byte copies stored once) → AC-10
+- [ ] Same command → "Projects gallery: 113 photos, same order as today" and "Design gallery: 66 photos, same order as today" → AC-6 (data)
+- [ ] `npm run sanity:migrate` twice → Before and After both read photos 125, assets 137 on the second run → AC-10
+- [ ] In the Studio, "Gallery order (Projects and Design)" lists 113 photos starting 03-007, 03-008, 03-009; drag one, rerun the migration → the dragged position stays (orderRank is only set when missing) → AC-4
+- [ ] In the Studio, open a render (for example 03-007) → kind Render, watermark set (bottom right for 03-007), status hidden; open a site photo (for example 31-001) → kind Site photo, status Under construction → AC-6 (data)
+- [ ] In the Studio, "All photos" shows 125 photos, each with alt text; the 10 skipped raw images (logo, collage, text posts) are not photos, only images in the media picker → AC-4
+
 ## Acceptance-criteria coverage
 - AC-1 · Studio loads bare and noindex; build lists the route
 - AC-4 · alt required, read only legacy ID, conditional watermark, drag order, singleton lock, settings field rules
@@ -79,4 +88,6 @@ Covers build plan tasks 5, 6, 8 and 9. Steps for later tasks get appended as the
 - AC-G5 · room pills from the list in the fixed order
 - AC-3 · signature required (401 missing, wrong or non JSON), valid call refreshes the `sanity` tag, webhook filter (task 9)
 - AC-2 · settings edit live within 60s after publish (task 9, once the webhook is set up after deploy)
-- Not yet covered (later tasks): AC-6, AC-7, AC-10 (photos beyond interiors), AC-12, AC-13
+- AC-10 · rerun makes no duplicates for all 125 photos and 137 images (task 11)
+- AC-6 · gallery data and order in Sanity match today (task 11); the page render is task 12
+- Not yet covered (later tasks): AC-6 (render, task 12), AC-7, AC-12, AC-13
