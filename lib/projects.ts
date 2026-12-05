@@ -50,7 +50,7 @@ const SKIP = new Set([
 // (not copied to public/).
 
 /** Slide folders that are 3D renders; only these carry the ABIS watermark. */
-const RENDER_FOLDERS = new Set(["03", "04", "05", "06", "07", "09", "10", "12", "13", "14", "15", "20"]);
+export const RENDER_FOLDERS = new Set(["03", "04", "05", "06", "07", "09", "10", "12", "13", "14", "15", "20"]);
 
 /** Where the gold-pixel detector was wrong (checked by eye). */
 const WATERMARK_OVERRIDES: Record<string, WatermarkCorner | null> = {

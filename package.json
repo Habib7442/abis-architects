@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sanity:migrate": "sanity exec scripts/sanity/migrate.ts --with-user-token --"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

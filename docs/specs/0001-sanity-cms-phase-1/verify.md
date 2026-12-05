@@ -33,6 +33,14 @@ Covers build plan task 5 (schemas and Studio structure). Steps for later tasks g
 - [ ] `npm run build` → succeeds and lists `/studio/[[...tool]]` → AC-1
 - [ ] Unset `NEXT_PUBLIC_SANITY_PROJECT_ID` and run `npm run build` → fails naming that variable → AC-11
 
+## Migration (task 6)
+- [ ] `npm run sanity:migrate -- --dry` → lists the photos, settings, 5 Spaces cards and 20 gallery entries; writes nothing → AC-10
+- [ ] Run `npm run sanity:migrate` twice → the second run reports "0 to create, 20 to update" and its After counts equal its Before counts (20 photos, 22 images, 1 settings, 1 interiors page) → AC-10
+- [ ] `npx sanity documents validate -y` → 22 valid documents, 0 errors, 0 warnings → AC-4
+- [ ] Query the interiors gallery (`*[_id=="interiorsPage"][0].gallery[]{room, "id": photo->legacyId}`) → same 20 photos, order and rooms as `tagged` in lib/content/interiors.ts → AC-G1
+- [ ] In the Studio, the 12 `s` photos have an empty Show on and the 8 numbered interiors photos have Projects → AC-G4
+- [ ] Site settings in the Studio show the same phone, address, hours, rating and figures as lib/site.ts; Rating last checked is 2026-11-21 → AC-2 (source values)
+
 ## Acceptance-criteria coverage
 - AC-1 · Studio loads bare and noindex; build lists the route
 - AC-4 · alt required, read only legacy ID, conditional watermark, drag order, singleton lock, settings field rules
