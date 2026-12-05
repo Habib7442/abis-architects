@@ -6,6 +6,8 @@ import { sanityImageUrl } from "@/sanity/lib/image";
 import { getSite } from "@/sanity/lib/queries";
 
 const abs = (path: string) => new URL(path, siteUrl).toString();
+/** Next.js does not XML-escape `&` in `MetadataRoute.Sitemap` `images`; escape bare `&` for valid XML. */
+const escapeXmlUrl = (url: string) => url.replace(/&(?!amp;|lt;|gt;|quot;|apos;|#)/g, "&amp;");
 
 /**
  * Detailed XML sitemap at /sitemap.xml.
@@ -26,14 +28,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified,
       changeFrequency: "weekly",
       priority: 1.0,
-      images: [site.ogImage.url],
+      images: [escapeXmlUrl(site.ogImage.url)],
     },
     {
       url: abs("/design"),
       lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
-      images: [sanityImageUrl(site.designHero, { width: 1200 })],
+      images: [escapeXmlUrl(sanityImageUrl(site.designHero, { width: 1200 }))],
     },
     {
       url: abs("/construction"),
@@ -46,7 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
-      images: [sanityImageUrl(site.interiorsHero, { width: 1200 })],
+      images: [escapeXmlUrl(sanityImageUrl(site.interiorsHero, { width: 1200 }))],
     },
     {
       url: abs("/estimate"),
