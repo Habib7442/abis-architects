@@ -37,6 +37,9 @@ export async function generateMetadata(): Promise<Metadata> {
       description: `Architects and builders in Silchar. Design, construction and interiors by one team, since ${site.foundedYear}.`,
       images: [site.ogImage],
     },
+    ...(process.env.GOOGLE_SITE_VERIFICATION
+      ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+      : {}),
   };
 }
 

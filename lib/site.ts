@@ -100,12 +100,10 @@ export const mainNav = [
 ] as const;
 
 /**
- * Absolute site URL for metadata (canonical, OG images). TODO(client): set NEXT_PUBLIC_SITE_URL to
- * the live domain; on Vercel the production URL is used automatically until then.
+ * Absolute site URL for metadata (canonical, OG images, sitemap, robots, JSON-LD).
+ * Defaults to the production domain; override with NEXT_PUBLIC_SITE_URL if needed.
  */
-export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.abisarchitects.in").replace(/\/+$/, "");
 
 /** Every "Get free estimate" CTA links here (the Smart Estimator). */
 export const estimateHref = "/estimate";
