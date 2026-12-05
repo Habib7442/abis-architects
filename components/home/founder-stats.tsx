@@ -5,12 +5,13 @@ import { Reveal } from "@/components/motion/reveal";
 import { FounderPortrait } from "@/components/site/founder-portrait";
 import { StatsRow } from "@/components/site/stats-row";
 import { Chip } from "@/components/ui/chip";
-import { home } from "@/lib/content/home";
+import { getHomeContent } from "@/lib/content/home";
+import { getSite } from "@/sanity/lib/queries";
 
 const item = (i: number) => ({ "--i": i }) as CSSProperties;
 
-export function FounderStats() {
-  const { about } = home;
+export async function FounderStats() {
+  const { about } = getHomeContent(await getSite());
   return (
     <section aria-labelledby="about-title" className="bg-concrete pt-16 pb-16 lg:pt-24 lg:pb-24">
       <Reveal className="mx-auto max-w-[1320px] px-(--pad)">

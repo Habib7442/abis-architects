@@ -1,10 +1,12 @@
+"use client";
+
 import Image from "next/image";
 import { LinkedinIcon } from "@/components/site/social-icons";
-import { site } from "@/lib/site";
+import { useSite } from "@/components/site/site-settings";
 import { cn } from "@/lib/utils";
 
-/** The gold social badges (/public/social), in this order. */
-const badges = [
+/** The gold social badges (/public/social), in this order. Links come from the site settings. */
+const badgesFor = (site: ReturnType<typeof useSite>) => [
   { name: "Instagram", src: "/social/instagram.webp", href: site.socials.instagram },
   { name: "YouTube", src: "/social/youtube.webp", href: site.youtubeChannel },
   { name: "Facebook", src: "/social/facebook.webp", href: site.socials.facebook },
@@ -28,6 +30,8 @@ export function GoldSocials({
   linkedin?: boolean;
   className?: string;
 }) {
+  const site = useSite();
+  const badges = badgesFor(site);
   return (
     <ul className={cn("flex items-center gap-3.5", className)}>
       {badges.map((b) => (

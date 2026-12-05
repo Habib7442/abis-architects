@@ -20,7 +20,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { getCliClient } from "sanity/cli";
 import { designImages, designHero } from "../../lib/content/design";
-import { interiorImage, interiorImages, interiors, interiorsHero } from "../../lib/content/interiors";
+import { getInteriorsContent, interiorImage, interiorImages, interiorsHero } from "../../lib/content/interiors";
 import { RENDER_FOLDERS, galleryImages, type ProjectImage } from "../../lib/projects";
 import { site } from "../../lib/site";
 import { apiVersion } from "../../sanity/env";
@@ -28,6 +28,8 @@ import { SINGLETONS } from "../../sanity/schemaTypes";
 import { PHOTO_CATEGORIES, PHOTO_LOCATIONS } from "../../sanity/schemaTypes/options";
 
 const DRY = process.argv.includes("--dry");
+/** The Interiors copy built from the code settings (only the Spaces card list is read here). */
+const interiors = getInteriorsContent(site);
 const PUBLIC_DIR = path.join(process.cwd(), "public");
 
 /**

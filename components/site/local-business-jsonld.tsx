@@ -1,7 +1,9 @@
-import { site, siteUrl } from "@/lib/site";
+import { siteUrl } from "@/lib/site";
+import { getSite } from "@/sanity/lib/queries";
 
-/** LocalBusiness / GeneralContractor JSON-LD for the whole site (AGENTS §12). NAP from lib/site.ts. */
-export function LocalBusinessJsonLd() {
+/** LocalBusiness / GeneralContractor JSON-LD for the whole site (AGENTS §12). NAP from the Sanity settings. */
+export async function LocalBusinessJsonLd() {
+  const site = await getSite();
   const data = {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "GeneralContractor"],
@@ -39,7 +41,7 @@ export function LocalBusinessJsonLd() {
     ],
     sameAs: [...Object.values(site.socials), site.youtubeChannel],
     award: site.awards.map((a) => a.schemaName),
-    // Genuine Google Business Profile figures (lib/site.ts), never invented (AGENTS §12).
+    // Genuine Google Business Profile figures (Sanity settings), never invented (AGENTS §12).
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: site.googleRating,

@@ -3,7 +3,7 @@
  * until the CMS exists. Photos come from lib/projects (real ABIS interiors only).
  */
 import { imageById, type ProjectImage } from "@/lib/projects";
-import { site } from "@/lib/site";
+import type { Site } from "@/sanity/lib/queries";
 
 export type InteriorTag = "Living rooms" | "Bedrooms" | "Kitchens" | "Offices" | "Ceilings" | "Halls" | "Puja rooms";
 
@@ -101,7 +101,16 @@ export const interiorImage = image;
  * TODO(content): swap for a finished living room photo when ABIS sends a full-size one. */
 export const interiorsHero = imageById("33-002");
 
-export const interiors = {
+/** The /interiors gallery copy (no settings), shared with the client gallery. */
+export const interiorsGalleryCopy = {
+  eyebrow: "Gallery",
+  title: "Our interior work",
+  all: "All",
+  loadMore: "Load more",
+  filterLabel: "Filter interiors",
+};
+
+export const getInteriorsContent = (site: Pick<Site, "responseTime">) => ({
   meta: {
     title: "Interior Design in Silchar | The ABIS Architects",
     description:
@@ -145,13 +154,7 @@ export const interiors = {
       "Site supervision through to handover",
     ],
   },
-  gallery: {
-    eyebrow: "Gallery",
-    title: "Our interior work",
-    all: "All",
-    loadMore: "Load more",
-    filterLabel: "Filter interiors",
-  },
+  gallery: interiorsGalleryCopy,
   process: {
     eyebrow: "How it works",
     titleLead: "Four simple",
@@ -199,4 +202,4 @@ export const interiors = {
     estimate: "Get free estimate",
     whatsapp: "Chat on WhatsApp",
   },
-};
+});

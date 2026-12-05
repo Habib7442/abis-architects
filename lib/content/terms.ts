@@ -1,10 +1,11 @@
 /**
- * /terms copy, as supplied by the user (4 Dec 2026). NAP comes from lib/site.ts only.
+ * /terms copy, as supplied by the user (4 Dec 2026). NAP comes from the Sanity settings only.
  * TODO(content): have a lawyer review before relying on it.
  */
-import { fullAddress, type LegalSection } from "@/lib/content/legal";
+import { formatAddress, type LegalSection } from "@/lib/content/legal";
+import type { Site } from "@/sanity/lib/queries";
 
-export const terms = {
+export const getTermsContent = (site: Pick<Site, "address">) => ({
   meta: {
     title: "Terms of Use | The ABIS Architects",
     description:
@@ -20,7 +21,7 @@ export const terms = {
       id: "about-these-terms",
       title: "About these terms",
       blocks: [
-        `This website is run by The ABIS Architects and The ABIS Construction ("ABIS", "we", "us"), ${fullAddress}, India. By using this website, you agree to these terms. If you don't agree, please don't use the website.`,
+        `This website is run by The ABIS Architects and The ABIS Construction ("ABIS", "we", "us"), ${formatAddress(site.address)}, India. By using this website, you agree to these terms. If you don't agree, please don't use the website.`,
       ],
     },
     {
@@ -117,4 +118,4 @@ export const terms = {
       blocks: [{ contact: true }],
     },
   ] as LegalSection[],
-};
+});

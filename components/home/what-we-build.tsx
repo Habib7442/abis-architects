@@ -5,7 +5,8 @@ import { ArrowRight, Building2 } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
-import { home } from "@/lib/content/home";
+import { getHomeContent } from "@/lib/content/home";
+import { getSite } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";
 
 const item = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -31,8 +32,8 @@ const arrow =
  * Paper section so the concrete cards read as cards. Row 1: the featured Turnkey card (text left,
  * image right). Row 2: four cards, 2×2 from 640px and 4 across from 1024px.
  */
-export function WhatWeBuild() {
-  const { whatWeBuild: c } = home;
+export async function WhatWeBuild() {
+  const { whatWeBuild: c } = getHomeContent(await getSite());
   const { featured } = c;
 
   return (

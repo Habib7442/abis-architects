@@ -4,22 +4,26 @@ import { EstimateForm } from "@/components/estimate/estimate-form";
 import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/chip";
 import { estimate } from "@/lib/content/estimate";
-import { site } from "@/lib/site";
+import { getSite } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: estimate.meta.title,
-  description: estimate.meta.description,
-  alternates: { canonical: "/estimate" },
-  openGraph: { title: estimate.meta.title, description: estimate.meta.description, url: "/estimate", images: [site.ogImage] },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  return {
+    title: estimate.meta.title,
+    description: estimate.meta.description,
+    alternates: { canonical: "/estimate" },
+    openGraph: { title: estimate.meta.title, description: estimate.meta.description, url: "/estimate", images: [site.ogImage] },
+  };
+}
 
 /**
  * Free estimate enquiry (prompts/014). Desktop: intro + trust column (40%) left, the form in a
  * glass card (60%) right. Mobile: intro, form, then trust points.
  * The final CTA band is hidden on this route (SiteCta); the footer stays.
  */
-export default function EstimatePage() {
+export default async function EstimatePage() {
+  const site = await getSite();
   return (
     <section
       data-theme="dark"

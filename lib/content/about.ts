@@ -1,11 +1,13 @@
-import { site } from "@/lib/site";
+import type { Site } from "@/sanity/lib/queries";
 
 /**
  * About page copy. Sources: ABIS's "About Us, Mission, Vision" document, the poster write-up
  * (WhatsApp, 23 Nov 2026) and the Company Profile 2026 deck. Rewritten in plain words: short
  * sentences, each section says something new. Stand-in for Sanity until the CMS exists.
  */
-export const about = {
+export const getAboutContent = (
+  site: Pick<Site, "founder" | "coFounder" | "architectLicences" | "designsDelivered" | "projectsBuilt" | "awards">,
+) => ({
   meta: {
     title: "About us | The ABIS Architects",
     description:
@@ -94,4 +96,4 @@ export const about = {
     ],
   },
 
-} as const;
+}) as const;

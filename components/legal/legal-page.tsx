@@ -2,12 +2,12 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { LegalToc } from "@/components/legal/legal-toc";
 import { Eyebrow } from "@/components/ui/chip";
-import { fullAddress, type LegalBlock, type LegalDoc } from "@/lib/content/legal";
-import { site } from "@/lib/site";
+import { formatAddress, type LegalBlock, type LegalDoc } from "@/lib/content/legal";
+import { getSite, type Site } from "@/sanity/lib/queries";
 
 const link = "text-gold underline-offset-4 hover:underline";
 
-function Block({ block }: { block: LegalBlock }) {
+function Block({ block, site }: { block: LegalBlock; site: Site }) {
   if (typeof block === "string") return <p>{block}</p>;
   if ("list" in block)
     return (
@@ -45,7 +45,7 @@ function Block({ block }: { block: LegalBlock }) {
         </a>
       ),
     },
-    { label: "Address", value: fullAddress },
+    { label: "Address", value: formatAddress(site.address) },
   ].filter(Boolean) as { label: string; value: ReactNode }[];
   return (
     <dl className="grid gap-1.5 rounded-sm border border-white/10 bg-[#0e1012] p-5">
@@ -63,7 +63,8 @@ function Block({ block }: { block: LegalBlock }) {
  * Shared legal page (/privacy, /terms): header, sticky TOC with gold active section (desktop) or a
  * "Jump to section" select (mobile), and numbered sections at max 720px. No CTA band (hidden in SiteCta).
  */
-export function LegalPage({ doc, id }: { doc: LegalDoc; id: string }) {
+export async function LegalPage({ doc, id }: { doc: LegalDoc; id: string }) {
+  const site = await getSite();
   return (
     <section
       data-theme="dark"
@@ -97,7 +98,7 @@ export function LegalPage({ doc, id }: { doc: LegalDoc; id: string }) {
                 </h2>
                 <div className="mt-4 space-y-4 text-base leading-[1.75] text-[#c9ced3]">
                   {s.blocks.map((b, i) => (
-                    <Block key={i} block={b} />
+                    <Block key={i} block={b} site={site} />
                   ))}
                 </div>
               </section>

@@ -3,11 +3,12 @@ import path from "node:path";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { Camera } from "lucide-react";
-import { site, type Person } from "@/lib/site";
+import type { Person } from "@/lib/site";
+import { getSite } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";
 
 /** A 3:4 portrait, or a marked placeholder until ABIS supplies the photo. */
-function PortraitPhoto({ person, sizes }: { person: Person; sizes: string }) {
+function PortraitPhoto({ person, sizes, siteName }: { person: Person; sizes: string; siteName: string }) {
   const hasPhoto = existsSync(path.join(process.cwd(), "public", person.photo));
   if (hasPhoto) {
     return (
@@ -21,7 +22,7 @@ function PortraitPhoto({ person, sizes }: { person: Person; sizes: string }) {
         />
         <Image
           src={person.photo}
-          alt={`Portrait of ${person.name}, ${person.role} of ${site.name}`}
+          alt={`Portrait of ${person.name}, ${person.role} of ${siteName}`}
           fill
           sizes={sizes}
           className="object-cover object-top dark:mask-[linear-gradient(to_bottom,black_82%,transparent_100%)]"
@@ -45,7 +46,8 @@ function PortraitPhoto({ person, sizes }: { person: Person; sizes: string }) {
  * Shows Biswajit, not Abhijit: Abhijit is already in the hero, so he isn't shown twice.
  * TODO(content): confirm with ABIS that the name matches this photo.
  */
-export function FounderPortrait({ className, style }: { className?: string; style?: CSSProperties }) {
+export async function FounderPortrait({ className, style }: { className?: string; style?: CSSProperties }) {
+  const site = await getSite();
   const person = site.coFounder;
   return (
     <figure className={cn("relative mb-6 lg:mb-0", className)} style={style}>
@@ -87,13 +89,14 @@ export function FounderPortrait({ className, style }: { className?: string; styl
  * The two founders (brothers): same size, side by side, top-aligned, each with a white name
  * card overlapping the photo's bottom-left corner.
  */
-export function FoundersPair({ className, style }: { className?: string; style?: CSSProperties }) {
+export async function FoundersPair({ className, style }: { className?: string; style?: CSSProperties }) {
+  const site = await getSite();
   const people = [site.founder, site.coFounder];
   return (
     <div className={cn("grid grid-cols-2 items-start gap-3 pb-8 sm:gap-5", className)} style={style}>
       {people.map((person) => (
         <figure key={person.photo} className="relative">
-          <PortraitPhoto person={person} sizes="(min-width: 1080px) 25vw, 50vw" />
+          <PortraitPhoto person={person} sizes="(min-width: 1080px) 25vw, 50vw" siteName={site.name} />
           <figcaption className="absolute -bottom-8 left-2 max-w-[calc(100%-16px)] rounded-sm border border-line bg-card px-3 py-2.5 shadow-[0_24px_60px_rgb(12_13_13/0.12)] sm:left-4 sm:px-4 sm:py-3">
             <span className="block type-h3 text-sm text-ink sm:text-base">
               {person.name}

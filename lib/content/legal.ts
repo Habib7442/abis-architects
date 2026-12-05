@@ -1,5 +1,5 @@
-/** Shared shapes for the legal pages (/privacy, /terms). NAP comes from lib/site.ts only. */
-import { site } from "@/lib/site";
+/** Shared shapes for the legal pages (/privacy, /terms). NAP comes from the Sanity settings only. */
+import type { Site } from "@/sanity/lib/queries";
 
 /**
  * A string is a paragraph; { list } a bullet list; { link } a paragraph with one inline link;
@@ -22,5 +22,5 @@ export type LegalDoc = {
   sections: LegalSection[];
 };
 
-const a = site.address;
-export const fullAddress = `${a.street}, ${a.city}, ${a.region} ${a.postalCode}`;
+/** One line postal address, as the legal pages and /contact show it. */
+export const formatAddress = (a: Site["address"]) => `${a.street}, ${a.city}, ${a.region} ${a.postalCode}`;

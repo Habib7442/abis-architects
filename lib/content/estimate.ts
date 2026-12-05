@@ -1,4 +1,3 @@
-import { site } from "@/lib/site";
 
 /**
  * /estimate copy (prompts/014). Interim enquiry form: no price calculation until ABIS supplies
@@ -63,5 +62,4 @@ export const estimate = {
   // TODO(content): confirm the response time with ABIS.
   thanks: (name: string) => `Thanks, ${name}! We'll get back to you within one working day.`,
   thanksSub: "Your answers are ready in WhatsApp. Just press send if you haven't already.",
-  whatsappTo: site.whatsappHref,
 };

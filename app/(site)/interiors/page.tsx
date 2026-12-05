@@ -8,19 +8,24 @@ import { Reveal } from "@/components/motion/reveal";
 import { CtaPanel } from "@/components/site/site-cta";
 import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/chip";
-import { interiorImage, interiorImages, interiors as c, interiorsHero } from "@/lib/content/interiors";
+import { getInteriorsContent, interiorImage, interiorImages, interiorsHero } from "@/lib/content/interiors";
 import { cropStyle, WATERMARK_SCALE } from "@/lib/projects";
-import { estimateHref, site, siteUrl } from "@/lib/site";
+import { estimateHref, siteUrl } from "@/lib/site";
+import { getSite } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";
 
 const ESTIMATE = `${estimateHref}?service=interiors`;
 
-export const metadata: Metadata = {
-  title: c.meta.title,
-  description: c.meta.description,
-  alternates: { canonical: "/interiors" },
-  openGraph: { title: c.meta.title, description: c.meta.description, url: "/interiors", images: [site.ogImage] },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  const c = getInteriorsContent(site);
+  return {
+    title: c.meta.title,
+    description: c.meta.description,
+    alternates: { canonical: "/interiors" },
+    openGraph: { title: c.meta.title, description: c.meta.description, url: "/interiors", images: [site.ogImage] },
+  };
+}
 
 const container = "mx-auto max-w-[1320px] px-(--pad)";
 const item = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -41,7 +46,9 @@ function Heading({ id, eyebrow, lead, accent, start = 0 }: { id: string; eyebrow
   );
 }
 
-function JsonLd() {
+async function JsonLd() {
+  const site = await getSite();
+  const c = getInteriorsContent(site);
   const data = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -70,7 +77,8 @@ function JsonLd() {
  * why ABIS, FAQ, then an interiors CTA (the site-wide CTA is hidden here). Copy and photo tags in
  * lib/content/interiors.ts (prompts/016).
  */
-export default function InteriorsPage() {
+export default async function InteriorsPage() {
+  const c = getInteriorsContent(await getSite());
   const hero = interiorsHero;
   const heroCrop = cropStyle(hero);
 

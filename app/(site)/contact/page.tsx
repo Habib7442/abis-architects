@@ -7,22 +7,28 @@ import { GoldSocials } from "@/components/site/gold-socials";
 import { WhatsappIcon } from "@/components/site/social-icons";
 import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/chip";
-import { contact } from "@/lib/content/contact";
-import { site, siteUrl } from "@/lib/site";
+import { getContactContent } from "@/lib/content/contact";
+import { siteUrl } from "@/lib/site";
+import { getSite } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: contact.meta.title,
-  description: contact.meta.description,
-  alternates: { canonical: "/contact" },
-  openGraph: { title: contact.meta.title, description: contact.meta.description, url: "/contact", images: [site.ogImage] },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  const contact = getContactContent(site);
+  return {
+    title: contact.meta.title,
+    description: contact.meta.description,
+    alternates: { canonical: "/contact" },
+    openGraph: { title: contact.meta.title, description: contact.meta.description, url: "/contact", images: [site.ogImage] },
+  };
+}
 
 const container = "mx-auto max-w-[1320px] px-(--pad)";
 const glass = "rounded-sm border border-white/10 bg-black/40 backdrop-blur-[12px]";
 
 /** ContactPage + FAQPage JSON-LD. The business itself (with its ContactPoint) is site-wide. */
-function ContactJsonLd() {
+async function ContactJsonLd() {
+  const contact = getContactContent(await getSite());
   const data = [
     {
       "@context": "https://schema.org",
@@ -83,7 +89,9 @@ function EmailWrap({ email }: { email: string }) {
  * (form first on mobile, right on desktop), trust strip, social row and a short FAQ.
  * The final CTA band is hidden on this route (SiteCta); the footer stays.
  */
-export default function ContactPage() {
+export default async function ContactPage() {
+  const site = await getSite();
+  const contact = getContactContent(site);
   const { cards, office, trust } = contact;
   return (
     <>

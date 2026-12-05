@@ -5,7 +5,8 @@ import { ValidationPairs } from "@/components/home/validation-pairs";
 import { Reveal } from "@/components/motion/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/chip";
-import { home } from "@/lib/content/home";
+import { getHomeContent } from "@/lib/content/home";
+import { getSite } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";
 
 const item = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -15,8 +16,8 @@ const item = (i: number) => ({ "--i": i }) as CSSProperties;
  * (`bg-night` + `data-theme="dark"`), like "Our projects".
  */
 /** `showViewAll={false}` on /projects itself (the button would link to the same page). */
-export function DesignVsReality({ showViewAll = true, className }: { showViewAll?: boolean; className?: string }) {
-  const c = home.designVsReality;
+export async function DesignVsReality({ showViewAll = true, className }: { showViewAll?: boolean; className?: string }) {
+  const c = getHomeContent(await getSite()).designVsReality;
   return (
     <section data-theme="dark" aria-labelledby="design-vs-reality-title" className={cn("bg-night py-16 text-white lg:py-24", className)}>
       <div className="mx-auto max-w-[1320px] px-(--pad)">

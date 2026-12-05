@@ -6,7 +6,8 @@ import { Reveal } from "@/components/motion/reveal";
 import { CurrentlyBuilding } from "@/components/sections/currently-building";
 import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/chip";
-import { home } from "@/lib/content/home";
+import { getHomeContent } from "@/lib/content/home";
+import { getSite } from "@/sanity/lib/queries";
 import { projectCategories, projects } from "@/lib/content/projects";
 import { cn } from "@/lib/utils";
 
@@ -17,8 +18,8 @@ const item = (i: number) => ({ "--i": i }) as CSSProperties;
  * Always dark (--night) in both page modes: the renders are dusk shots. `data-theme="dark"`
  * switches the tokens inside to the dark set (globals.css), so it reads the same in light mode.
  */
-export function ProjectsShowcase() {
-  const c = home.projects;
+export async function ProjectsShowcase() {
+  const c = getHomeContent(await getSite()).projects;
   return (
     <section data-theme="dark" data-flow-start="tight" aria-labelledby="projects-title" className="bg-night py-16 text-white lg:py-24">
       <div className="mx-auto max-w-[1320px] px-(--pad)">

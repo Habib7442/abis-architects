@@ -1,12 +1,38 @@
-import { site } from "@/lib/site";
+import { formatAddress } from "@/lib/content/legal";
+import type { Site } from "@/sanity/lib/queries";
 
-const fullAddress = `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`;
+/** The /contact form copy (no settings), shared with the client form. */
+export const contactForm = {
+  title: "Send us a message",
+  name: "Your name",
+  phone: "Phone number",
+  email: "Email (optional)",
+  location: "City or plot location (optional)",
+  locationPlaceholder: "e.g. Silchar",
+  interest: "I'm interested in",
+  interests: ["Design + Construction", "Design only", "Construction only", "Interiors", "Commercial project", "Something else"],
+  message: "Message",
+  messagePlaceholder: "Tell us a little about your plot or project.",
+  consent: "You can contact me by phone or WhatsApp.",
+  submit: "Send message",
+  thanks: (name: string) => `Thanks, ${name}! We'll get back to you soon.`,
+  thanksSub: "Your message is ready in WhatsApp. Just press send if you haven't already.",
+  errors: {
+    name: "Please enter your name.",
+    phone: "Please enter a 10-digit mobile number starting with 6, 7, 8 or 9.",
+    email: "Please check the email address, or leave it empty.",
+    message: "Please write a short message.",
+    consent: "Please tick this box so we can contact you.",
+  },
+};
 
-/** /contact copy (prompts/015). Contact details come from lib/site.ts only. */
-export const contact = {
+/** /contact copy (prompts/015). Contact details come from the Sanity settings only. */
+export const getContactContent = (
+  site: Pick<Site, "address" | "phoneDisplay" | "hoursDisplay" | "responseTime" | "googleRating" | "googleReviewCount">,
+) => ({
   meta: {
     title: "Contact Us | The ABIS Architects, Silchar",
-    description: `Visit, call or message The ABIS Architects. Office: ${fullAddress}. Phone ${site.phoneDisplay}. ${site.hoursDisplay}.`,
+    description: `Visit, call or message The ABIS Architects. Office: ${formatAddress(site.address)}. Phone ${site.phoneDisplay}. ${site.hoursDisplay}.`,
   },
   eyebrow: "Contact us",
   titleLead: "Let's talk about",
@@ -23,7 +49,7 @@ export const contact = {
 
   office: {
     title: "Head Office",
-    address: fullAddress,
+    address: formatAddress(site.address),
     hours: ["Monday to Saturday, 10:00 AM to 7:00 PM", "Sunday: Closed"],
     areasLabel: "We work across:",
     areas: ["Silchar", "Northeast", "Bengaluru"],
@@ -31,29 +57,7 @@ export const contact = {
     directions: "Get directions",
   },
 
-  form: {
-    title: "Send us a message",
-    name: "Your name",
-    phone: "Phone number",
-    email: "Email (optional)",
-    location: "City or plot location (optional)",
-    locationPlaceholder: "e.g. Silchar",
-    interest: "I'm interested in",
-    interests: ["Design + Construction", "Design only", "Construction only", "Interiors", "Commercial project", "Something else"],
-    message: "Message",
-    messagePlaceholder: "Tell us a little about your plot or project.",
-    consent: "You can contact me by phone or WhatsApp.",
-    submit: "Send message",
-    thanks: (name: string) => `Thanks, ${name}! We'll get back to you soon.`,
-    thanksSub: "Your message is ready in WhatsApp. Just press send if you haven't already.",
-    errors: {
-      name: "Please enter your name.",
-      phone: "Please enter a 10-digit mobile number starting with 6, 7, 8 or 9.",
-      email: "Please check the email address, or leave it empty.",
-      message: "Please write a short message.",
-      consent: "Please tick this box so we can contact you.",
-    },
-  },
+  form: contactForm,
 
   trust: {
     coa: "Registered with the Council of Architecture",
@@ -78,4 +82,4 @@ export const contact = {
       a: "Yes. We can talk over a phone or video call if you can't visit in person.",
     },
   ],
-};
+});

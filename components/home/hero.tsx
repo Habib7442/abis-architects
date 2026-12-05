@@ -6,7 +6,8 @@ import { HeroParallax } from "@/components/home/hero-parallax";
 import { Reveal } from "@/components/motion/reveal";
 import { Laurel } from "@/components/site/laurel";
 import { buttonVariants } from "@/components/ui/button";
-import { estimateHref, site } from "@/lib/site";
+import { estimateHref } from "@/lib/site";
+import { getSite, type Site } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";
 
 const HERO_ALT = "A three-storey modern home at dusk with warm lit balconies, trees and a palm in the garden";
@@ -32,7 +33,8 @@ const glass = "border border-white/10 bg-black/40 backdrop-blur-[12px]";
  *   line sits under the founder and the text above him, so his arm never hides the address.
  * - Entrance runs once on load; every animation is off under reduced motion (globals.css).
  */
-export function Hero() {
+export async function Hero() {
+  const site = await getSite();
   const common = { alt: HERO_ALT, sizes: "100vw" };
   const {
     props: { srcSet: desktopSrcSet },
@@ -139,7 +141,7 @@ export function Hero() {
           </div>
 
           {/* Stat pills (desktop; mobile has a vertical stack next to the founder) */}
-          <Awards className="hero-item mt-10 hidden lg:flex" style={step(4)} />
+          <Awards site={site} className="hero-item mt-10 hidden lg:flex" style={step(4)} />
         </div>
       </div>
 
@@ -223,7 +225,7 @@ export function Hero() {
         </div>
       </div>
     </section>
-    <TrustBand />
+    <TrustBand site={site} />
     </>
   );
 }
@@ -232,7 +234,7 @@ export function Hero() {
  * Mobile only: the trust band right under the hero (awards, badge, cities, address), so nothing
  * sits on the founder. Same #08090A as the hero's bottom edge, so the two read as one block.
  */
-function TrustBand() {
+function TrustBand({ site }: { site: Site }) {
   return (
     <section data-theme="dark" data-flow="keep" aria-label="Awards and location" className="border-t-0! bg-[#08090a] p-6 lg:hidden">
       <Reveal>
@@ -275,7 +277,7 @@ function TrustBand() {
 }
 
 /** Desktop hero awards: gold laurel + title + sub line, no box, divider between them. */
-function Awards({ className, style }: { className?: string; style?: CSSProperties }) {
+function Awards({ site, className, style }: { site: Site; className?: string; style?: CSSProperties }) {
   return (
     <ul style={style} aria-label="Awards" className={cn("flex", className)}>
       {site.awards.map((a, i) => (

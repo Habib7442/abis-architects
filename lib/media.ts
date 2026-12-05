@@ -3,7 +3,7 @@
  * page lays them out automatically. Stand-in for Sanity `award` documents until the CMS exists.
  * The award titles must match `schemaName` in lib/site.ts (used in the JSON-LD `award`).
  */
-import { home } from "@/lib/content/home";
+import { onScreenVideos } from "@/lib/content/home";
 
 export type MediaAward = {
   title: string;
@@ -44,7 +44,7 @@ export const awards: MediaAward[] = [
 ];
 
 /** The "On screen" videos are shared with the home page. */
-export const videos = home.onScreen.videos;
+export const videos = onScreenVideos;
 
 export const mediaPage = {
   meta: {

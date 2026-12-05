@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check, CircleCheck } from "lucide-react";
 import { Field, fieldError, fieldInput, fieldLabel, fieldSelect, PhonePrefix, PrivacyLink } from "@/components/forms/fields";
 import { buttonVariants } from "@/components/ui/button";
+import { useSite } from "@/components/site/site-settings";
 import { estimate } from "@/lib/content/estimate";
 import { cn } from "@/lib/utils";
 import { isIndianMobile, toPhoneDigits } from "@/lib/validation";
@@ -93,6 +94,7 @@ const errorText = fieldError;
  * TODO: POST the answers to /api/leads (Zod + Turnstile + rate limit) once the leads API exists.
  */
 export function EstimateForm() {
+  const site = useSite();
   const [step, setStep] = useState(1);
   const [a, setA] = useState<Answers>(empty);
   const [err, setErr] = useState<Errors>({});
@@ -136,7 +138,7 @@ export function EstimateForm() {
       setStep(step + 1);
       return;
     }
-    const url = `${estimate.whatsappTo}?text=${encodeURIComponent(buildMessage(a))}`;
+    const url = `${site.whatsappHref}?text=${encodeURIComponent(buildMessage(a))}`;
     window.open(url, "_blank", "noopener,noreferrer");
     setSentName(a.name.trim());
   };

@@ -1,9 +1,9 @@
 "use client";
 
 import { MasonryGallery } from "@/components/projects/masonry-gallery";
-import { design, designImages, designTags, type DesignImage, type DesignTag } from "@/lib/content/design";
+import { designGalleryCopy, designImages, designTags, type DesignImage, type DesignTag } from "@/lib/content/design";
 
-const g = design.gallery;
+const g = designGalleryCopy;
 
 /** Singular hover tag per type. */
 const TAG_LABEL: Record<DesignTag, string> = { Homes: "Home", Villas: "Villa", Commercial: "Commercial", Religious: "Religious" };

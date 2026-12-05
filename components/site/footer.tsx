@@ -7,7 +7,8 @@ import { Reveal } from "@/components/motion/reveal";
 import { BackToTop } from "@/components/site/back-to-top";
 import { Logo } from "@/components/site/logo";
 import { GoldSocials } from "@/components/site/gold-socials";
-import { estimateHref, site } from "@/lib/site";
+import { estimateHref } from "@/lib/site";
+import { getSite } from "@/sanity/lib/queries";
 
 /** Careers shows only once the page exists (with a "Hiring" pill). */
 const hasCareers = existsSync(path.join(process.cwd(), "app", "careers", "page.tsx"));
@@ -29,7 +30,8 @@ async function CopyrightYear() {
   return <>{new Date().getFullYear()}</>;
 }
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const site = await getSite();
   const services = [
     { label: "Design", href: "/design" },
     { label: "Construction", href: "/construction" },

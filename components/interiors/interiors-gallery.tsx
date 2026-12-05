@@ -1,9 +1,9 @@
 "use client";
 
 import { MasonryGallery } from "@/components/projects/masonry-gallery";
-import { interiors, interiorImages, interiorTags, type InteriorImage } from "@/lib/content/interiors";
+import { interiorsGalleryCopy, interiorImages, interiorTags, type InteriorImage } from "@/lib/content/interiors";
 
-const g = interiors.gallery;
+const g = interiorsGalleryCopy;
 
 /** /interiors gallery: the shared masonry gallery, filtered by room tag, in a uniform 4:3 grid (12, then Load more). */
 export function InteriorsGallery() {

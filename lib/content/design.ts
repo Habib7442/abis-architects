@@ -3,7 +3,7 @@
  * (slug "design") until the CMS exists (prompts/017).
  */
 import { allImages, imageById, type ProjectImage } from "@/lib/projects";
-import { site } from "@/lib/site";
+import type { Site } from "@/sanity/lib/queries";
 
 export type DesignTag = "Homes" | "Villas" | "Commercial" | "Religious";
 export const designTags: DesignTag[] = ["Homes", "Villas", "Commercial", "Religious"];
@@ -38,7 +38,16 @@ export const designImages: DesignImage[] = interleave(
 /** Dusk render; its watermark is cropped out with cropStyle. */
 export const designHero = imageById("10-044");
 
-export const design = {
+/** The /design gallery copy (no settings), shared with the client gallery. */
+export const designGalleryCopy = {
+  eyebrow: "3D design gallery",
+  title: "Designs we've drawn",
+  all: "All",
+  loadMore: "Load more",
+  filterLabel: "Filter designs",
+};
+
+export const getDesignContent = (site: Pick<Site, "designsDelivered" | "architectLicences">) => ({
   meta: {
     title: "Architectural Design & 3D Planning in Silchar | The ABIS Architects",
     description:
@@ -69,13 +78,7 @@ export const design = {
     eyebrow: "Who it's for",
     items: ["Building a new home", "Already have a contractor", "Planning a hotel, shop or office"],
   },
-  gallery: {
-    eyebrow: "3D design gallery",
-    title: "Designs we've drawn",
-    all: "All",
-    loadMore: "Load more",
-    filterLabel: "Filter designs",
-  },
+  gallery: designGalleryCopy,
   process: {
     eyebrow: "How design works",
     titleLead: "Five steps to",
@@ -117,4 +120,4 @@ export const design = {
       { q: "Can I make changes to the design?", a: "Yes. We refine the plan with you before finalising the drawings." },
     ] as { q: string; a: string | null }[],
   },
-};
+});

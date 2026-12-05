@@ -5,12 +5,12 @@ import { useEffect, useId, useRef, useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { Field, fieldError, fieldInput, fieldSelect, PhonePrefix, PrivacyLink } from "@/components/forms/fields";
 import { buttonVariants } from "@/components/ui/button";
-import { contact } from "@/lib/content/contact";
-import { site } from "@/lib/site";
+import { useSite } from "@/components/site/site-settings";
+import { contactForm } from "@/lib/content/contact";
 import { cn } from "@/lib/utils";
 import { isEmail, isIndianMobile, toPhoneDigits } from "@/lib/validation";
 
-const f = contact.form;
+const f = contactForm;
 
 type Values = { name: string; phone: string; email: string; location: string; interest: string; message: string; consent: boolean };
 type Errors = Partial<Record<keyof Values, string>>;
@@ -46,6 +46,7 @@ function buildMessage(v: Values) {
  * TODO: POST to /api/leads (Zod + Turnstile + rate limit) once the leads API exists.
  */
 export function ContactForm() {
+  const site = useSite();
   const [v, setV] = useState<Values>(empty);
   const [err, setErr] = useState<Errors>({});
   const [sentName, setSentName] = useState<string | null>(null);

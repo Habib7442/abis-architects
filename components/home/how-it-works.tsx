@@ -5,8 +5,8 @@ import { ProcessSteps } from "@/components/home/process-steps";
 import { Reveal } from "@/components/motion/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
-import { home } from "@/lib/content/home";
-import { site } from "@/lib/site";
+import { getHomeContent } from "@/lib/content/home";
+import { getSite } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";
 
 const item = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -16,8 +16,9 @@ const item = (i: number) => ({ "--i": i }) as CSSProperties;
  * which replaces the horizontal timeline in DESIGN §7.10). Follows the page mode.
  * Desktop: intro column (≈40%) sticks while the five steps (≈60%) scroll past.
  */
-export function HowItWorks() {
-  const c = home.howItWorks;
+export async function HowItWorks() {
+  const site = await getSite();
+  const c = getHomeContent(site).howItWorks;
   return (
     <section aria-labelledby="how-it-works-title" className="bg-concrete py-16 lg:py-24">
       <div className="mx-auto grid max-w-[1320px] gap-12 px-(--pad) lg:grid-cols-12 lg:gap-16">

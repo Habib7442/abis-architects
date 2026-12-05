@@ -9,19 +9,24 @@ import { Reveal } from "@/components/motion/reveal";
 import { FoundersPair } from "@/components/site/founder-portrait";
 import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/chip";
-import { design as c, designHero, designImages } from "@/lib/content/design";
+import { designHero, designImages, getDesignContent } from "@/lib/content/design";
 import { cropStyle, WATERMARK_SCALE } from "@/lib/projects";
-import { estimateHref, site, siteUrl } from "@/lib/site";
+import { estimateHref, siteUrl } from "@/lib/site";
+import { getSite } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";
 
 const ESTIMATE = `${estimateHref}?service=design`;
 
-export const metadata: Metadata = {
-  title: c.meta.title,
-  description: c.meta.description,
-  alternates: { canonical: "/design" },
-  openGraph: { title: c.meta.title, description: c.meta.description, url: "/design", images: [site.ogImage] },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  const c = getDesignContent(site);
+  return {
+    title: c.meta.title,
+    description: c.meta.description,
+    alternates: { canonical: "/design" },
+    openGraph: { title: c.meta.title, description: c.meta.description, url: "/design", images: [site.ogImage] },
+  };
+}
 
 const container = "mx-auto max-w-[1320px] px-(--pad)";
 const item = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -38,7 +43,9 @@ const ICONS: Record<string, LucideIcon> = {
   sofa: Sofa,
 };
 
-const faqs = c.faq.items.filter((f): f is { q: string; a: string } => Boolean(f.a));
+/** FAQ items with an answer (the others wait for ABIS). */
+const answered = (c: ReturnType<typeof getDesignContent>) =>
+  c.faq.items.filter((f): f is { q: string; a: string } => Boolean(f.a));
 
 function Heading({ id, eyebrow, lead, accent, start = 0 }: { id: string; eyebrow: string; lead: string; accent?: string; start?: number }) {
   return (
@@ -53,7 +60,10 @@ function Heading({ id, eyebrow, lead, accent, start = 0 }: { id: string; eyebrow
   );
 }
 
-function JsonLd() {
+async function JsonLd() {
+  const site = await getSite();
+  const c = getDesignContent(site);
+  const faqs = answered(c);
   const service = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -82,7 +92,9 @@ function JsonLd() {
  * Design vs Reality, a "build it too?" band and FAQ. The site-wide CTA is hidden here (the
  * band carries the estimate button). Copy in lib/content/design.ts (prompts/017).
  */
-export default function DesignPage() {
+export default async function DesignPage() {
+  const c = getDesignContent(await getSite());
+  const faqs = answered(c);
   const hero = designHero;
   const heroCrop = cropStyle(hero);
 

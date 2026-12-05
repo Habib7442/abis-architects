@@ -9,25 +9,29 @@ import { CurrentlyBuilding } from "@/components/sections/currently-building";
 import { Chip } from "@/components/ui/chip";
 import { projectsPage as c } from "@/lib/content/projects-page";
 import { flagships, galleryCategories, galleryImages, galleryStatuses } from "@/lib/projects";
-import { site } from "@/lib/site";
+import { getSite } from "@/sanity/lib/queries";
 
-export const metadata: Metadata = {
-  title: c.meta.title,
-  description: c.meta.description,
-  alternates: { canonical: "/construction" },
-  openGraph: {
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  return {
     title: c.meta.title,
     description: c.meta.description,
-    url: "/construction",
-    images: [site.ogImage],
-  },
-};
+    alternates: { canonical: "/construction" },
+    openGraph: {
+      title: c.meta.title,
+      description: c.meta.description,
+      url: "/construction",
+      images: [site.ogImage],
+    },
+  };
+}
 
 const item = (i: number) => ({ "--i": i }) as CSSProperties;
 const container = "mx-auto max-w-[1320px] px-(--pad)";
 
 /* ------------------------------------------------------------------ 1. Header (concrete) */
-function Header() {
+async function Header() {
+  const site = await getSite();
   const h = c.header;
   const stats = [
     { value: `${site.designsDelivered}+`, label: "designs delivered" },

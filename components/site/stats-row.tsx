@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { CountUp } from "@/components/motion/count-up";
-import { site } from "@/lib/site";
+import { getSite, type Site } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";
 
 type Stat = {
@@ -12,7 +12,7 @@ type Stat = {
   href?: string;
 };
 
-const stats: Stat[] = [
+const statsFor = (site: Site): Stat[] => [
   {
     value: site.yearsExperience,
     suffix: "+",
@@ -76,7 +76,8 @@ function StatBody({ stat, children }: { stat: Stat; children: ReactNode }) {
  * The four headline stats (DESIGN §7.9 / §7.14), on light surfaces. Items carry `.reveal-item`
  * so a parent <Reveal> staggers them, starting at `revealIndex`.
  */
-export function StatsRow({ revealIndex = 0, className }: { revealIndex?: number; className?: string }) {
+export async function StatsRow({ revealIndex = 0, className }: { revealIndex?: number; className?: string }) {
+  const stats = statsFor(await getSite());
   return (
     <ul className={cn("grid grid-cols-2 border-t border-line lg:grid-cols-4", className)}>
       {stats.map((stat, i) => (

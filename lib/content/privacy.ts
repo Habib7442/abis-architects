@@ -1,12 +1,12 @@
 /**
  * /privacy copy, as supplied by the user (4 Dec 2026), plus the DPDP Act 2023 notice points the user
  * approved: Board complaint, 30-day response, nomination, processing outside India, breach notice,
- * named contact. Not legal advice: TODO(content) have a lawyer review. NAP comes from lib/site.ts only.
+ * named contact. Not legal advice: TODO(content) have a lawyer review. NAP comes from the Sanity settings only.
  */
-import { fullAddress, type LegalSection } from "@/lib/content/legal";
-import { site } from "@/lib/site";
+import { formatAddress, type LegalSection } from "@/lib/content/legal";
+import type { Site } from "@/sanity/lib/queries";
 
-export const privacy = {
+const privacyDoc = (site: Pick<Site, "address" | "founder">) => ({
   meta: {
     title: "Privacy Policy | The ABIS Architects",
     description:
@@ -22,7 +22,7 @@ export const privacy = {
       id: "who-we-are",
       title: "Who we are",
       blocks: [
-        `The ABIS Architects and The ABIS Construction ("ABIS", "we", "us") are an architecture, design and construction firm based at ${fullAddress}, India. This policy explains what information we collect through this website, why we collect it, and how we look after it.`,
+        `The ABIS Architects and The ABIS Construction ("ABIS", "we", "us") are an architecture, design and construction firm based at ${formatAddress(site.address)}, India. This policy explains what information we collect through this website, why we collect it, and how we look after it.`,
       ],
     },
     {
@@ -156,11 +156,16 @@ export const privacy = {
       ],
     },
   ] as LegalSection[],
-};
+});
 
-// "See section N" follows the position of "Your rights", so it stays right if sections move.
-const rightsNo = String(privacy.sections.findIndex((x) => x.id === "your-rights") + 1);
-privacy.sections = privacy.sections.map((sec) => ({
-  ...sec,
-  blocks: sec.blocks.map((b) => (typeof b === "string" ? b.replace("{rights}", rightsNo) : b)),
-}));
+/** /privacy copy, with the address and contact person from the Sanity settings. */
+export function getPrivacyContent(site: Pick<Site, "address" | "founder">) {
+  const privacy = privacyDoc(site);
+  // "See section N" follows the position of "Your rights", so it stays right if sections move.
+  const rightsNo = String(privacy.sections.findIndex((x) => x.id === "your-rights") + 1);
+  privacy.sections = privacy.sections.map((sec) => ({
+    ...sec,
+    blocks: sec.blocks.map((b) => (typeof b === "string" ? b.replace("{rights}", rightsNo) : b)),
+  }));
+  return privacy;
+}

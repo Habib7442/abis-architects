@@ -7,12 +7,14 @@ import { Dialog } from "@base-ui/react/dialog";
 import { Menu, MessageCircle, Phone, X } from "lucide-react";
 import { Logo } from "@/components/site/logo";
 import { buttonVariants } from "@/components/ui/button";
-import { mainNav, site } from "@/lib/site";
+import { useSite } from "@/components/site/site-settings";
+import { mainNav } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const SCROLL_THRESHOLD = 30;
 
 export function SiteHeader() {
+  const site = useSite();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   // The home hero is always dark (prompts/013): over it, the header uses dark-band tokens.

@@ -7,8 +7,8 @@ import { Clapperboard, X } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { GoldSocials } from "@/components/site/gold-socials";
 import { Chip } from "@/components/ui/chip";
-import { home, type OnScreenVideo } from "@/lib/content/home";
-import { site } from "@/lib/site";
+import { getHomeContent, type OnScreenVideo } from "@/lib/content/home";
+import { useSite } from "@/components/site/site-settings";
 import { cn } from "@/lib/utils";
 
 const item = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -21,7 +21,7 @@ const item = (i: number) => ({ "--i": i }) as CSSProperties;
  * load); closing removes the iframe, which stops the video. Other cards open in a new tab.
  */
 export function ThumbnailMarquee() {
-  const { onScreen } = home;
+  const { onScreen } = getHomeContent(useSite());
   const [playing, setPlaying] = useState<OnScreenVideo | null>(null);
 
   return (
@@ -80,6 +80,7 @@ export function ThumbnailMarquee() {
 }
 
 function VideoCard({ video, index, copy, onPlay }: { video: OnScreenVideo; index: number; copy: boolean; onPlay: () => void }) {
+  const site = useSite();
   const body = (
     <>
       <span className="shine-card block">

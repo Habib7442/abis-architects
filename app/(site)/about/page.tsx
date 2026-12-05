@@ -10,16 +10,24 @@ import { FoundersPair } from "@/components/site/founder-portrait";
 import { Laurel } from "@/components/site/laurel";
 import { StatsRow } from "@/components/site/stats-row";
 import { Chip, Eyebrow } from "@/components/ui/chip";
-import { about } from "@/lib/content/about";
-import { estimateHref, site } from "@/lib/site";
+import { getAboutContent } from "@/lib/content/about";
+import { estimateHref } from "@/lib/site";
+import { getSite } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: about.meta.title,
-  description: about.meta.description,
-  alternates: { canonical: "/about" },
-  openGraph: { title: about.meta.title, description: about.meta.description, url: "/about", images: [site.ogImage] },
-};
+/** The About copy, with names and figures from the Sanity settings. */
+const aboutContent = async () => getAboutContent(await getSite());
+
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  const about = getAboutContent(site);
+  return {
+    title: about.meta.title,
+    description: about.meta.description,
+    alternates: { canonical: "/about" },
+    openGraph: { title: about.meta.title, description: about.meta.description, url: "/about", images: [site.ogImage] },
+  };
+}
 
 const item = (i: number) => ({ "--i": i }) as CSSProperties;
 
@@ -52,8 +60,8 @@ function WideImage({ src, alt, className, priority }: { src: string; alt: string
 }
 
 /* ------------------------------------------------------------------ 1. Hero (paper) */
-function AboutHero() {
-  const { hero } = about;
+async function AboutHero() {
+  const { hero } = await aboutContent();
   const image = pickImage(hero.image);
   return (
     <section
@@ -82,8 +90,8 @@ function AboutHero() {
 }
 
 /* ------------------------------------------------------------------ 2. Founders (concrete) */
-function AboutFounders() {
-  const { founders } = about;
+async function AboutFounders() {
+  const { founders } = await aboutContent();
   return (
     <section aria-labelledby="about-founders-title" className="bg-concrete py-16 lg:py-24">
       <Reveal className={container}>
@@ -123,8 +131,8 @@ function AboutFounders() {
 }
 
 /* ------------------------------------------------------------------ 3. Vision (ink, dark) */
-function AboutVision() {
-  const { vision } = about;
+async function AboutVision() {
+  const { vision } = await aboutContent();
   return (
     <section data-theme="dark" aria-labelledby="about-vision-title" className="bg-ink-fixed py-20 text-white lg:py-32">
       <Reveal className={container}>
@@ -194,8 +202,8 @@ function AboutVision() {
 }
 
 /* ------------------------------------------------------------------ 4. Awards (concrete) */
-function AboutAwards() {
-  const { awards } = about;
+async function AboutAwards() {
+  const { awards } = await aboutContent();
   return (
     <section aria-labelledby="about-awards-title" className="bg-concrete py-16 lg:py-20">
       <Reveal className={container}>
@@ -223,8 +231,8 @@ function AboutAwards() {
 }
 
 /* ------------------------------------------------------------------ 5. Mission (paper) */
-function AboutMission() {
-  const { mission } = about;
+async function AboutMission() {
+  const { mission } = await aboutContent();
   return (
     <section aria-labelledby="about-mission-title" className="bg-paper py-20 lg:py-32">
       <Reveal className={container}>

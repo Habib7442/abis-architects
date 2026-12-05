@@ -6,7 +6,8 @@ import { Reveal } from "@/components/motion/reveal";
 import { HideOnRoutes } from "@/components/site/hide-on-routes";
 import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/chip";
-import { estimateHref, site } from "@/lib/site";
+import { estimateHref } from "@/lib/site";
+import { getSite } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";
 
 const item = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -24,14 +25,14 @@ export function SiteCta() {
 }
 
 /** The CTA band itself. Pages with their own CTA copy (e.g. /interiors) render it directly. */
-export function CtaPanel({
+export async function CtaPanel({
   eyebrow = "Have a plot?",
   title = (
     <>
       Let&apos;s build something <em className="type-accent">you&apos;ll be proud of.</em>
     </>
   ),
-  text = `Tell us about your plot and your plans. We'll get back to you ${site.responseTime}.`,
+  text,
   href = estimateHref,
   estimateLabel = "Get free estimate",
   whatsappLabel = "Chat on WhatsApp",
@@ -43,6 +44,8 @@ export function CtaPanel({
   estimateLabel?: string;
   whatsappLabel?: string;
 }) {
+  const site = await getSite();
+  text ??= `Tell us about your plot and your plans. We'll get back to you ${site.responseTime}.`;
   return (
       <section
         data-theme="dark"

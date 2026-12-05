@@ -6,14 +6,17 @@ import { Reveal } from "@/components/motion/reveal";
 import { GoldSocials } from "@/components/site/gold-socials";
 import { Eyebrow } from "@/components/ui/chip";
 import { awards, mediaPage as c } from "@/lib/media";
-import { site } from "@/lib/site";
+import { getSite } from "@/sanity/lib/queries";
 
-export const metadata: Metadata = {
-  title: c.meta.title,
-  description: c.meta.description,
-  alternates: { canonical: "/media" },
-  openGraph: { title: c.meta.title, description: c.meta.description, url: "/media", images: [site.ogImage] },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  return {
+    title: c.meta.title,
+    description: c.meta.description,
+    alternates: { canonical: "/media" },
+    openGraph: { title: c.meta.title, description: c.meta.description, url: "/media", images: [site.ogImage] },
+  };
+}
 
 const container = "mx-auto max-w-[1320px] px-(--pad)";
 const item = (i: number) => ({ "--i": i }) as CSSProperties;

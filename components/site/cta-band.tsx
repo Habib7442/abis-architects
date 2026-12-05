@@ -3,11 +3,11 @@ import type { CSSProperties } from "react";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { buttonVariants } from "@/components/ui/button";
-import { site } from "@/lib/site";
+import { getSite } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";
 
 /** Light closing CTA: heading with a gold accent, a line, estimate + WhatsApp buttons. */
-export function CtaBand({
+export async function CtaBand({
   id,
   titleLead,
   titleAccent,
@@ -26,6 +26,7 @@ export function CtaBand({
   whatsappLabel: string;
   className?: string;
 }) {
+  const site = await getSite();
   return (
     <section aria-labelledby={id} className={cn("bg-concrete py-16 lg:py-24", className)}>
       <Reveal className="mx-auto flex max-w-[1320px] flex-col items-center px-(--pad) text-center">

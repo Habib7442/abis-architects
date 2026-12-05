@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { site } from "@/lib/site";
+import { getSite } from "@/sanity/lib/queries";
 
-/** The 404 message, shared by app/(site)/not-found.tsx and app/global-not-found.tsx. */
-export function NotFoundBody() {
+/** The 404 message, shared by app/(site)/not-found.tsx and app/global-not-found.tsx.
+ * The phone comes from the Sanity settings. */
+export async function NotFoundBody() {
+  const site = await getSite();
   return (
     <main className="mx-auto flex min-h-[70svh] max-w-xl flex-col items-start justify-center gap-6 px-5 py-24">
       <p className="font-sub text-[13px] font-bold tracking-[0.12em] text-gold uppercase">Page not found</p>
