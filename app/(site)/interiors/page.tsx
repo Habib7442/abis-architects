@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import { InteriorsGallery } from "@/components/interiors/interiors-gallery";
 import { Reveal } from "@/components/motion/reveal";
+import { SanityImage } from "@/components/site/sanity-image";
 import { CtaPanel } from "@/components/site/site-cta";
 import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/chip";
-import { getInteriorsContent, interiorImage, interiorImages, interiorsHero } from "@/lib/content/interiors";
+import { getInteriorsContent, interiorTagsOf } from "@/lib/content/interiors";
 import { cropStyle, WATERMARK_SCALE } from "@/lib/projects";
 import { estimateHref, siteUrl } from "@/lib/site";
-import { getSite } from "@/sanity/lib/queries";
+import { hotspotPosition } from "@/sanity/lib/image";
+import { getInteriorsPage, getSite } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";
 
 const ESTIMATE = `${estimateHref}?service=interiors`;
@@ -74,13 +75,16 @@ async function JsonLd() {
 
 /**
  * /interiors: hero, what we design, services, gallery (filter + load more + lightbox), process,
- * why ABIS, FAQ, then an interiors CTA (the site-wide CTA is hidden here). Copy and photo tags in
- * lib/content/interiors.ts (prompts/016).
+ * why ABIS, FAQ, then an interiors CTA (the site-wide CTA is hidden here). Copy in
+ * lib/content/interiors.ts (prompts/016); the hero, Spaces card photos and gallery come from
+ * Sanity (spec 0001, step 8; spec 0002).
  */
 export default async function InteriorsPage() {
-  const c = getInteriorsContent(await getSite());
-  const hero = interiorsHero;
-  const heroCrop = cropStyle(hero);
+  const [site, page] = await Promise.all([getSite(), getInteriorsPage()]);
+  const c = getInteriorsContent(site);
+  const hero = site.interiorsHero;
+  // Card copy stays in code, matched to the Sanity card by title (spec 0001, interiorsPage.spaces).
+  const cardText = new Map(c.spaces.items.map((s) => [s.title, s.text]));
 
   return (
     <>
@@ -88,17 +92,16 @@ export default async function InteriorsPage() {
 
       {/* 1. Hero */}
       <section data-theme="dark" aria-labelledby="interiors-title" className="relative isolate overflow-clip bg-[#08090a] text-white">
-        <Image
-          src={hero.src}
+        <SanityImage
+          image={hero}
           alt=""
           fill
           sizes="100vw"
           loading="eager"
           fetchPriority="high"
-          placeholder="blur"
-          blurDataURL={hero.blurDataURL}
-          className="-z-20 object-cover object-[50%_60%] brightness-[0.75]"
-          style={heroCrop ? { ...heroCrop, scale: String(WATERMARK_SCALE) } : undefined}
+          className="-z-20 object-cover brightness-[0.75]"
+          // The editor's hotspot wins; without one, today's framing (a little below centre).
+          style={{ objectPosition: hero.hotspot ? hotspotPosition(hero) : "50% 60%" }}
         />
         {/* Dark only behind the text: left 45% on desktop; on mobile the text spans the width, so a full-width wash */}
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgb(8_9_10/0.9),rgb(8_9_10/0.75)_30%,transparent_45%)] max-lg:hidden" />
@@ -141,10 +144,11 @@ export default async function InteriorsPage() {
         <Reveal className={container}>
           <Heading id="interiors-spaces" eyebrow={c.spaces.eyebrow} lead={c.spaces.title} accent={c.spaces.titleAccent} />
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-6">
-            {c.spaces.items.map((s, i) => {
-              const img = interiorImage(s.image);
+            {page.spaces.map((s, i) => {
+              const img = s.photo;
+              const text = cardText.get(s.title);
               const crop = cropStyle(img);
-              // Small photo (from /public/interiors): show it whole over a blurred copy, never stretched.
+              // Small photo (the ~480px ABIS interiors): show it whole over a blurred copy, never stretched.
               const small = img.width < 400 || img.height < 300;
               const base = crop ? WATERMARK_SCALE : 1;
               return (
@@ -154,24 +158,21 @@ export default async function InteriorsPage() {
                   style={item(2 + i)}
                 >
                   <div className="relative aspect-[4/3] overflow-hidden rounded-t-sm">
-                    {small && <Image src={img.src} alt="" fill sizes="200px" className="scale-110 object-cover opacity-50 blur-xl" />}
-                    <Image
-                    src={img.src}
-                    alt={img.alt}
-                    fill
-                    sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
-                    placeholder="blur"
-                    blurDataURL={img.blurDataURL}
-                    className={cn(
-                      "scale-(--base-scale) transition-transform duration-700 ease-arch group-hover:scale-(--hover-scale) motion-reduce:transition-none motion-reduce:group-hover:scale-(--base-scale)",
-                      small ? "object-contain" : "object-cover",
-                    )}
-                    style={{ ...crop, "--base-scale": base, "--hover-scale": base * 1.05 } as CSSProperties}
-                  />
+                    {small && <SanityImage image={img.image} alt="" fill sizes="200px" className="scale-110 object-cover opacity-50 blur-xl" />}
+                    <SanityImage
+                      image={img.image}
+                      fill
+                      sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                      className={cn(
+                        "scale-(--base-scale) transition-transform duration-700 ease-arch group-hover:scale-(--hover-scale) motion-reduce:transition-none motion-reduce:group-hover:scale-(--base-scale)",
+                        small ? "object-contain" : "object-cover",
+                      )}
+                      style={{ ...crop, "--base-scale": base, "--hover-scale": base * 1.05 } as CSSProperties}
+                    />
                   </div>
                   <div className="border-t border-white/10 p-5 lg:p-6">
                     <h3 className="font-sub text-lg font-bold text-white">{s.title}</h3>
-                    <p className="mt-2 text-base leading-relaxed text-[#c9ced3]">{s.text}</p>
+                    {text && <p className="mt-2 text-base leading-relaxed text-[#c9ced3]">{text}</p>}
                   </div>
                 </li>
               );
@@ -215,11 +216,11 @@ export default async function InteriorsPage() {
               </h2>
             </div>
             <p className="reveal-item text-base text-[#a3a8a4] tabular-nums" style={item(2)}>
-              {interiorImages.length} photos
+              {page.gallery.length} photos
             </p>
           </Reveal>
           <div className="mt-6">
-            <InteriorsGallery />
+            <InteriorsGallery images={page.gallery} tags={interiorTagsOf(page.gallery)} />
           </div>
         </div>
       </section>

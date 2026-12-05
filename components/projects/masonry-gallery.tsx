@@ -1,11 +1,27 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type ImageProps } from "next/image";
 import { useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { Reveal } from "@/components/motion/reveal";
 import { Lightbox, type LightboxItem } from "@/components/site/lightbox";
+import { SanityImage } from "@/components/site/sanity-image";
 import { cropStyle, statusLabel, WATERMARK_SCALE, type ProjectImage, type ProjectStatus } from "@/lib/projects";
 import { cn } from "@/lib/utils";
+import type { SanityImageData } from "@/sanity/lib/image";
+
+/**
+ * A gallery photo: today's `ProjectImage` fields, plus the Sanity image when the photo comes from
+ * Sanity (spec 0001). With `image`, tiles load from the Sanity CDN at the width `sizes` picks (AC-8).
+ */
+export type GalleryImage = Omit<ProjectImage, "folder"> & { image?: SanityImageData };
+
+type PicProps = Omit<ImageProps, "src" | "alt" | "placeholder" | "blurDataURL" | "width" | "height"> & { alt: string };
+
+/** One tile image: through the Sanity loader when the photo is from Sanity, else a local file. */
+function Pic({ img, alt, blur = true, ...props }: PicProps & { img: GalleryImage; blur?: boolean }) {
+  if (img.image) return <SanityImage image={img.image} alt={alt} {...props} />;
+  return <Image src={img.src} alt={alt} {...(blur && { placeholder: "blur" as const, blurDataURL: img.blurDataURL })} {...props} />;
+}
 
 type Filter = string;
 type StatusFilter = ProjectStatus | "all";
@@ -49,9 +65,9 @@ const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)"
  * Shortest-column-first distribution from the known ratios. Items only ever append to a column,
  * so "Load more" adds to the bottom and never moves what is already on screen.
  */
-function distribute(items: ProjectImage[], cols: number) {
+function distribute<T extends GalleryImage>(items: T[], cols: number) {
   const heights = new Array(cols).fill(0);
-  const out: { img: ProjectImage; index: number }[][] = Array.from({ length: cols }, () => []);
+  const out: { img: T; index: number }[][] = Array.from({ length: cols }, () => []);
   items.forEach((img, index) => {
     const c = heights.indexOf(Math.min(...heights));
     out[c].push({ img, index });
@@ -66,7 +82,7 @@ function distribute(items: ProjectImage[], cols: number) {
  * are server-rendered and shown per breakpoint with CSS, so there is no layout jump on hydration;
  * after hydration only the matching layout stays mounted.
  */
-export function MasonryGallery({
+export function MasonryGallery<T extends GalleryImage>({
   images,
   categories,
   statuses,
@@ -78,15 +94,15 @@ export function MasonryGallery({
   uniform = false,
   hoverTag,
 }: {
-  images: ProjectImage[];
+  images: T[];
   /** Omit to hide the filter bar. */
   categories?: string[];
   /** What a category pill matches and the tile / lightbox label shows. Default: the project category. */
-  categoryOf?: (img: ProjectImage) => string;
+  categoryOf?: (img: T) => string;
   /** Uniform 4:3 grid (rows end level, tiles at most ~380px wide) instead of masonry. */
   uniform?: boolean;
   /** Hover tag as a small black pill (bottom-left) instead of the default gradient + label. */
-  hoverTag?: (img: ProjectImage) => string;
+  hoverTag?: (img: T) => string;
   /** Status filter (All · Completed · In progress); only images with a known status match. */
   statuses?: ProjectStatus[];
   allLabel?: string;
@@ -106,7 +122,7 @@ export function MasonryGallery({
   // the matching one is rendered, so images in the hidden layouts never load.
   const cols = useSyncExternalStore(subscribeCols, getCols, getServerCols);
 
-  const matches = (i: ProjectImage, sel: Selection) =>
+  const matches = (i: T, sel: Selection) =>
     (sel.category === "all" || categoryOf(i) === sel.category) && (sel.status === "all" || i.status === sel.status);
   const filtered = images.filter((i) => matches(i, shown));
   const visible = filtered.slice(0, count);
@@ -154,7 +170,7 @@ export function MasonryGallery({
       ]
     : [];
 
-  const tile = ({ img, index }: { img: ProjectImage; index: number }, sizes: string) => {
+  const tile = ({ img, index }: { img: T; index: number }, sizes: string) => {
     const crop = cropStyle(img);
     // Uniform tiles are at most ~380x285: a photo smaller than that is shown whole (contain) over a
     // blurred copy of itself, so it is never stretched past its natural size.
@@ -169,21 +185,13 @@ export function MasonryGallery({
           style={{ aspectRatio: uniform ? "4 / 3" : `${img.width} / ${img.height}` }}
         >
           {small && (
-            <Image
-              src={img.src}
-              alt=""
-              fill
-              sizes="200px"
-              className="scale-110 object-cover opacity-50 blur-xl"
-            />
+            <Pic img={img} blur={false} alt="" fill sizes="200px" className="scale-110 object-cover opacity-50 blur-xl" />
           )}
-          <Image
-            src={img.src}
+          <Pic
+            img={img}
             alt={img.alt}
             fill
             sizes={sizes}
-            placeholder="blur"
-            blurDataURL={img.blurDataURL}
             className="scale-(--base-scale) transition-transform duration-700 ease-arch group-hover:scale-(--hover-scale) motion-reduce:transition-none motion-reduce:group-hover:scale-(--base-scale)"
             style={
               {

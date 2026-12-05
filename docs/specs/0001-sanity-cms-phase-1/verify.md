@@ -1,7 +1,7 @@
 # Verify: Sanity CMS phase 1 · spec 0001 (with 0002) · updated 2026-12-05
 _Steps derived from spec 0001 and 0002 acceptance criteria. `/check verify` runs these; `/test` locks the durable ones._
 
-Covers build plan task 5 (schemas and Studio structure). Steps for later tasks get appended as they land.
+Covers build plan tasks 5, 6 and 8. Steps for later tasks get appended as they land.
 
 ## UI / manual
 - [ ] Run `npm run dev`, open `http://localhost:3000/studio`, sign in with Sanity → the Studio loads with no site header, footer, mobile action bar or WhatsApp button → AC-1
@@ -41,6 +41,18 @@ Covers build plan task 5 (schemas and Studio structure). Steps for later tasks g
 - [ ] In the Studio, the 12 `s` photos have an empty Show on and the 8 numbered interiors photos have Projects → AC-G4
 - [ ] Site settings in the Studio show the same phone, address, hours, rating and figures as lib/site.ts; Rating last checked is 2026-11-21 → AC-2 (source values)
 
+## /interiors and CTA from Sanity (task 8)
+- [ ] `npm run build`, `npx next start`, open `/interiors` at 1440px and 390px → hero (bedroom, framed a little below centre), 5 Spaces cards in order (Living rooms, Bedrooms, Modular kitchens, Offices & reception, Religious & community halls) with their text, and the small office photo shown whole over a blurred copy, as before → AC-5
+- [ ] The gallery heading says "20 photos"; the first 12 tiles show, then Load more (8) → AC-5, AC-G1
+- [ ] The tile order matches `tagged` in lib/content/interiors.ts (33-002 first, then s20-09, 19-082 …) → AC-G1
+- [ ] Room pills read All · Living rooms · Bedrooms · Kitchens · Offices · Ceilings · Halls; no Puja rooms pill, and the puja room photo (17-081) appears under All only → AC-G5
+- [ ] In DevTools Network, every hero, card and gallery image on `/interiors` loads from `cdn.sanity.io` with `w=` matching the rendered width and `auto=format` (AVIF or WebP); none load from `/_next/image?url=%2Finteriors` or `%2Fprojects` → AC-8
+- [ ] Images show a blur placeholder while loading, and Lighthouse reports CLS below 0.1 on `/interiors` → AC-8
+- [ ] Open `/about` (or any page with the site CTA) → the CTA background is the dusk render from `cdn.sanity.io`, framed as before with the watermark pushed out of frame → AC-5
+- [ ] In the Studio, set a hotspot on the Interiors hero image in Site settings and publish (after task 9's webhook, or rebuild before it) → the hero's `object-position` follows the hotspot instead of `50% 60%`; clear it → back to `50% 60%` → AC-8
+- [ ] Rename a Spaces card's title in the Studio to one not in lib/content/interiors.ts → the card shows its photo and title with no text (nothing invented); restore the title → text returns → AC-5
+- [ ] Drag an entry in the Interiors page gallery and publish → `/interiors` order changes; `/construction` is unchanged → AC-G2
+
 ## Acceptance-criteria coverage
 - AC-1 · Studio loads bare and noindex; build lists the route
 - AC-4 · alt required, read only legacy ID, conditional watermark, drag order, singleton lock, settings field rules
@@ -50,4 +62,8 @@ Covers build plan task 5 (schemas and Studio structure). Steps for later tasks g
 - AC-G3 · duplicate photo, missing room, empty list all blocked
 - AC-G4 · Show on has two optional choices
 - AC-G6 · photo in the interiors gallery can't be deleted
-- Not yet covered (later tasks): AC-2, AC-3, AC-5 to AC-8, AC-10, AC-12, AC-13, AC-G1, AC-G5
+- AC-5 · /interiors and the CTA render from Sanity and match today (task 8)
+- AC-8 · interiors images from cdn.sanity.io at the sizes width, with blur and hotspot (task 8; other pages in tasks 12 and 14)
+- AC-G1 · gallery photos, order and rooms from the list (task 6 data, task 8 render)
+- AC-G5 · room pills from the list in the fixed order
+- Not yet covered (later tasks): AC-2, AC-3, AC-6, AC-7, AC-10 (photos beyond interiors), AC-12, AC-13

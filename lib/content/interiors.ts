@@ -1,6 +1,7 @@
 /**
- * /interiors copy and photo tags. Stand-in for the Sanity `service` document (slug "interiors")
- * until the CMS exists. Photos come from lib/projects (real ABIS interiors only).
+ * /interiors copy. The page's photos (hero, Spaces cards, gallery and rooms) come from Sanity
+ * (spec 0001, step 8). The photo lists below are only the source for `npm run sanity:migrate`,
+ * and go in the slice 4 cleanup.
  */
 import { imageById, type ProjectImage } from "@/lib/projects";
 import type { Site } from "@/sanity/lib/queries";
@@ -91,8 +92,12 @@ export type InteriorImage = ProjectImage & { tag: InteriorTag };
 
 export const interiorImages: InteriorImage[] = tagged.map(([id, tag]) => ({ ...image(id), tag }));
 
-/** Only filters with at least one photo get a pill. */
-export const interiorTags: InteriorTag[] = FILTERS.filter((t) => interiorImages.some((i) => i.tag === t));
+/**
+ * The room filter pills for a gallery: the fixed order above, each only when at least one entry has
+ * that room (spec 0002, AC-G5). "Puja rooms" is never a pill and shows under All only.
+ */
+export const interiorTagsOf = (images: { tag: string }[]): InteriorTag[] =>
+  FILTERS.filter((t) => images.some((i) => i.tag === t));
 
 /** Image for a "What we design" card (lib/projects id or an s-id from /public/interiors). */
 export const interiorImage = image;

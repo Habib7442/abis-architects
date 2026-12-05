@@ -1,12 +1,13 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { HideOnRoutes } from "@/components/site/hide-on-routes";
+import { SanityImage } from "@/components/site/sanity-image";
 import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/chip";
 import { estimateHref } from "@/lib/site";
+import { hotspotPosition } from "@/sanity/lib/image";
 import { getSite } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";
 
@@ -14,7 +15,8 @@ const item = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /**
  * Final CTA band above the footer, on every page except the ones that already carry a form
- * (prompts/012). Always dark: a dusk render under a 70% black overlay and a 5% blueprint grid.
+ * (prompts/012). Always dark: a dusk render (`ctaBackground` in Sanity settings) under a 70% black
+ * overlay and a 5% blueprint grid.
  */
 export function SiteCta() {
   return (
@@ -54,14 +56,18 @@ export async function CtaPanel({
       >
         {/* Only the scaled background is clipped (its own layer), never the heading. */}
         <div aria-hidden className="absolute inset-0 -z-20 overflow-hidden">
-          <Image
-            src="/projects/raw/10-contemporary-tropical-homes/10-044.webp"
+          <SanityImage
+            image={site.ctaBackground}
             alt=""
             fill
             sizes="100vw"
             // Render has a watermark bottom-left: scale from the top-right so it falls out of frame.
-            className="scale-[1.18] object-cover object-[70%_40%]"
-            style={{ transformOrigin: "100% 0%" }}
+            className="scale-[1.18] object-cover"
+            style={{
+              transformOrigin: "100% 0%",
+              // The editor's hotspot wins; without one, today's framing.
+              objectPosition: site.ctaBackground.hotspot ? hotspotPosition(site.ctaBackground) : "70% 40%",
+            }}
           />
         </div>
         <div aria-hidden className="absolute inset-0 -z-10 bg-black/70" />
