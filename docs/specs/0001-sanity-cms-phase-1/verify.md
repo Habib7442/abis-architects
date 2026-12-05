@@ -1,7 +1,7 @@
 # Verify: Sanity CMS phase 1 · spec 0001 (with 0002) · updated 2026-12-05
 _Steps derived from spec 0001 and 0002 acceptance criteria. `/check verify` runs these; `/test` locks the durable ones._
 
-Covers build plan tasks 5, 6 and 8. Steps for later tasks get appended as they land.
+Covers build plan tasks 5, 6, 8 and 9. Steps for later tasks get appended as they land.
 
 ## UI / manual
 - [ ] Run `npm run dev`, open `http://localhost:3000/studio`, sign in with Sanity → the Studio loads with no site header, footer, mobile action bar or WhatsApp button → AC-1
@@ -53,6 +53,17 @@ Covers build plan tasks 5, 6 and 8. Steps for later tasks get appended as they l
 - [ ] Rename a Spaces card's title in the Studio to one not in lib/content/interiors.ts → the card shows its photo and title with no text (nothing invented); restore the title → text returns → AC-5
 - [ ] Drag an entry in the Interiors page gallery and publish → `/interiors` order changes; `/construction` is unchanged → AC-G2
 
+## /api/revalidate and the webhook (task 9)
+- [ ] `npm run build`, `npx next start`, then POST to `/api/revalidate` with no `sanity-webhook-signature` header → 401 `{"message":"Invalid signature"}` → AC-3
+- [ ] POST with a signature made from the wrong secret (`encodeSignatureHeader` from `@sanity/webhook`) → 401, and the next `/interiors` request is still `x-nextjs-cache: HIT` (nothing refreshed) → AC-3
+- [ ] POST a non JSON body with a made up signature → 401 `{"message":"Invalid request"}` → AC-3
+- [ ] GET `/api/revalidate` → 405 → AC-3
+- [ ] Load `/interiors` twice (second is `HIT`), POST with a valid signature from `SANITY_REVALIDATE_SECRET` → 200 `{"revalidated":true}` after about 3s; the next `/interiors` load is `MISS` (rendered fresh), the one after is `HIT` → AC-3
+- [ ] Remove `SANITY_REVALIDATE_SECRET` from the env and restart → POST returns 500 `{"message":"Revalidation is not configured"}` → AC-3
+- [ ] After deploy: in sanity.io/manage → API → Webhooks, the webhook targets `<live URL>/api/revalidate`, POST, filter `_type in ["siteSettings","interiorsPage","photo","project","showcaseCard","designRealityPair"]`, triggers create, update and delete, secret = `SANITY_REVALIDATE_SECRET` → AC-3
+- [ ] After deploy: change the phone in Site settings and publish → within 60 seconds the header, footer, contact form and the page source JSON-LD all show the new number, with no redeploy; change it back → AC-2
+- [ ] After deploy: unpublish then republish an interiors gallery photo → the webhook's attempt log in sanity.io/manage shows 200 for both → AC-3
+
 ## Acceptance-criteria coverage
 - AC-1 · Studio loads bare and noindex; build lists the route
 - AC-4 · alt required, read only legacy ID, conditional watermark, drag order, singleton lock, settings field rules
@@ -66,4 +77,6 @@ Covers build plan tasks 5, 6 and 8. Steps for later tasks get appended as they l
 - AC-8 · interiors images from cdn.sanity.io at the sizes width, with blur and hotspot (task 8; other pages in tasks 12 and 14)
 - AC-G1 · gallery photos, order and rooms from the list (task 6 data, task 8 render)
 - AC-G5 · room pills from the list in the fixed order
-- Not yet covered (later tasks): AC-2, AC-3, AC-6, AC-7, AC-10 (photos beyond interiors), AC-12, AC-13
+- AC-3 · signature required (401 missing, wrong or non JSON), valid call refreshes the `sanity` tag, webhook filter (task 9)
+- AC-2 · settings edit live within 60s after publish (task 9, once the webhook is set up after deploy)
+- Not yet covered (later tasks): AC-6, AC-7, AC-10 (photos beyond interiors), AC-12, AC-13
