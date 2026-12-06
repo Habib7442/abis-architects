@@ -10,22 +10,29 @@ import { cn } from "@/lib/utils";
 /** A 3:4 portrait, or a marked placeholder until ABIS supplies the photo. */
 function PortraitPhoto({ person, sizes, siteName }: { person: Person; sizes: string; siteName: string }) {
   const hasPhoto = existsSync(path.join(process.cwd(), "public", person.photo));
+  const isBiswajit = person.photo.includes("biswajit-das");
   if (hasPhoto) {
     return (
       // Portraits are transparent cut-outs, so the frame supplies a cool backdrop.
       // Dark mode: a faint radial glow behind the figure and a soft fade at the bottom, so the
       // cut-out's pale edge pixels blend into the panel instead of reading as a halo.
       <div className="relative aspect-[3/4] overflow-hidden rounded-sm bg-concrete-tint">
-        <div
-          aria-hidden
-          className="absolute inset-0 hidden bg-[radial-gradient(ellipse_60%_55%_at_50%_42%,rgb(255_255_255/0.04),transparent_70%)] dark:block"
-        />
+        {!isBiswajit && (
+          <div
+            aria-hidden
+            className="absolute inset-0 hidden bg-[radial-gradient(ellipse_60%_55%_at_50%_42%,rgb(255_255_255/0.04),transparent_70%)] dark:block"
+          />
+        )}
         <Image
           src={person.photo}
           alt={`Portrait of ${person.name}, ${person.role} of ${siteName}`}
           fill
           sizes={sizes}
-          className="object-cover object-top dark:mask-[linear-gradient(to_bottom,black_82%,transparent_100%)]"
+          className={cn(
+            "object-cover object-top dark:mask-[linear-gradient(to_bottom,black_82%,transparent_100%)]",
+            // Match Abhijit's close-up framing by trimming Biswajit's extra headroom without clipping his hair.
+            isBiswajit && "origin-[50%_58%] scale-[1.22]",
+          )}
         />
       </div>
     );
