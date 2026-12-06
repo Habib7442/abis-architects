@@ -3,13 +3,14 @@ import type { CSSProperties } from "react";
 import { Building2 } from "lucide-react";
 import { DesignVsReality } from "@/components/home/design-vs-reality";
 import { Reveal } from "@/components/motion/reveal";
-import { FeaturedCard } from "@/components/projects/featured-card";
+import { FeaturedCard, getFlagshipCovers } from "@/components/projects/featured-card";
 import { MasonryGallery } from "@/components/projects/masonry-gallery";
 import { CurrentlyBuilding } from "@/components/sections/currently-building";
+import { MustVisit } from "@/components/site/must-visit";
 import { Chip } from "@/components/ui/chip";
 import { projectsPage as c } from "@/lib/content/projects-page";
-import { flagships, galleryCategories, galleryImages, galleryStatuses } from "@/lib/projects";
-import { getSite } from "@/sanity/lib/queries";
+import { flagships, galleryCategories, galleryStatuses } from "@/lib/projects";
+import { getPhotos, getSite } from "@/sanity/lib/queries";
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
@@ -73,13 +74,15 @@ async function Header() {
             </li>
           ))}
         </ul>
+        <MustVisit className="reveal-item mt-8" style={item(4)} />
       </Reveal>
     </section>
   );
 }
 
 /* ------------------------------------------------------------------ 2. Featured (paper) */
-function Featured() {
+async function Featured() {
+  const covers = await getFlagshipCovers(flagships);
   const [first, ...rest] = flagships;
   return (
     <section aria-labelledby="featured-title" className="bg-paper py-16 lg:py-24">
@@ -89,13 +92,13 @@ function Featured() {
         </h2>
         <Reveal>
           <div className="reveal-item">
-            <FeaturedCard project={first} size="large" viewLabel={c.featured.viewLabel} priority />
+            <FeaturedCard project={first} cover={covers[first.slug]} size="large" viewLabel={c.featured.viewLabel} priority />
           </div>
         </Reveal>
         <Reveal className="mt-12 grid gap-12 md:grid-cols-3 md:gap-6 lg:mt-16 lg:gap-8">
           {rest.map((p, i) => (
             <div key={p.slug} className="reveal-item" style={item(i)}>
-              <FeaturedCard project={p} size="small" viewLabel={c.featured.viewLabel} />
+              <FeaturedCard project={p} cover={covers[p.slug]} size="small" viewLabel={c.featured.viewLabel} />
             </div>
           ))}
         </Reveal>
@@ -105,7 +108,9 @@ function Featured() {
 }
 
 /* ------------------------------------------------------------------ 3. Gallery (concrete) */
-function Gallery() {
+/** Photos with Show on: Projects gallery in Sanity, in drag order (spec 0001, AC-6). */
+async function Gallery() {
+  const images = await getPhotos("projects");
   return (
     <section aria-labelledby="gallery-title" className="bg-concrete py-16 lg:py-24">
       <div className={container}>
@@ -118,11 +123,11 @@ function Gallery() {
           </h2>
           {/* The real count of images below (no rounded-up claim). */}
           <p className="reveal-item text-base text-slate tabular-nums" style={item(1)}>
-            {galleryImages.length} images
+            {images.length} images
           </p>
         </Reveal>
         <MasonryGallery
-          images={galleryImages}
+          images={images}
           categories={galleryCategories}
           statuses={galleryStatuses}
           allLabel={c.gallery.allLabel}

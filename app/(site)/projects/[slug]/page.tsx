@@ -6,7 +6,7 @@ import type { CSSProperties } from "react";
 import { ChevronRight } from "lucide-react";
 import { ValidationPairs } from "@/components/home/validation-pairs";
 import { Reveal } from "@/components/motion/reveal";
-import { FeaturedCard } from "@/components/projects/featured-card";
+import { FeaturedCard, getFlagshipCovers } from "@/components/projects/featured-card";
 import { MasonryGallery } from "@/components/projects/masonry-gallery";
 import { StatusBadge } from "@/components/projects/status-badge";
 import { CtaBand } from "@/components/site/cta-band";
@@ -112,6 +112,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   const cover = images[0];
   const crop = cropStyle(cover);
   const others = flagships.filter((f) => f.slug !== p.slug).slice(0, 3);
+  const covers = await getFlagshipCovers(others);
 
   const facts = [
     { label: c.facts.category, value: p.category },
@@ -255,7 +256,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           <Reveal className={cn("mt-10 grid gap-12 md:grid-cols-3 md:gap-6 lg:gap-8")}>
             {others.map((o, i) => (
               <div key={o.slug} className="reveal-item" style={item(i)}>
-                <FeaturedCard project={o} size="small" viewLabel={projectsPage.featured.viewLabel} />
+                <FeaturedCard project={o} cover={covers[o.slug]} size="small" viewLabel={projectsPage.featured.viewLabel} />
               </div>
             ))}
           </Reveal>

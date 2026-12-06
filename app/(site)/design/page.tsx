@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowRight, Box, Building2, Check, ChevronDown, DraftingCompass, LayoutGrid, MapPinned, Sofa, type LucideIcon } from "lucide-react";
@@ -7,15 +6,24 @@ import { DesignGallery } from "@/components/design/design-gallery";
 import { DesignVsReality } from "@/components/home/design-vs-reality";
 import { Reveal } from "@/components/motion/reveal";
 import { FoundersPair } from "@/components/site/founder-portrait";
+import { MustVisit } from "@/components/site/must-visit";
+import { SanityImage } from "@/components/site/sanity-image";
 import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/chip";
-import { designHero, designImages, getDesignContent } from "@/lib/content/design";
+import { getDesignContent, toDesignGallery } from "@/lib/content/design";
 import { cropStyle, WATERMARK_SCALE } from "@/lib/projects";
 import { estimateHref, siteUrl } from "@/lib/site";
-import { getSite } from "@/sanity/lib/queries";
+import { getPhotos, getSite } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";
 
 const ESTIMATE = `${estimateHref}?service=design`;
+
+/**
+ * The hero render (`designHero` in Sanity settings) carries the ABIS watermark bottom left: scale
+ * from the opposite corner so it falls out of frame. The rule stays in code (spec 0001); a page
+ * image has no watermark field.
+ */
+const HERO_CROP = cropStyle({ watermark: "bl" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
@@ -93,10 +101,10 @@ async function JsonLd() {
  * band carries the estimate button). Copy in lib/content/design.ts (prompts/017).
  */
 export default async function DesignPage() {
-  const c = getDesignContent(await getSite());
+  const [site, photos] = await Promise.all([getSite(), getPhotos("design")]);
+  const c = getDesignContent(site);
   const faqs = answered(c);
-  const hero = designHero;
-  const heroCrop = cropStyle(hero);
+  const gallery = toDesignGallery(photos);
 
   return (
     <>
@@ -104,17 +112,15 @@ export default async function DesignPage() {
 
       {/* 1. Hero */}
       <section data-theme="dark" aria-labelledby="design-title" className="relative isolate overflow-clip bg-[#08090a] text-white">
-        <Image
-          src={hero.src}
+        <SanityImage
+          image={site.designHero}
           alt=""
           fill
           sizes="100vw"
           loading="eager"
           fetchPriority="high"
-          placeholder="blur"
-          blurDataURL={hero.blurDataURL}
           className="-z-20 object-cover brightness-[0.7]"
-          style={heroCrop ? { ...heroCrop, scale: String(WATERMARK_SCALE) } : undefined}
+          style={{ ...HERO_CROP, scale: String(WATERMARK_SCALE) }}
         />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgb(8_9_10/0.92),rgb(8_9_10/0.7)_35%,transparent_60%)] max-lg:hidden" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[rgb(8_9_10/0.6)] lg:hidden" />
@@ -144,6 +150,7 @@ export default async function DesignPage() {
               {c.hero.gallery}
             </a>
           </div>
+          <MustVisit className="reveal-item mt-6" style={item(4)} />
         </Reveal>
       </section>
 
@@ -212,11 +219,11 @@ export default async function DesignPage() {
               </h2>
             </div>
             <p className="reveal-item text-base text-[#a3a8a4] tabular-nums" style={item(2)}>
-              {designImages.length} designs
+              {gallery.length} designs
             </p>
           </Reveal>
           <div className="mt-6">
-            <DesignGallery />
+            <DesignGallery images={gallery} />
           </div>
         </div>
       </section>

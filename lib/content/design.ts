@@ -18,22 +18,25 @@ const TAG: Record<string, DesignTag> = {
 /** 3D renders only: slide folders 03 to 15 (posters, collages and the logo are already skipped in lib/projects). */
 const RENDER_SLIDES = ["03", "04", "05", "06", "07", "09", "10", "12", "13", "14", "15"];
 
-export type DesignImage = ProjectImage & { tag: DesignTag };
+/** A gallery photo with its /design filter tag. */
+export type DesignImage<T extends { category: string } = ProjectImage> = T & { tag: DesignTag };
 
-/** Round-robin across the four types so "All" opens with a mix, not 30 houses in a row. */
-function interleave(images: DesignImage[]): DesignImage[] {
-  const groups = designTags.map((t) => images.filter((i) => i.tag === t));
-  const out: DesignImage[] = [];
-  for (let i = 0; out.length < images.length; i++) groups.forEach((g) => g[i] && out.push(g[i]));
+/**
+ * The /design gallery order (spec 0001, Value sourcing): photos tagged by building type, then a
+ * round robin across the four types so "All" opens with a mix, not 30 houses in a row. Within a
+ * type the input order is kept (drag order in Sanity). Photos of other categories are left out.
+ */
+export function toDesignGallery<T extends { category: string }>(images: T[]): DesignImage<T>[] {
+  const tagged = images.flatMap((i) => (TAG[i.category] ? [{ ...i, tag: TAG[i.category] }] : []));
+  const groups = designTags.map((t) => tagged.filter((i) => i.tag === t));
+  const out: DesignImage<T>[] = [];
+  for (let i = 0; out.length < tagged.length; i++) groups.forEach((g) => g[i] && out.push(g[i]));
   return out;
 }
 
-export const designImages: DesignImage[] = interleave(
-  allImages
-    .filter((i) => RENDER_SLIDES.includes(i.folder.slice(0, 2)))
-    .map((i) => ({ ...i, tag: TAG[i.category] }))
-    .filter((i) => i.tag),
-);
+// TODO(cleanup): the two lists below only feed scripts/sanity (migrate, check-uploads); the site
+// reads Sanity. Delete them with the rest of the migrated data (spec 0001 task 15).
+export const designImages: DesignImage[] = toDesignGallery(allImages.filter((i) => RENDER_SLIDES.includes(i.folder.slice(0, 2))));
 
 /** Dusk render; its watermark is cropped out with cropStyle. */
 export const designHero = imageById("10-044");

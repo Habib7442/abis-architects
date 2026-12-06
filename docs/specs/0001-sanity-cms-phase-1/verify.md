@@ -1,7 +1,7 @@
 # Verify: Sanity CMS phase 1 · spec 0001 (with 0002) · updated 2026-12-05
 _Steps derived from spec 0001 and 0002 acceptance criteria. `/check verify` runs these; `/test` locks the durable ones._
 
-Covers build plan tasks 5, 6, 8, 9 and 11. Steps for later tasks get appended as they land.
+Covers build plan tasks 5, 6, 8, 9, 11 and 12. Steps for later tasks get appended as they land.
 
 ## UI / manual
 - [ ] Run `npm run dev`, open `http://localhost:3000/studio`, sign in with Sanity → the Studio loads with no site header, footer, mobile action bar or WhatsApp button → AC-1
@@ -73,6 +73,21 @@ Covers build plan tasks 5, 6, 8, 9 and 11. Steps for later tasks get appended as
 - [ ] In the Studio, open a render (for example 03-007) → kind Render, watermark set (bottom right for 03-007), status hidden; open a site photo (for example 31-001) → kind Site photo, status Under construction → AC-6 (data)
 - [ ] In the Studio, "All photos" shows 125 photos, each with alt text; the 10 skipped raw images (logo, collage, text posts) are not photos, only images in the media picker → AC-4
 
+## /construction and /design from Sanity (task 12)
+- [x] `npm run build`, then `npx next start -p 3471`, open `/construction` → the gallery heading says "113 images", and every gallery tile and lightbox image loads from `cdn.sanity.io` with `auto=format` (DevTools, Network, Img) → AC-6, AC-8
+- [x] On `/construction`, try every category pill and the Completed / In progress pills → the counts match today's (main branch before this change) and the order is the old file order → AC-6
+- [x] Open `/design` → "66 designs"; "All" opens with a Home, Villa, Commercial, Religious mix (round robin); each category pill shows only its renders → AC-6
+- [ ] In the Studio "Gallery order" list, drag a Villas render above another Villas render and publish → after the refresh, `/design` swaps those two inside the Villas group only, and the round robin stays → AC-6
+- [x] On both galleries, renders with a watermark (for example 03-007) are scaled from the opposite corner so no ABIS mark shows, on the tile and on hover → AC-6 (watermark)
+- [x] Open a tile → the lightbox shows the whole photo (contained, centred) from `cdn.sanity.io`; arrows, swipe and Esc still work; a photo under 1000px wide is not stretched → AC-8
+- [x] `/design` hero is the dusk render from `designHero` in Site settings, eager and high priority, with no watermark in frame → AC-8
+- [x] `/construction` featured cards (The Grand Villa large, three small) and the "More projects" cards on `/projects/masjid-e-bilal` load their covers from `cdn.sanity.io` → AC-8
+- [ ] Unpublish a flagship cover (for example 12-052) in a test → its card shows an empty grey frame, the page still renders; publish it again → AC-11 (no invented value)
+- [ ] Lighthouse mobile on `/design` and `/construction` → CLS below 0.1 (tile and card boxes sized from the asset metadata) → AC-8
+
+## Commands
+- [x] Parity script (read only; see task 12 report): Sanity `projects` order equals `galleryImages`, `toDesignGallery(design)` equals `designImages` in id and tag, per photo category, watermark, location and status match, the 4 flagship covers are published → AC-6
+
 ## Acceptance-criteria coverage
 - AC-1 · Studio loads bare and noindex; build lists the route
 - AC-4 · alt required, read only legacy ID, conditional watermark, drag order, singleton lock, settings field rules
@@ -90,4 +105,6 @@ Covers build plan tasks 5, 6, 8, 9 and 11. Steps for later tasks get appended as
 - AC-2 · settings edit live within 60s after publish (task 9, once the webhook is set up after deploy)
 - AC-10 · rerun makes no duplicates for all 125 photos and 137 images (task 11)
 - AC-6 · gallery data and order in Sanity match today (task 11); the page render is task 12
-- Not yet covered (later tasks): AC-6 (render, task 12), AC-7, AC-12, AC-13
+- AC-6 · /construction and /design render from Sanity with the same photos, filters, watermark handling and order (task 12)
+- AC-8 · /construction and /design galleries, lightbox, design hero and featured card covers from cdn.sanity.io (task 12; /projects/[slug] galleries, showcase and pairs in task 14)
+- Not yet covered (later tasks): AC-7, AC-12, AC-13

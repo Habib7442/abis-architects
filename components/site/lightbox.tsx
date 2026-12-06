@@ -4,13 +4,28 @@ import Image from "next/image";
 import { useRef, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
+import { SanityImage } from "@/components/site/sanity-image";
 import { cn } from "@/lib/utils";
+import type { SanityImageData } from "@/sanity/lib/image";
 
 const SWIPE_PX = 50;
+
+/** Centred and contained. The inline `objectFit` also sizes the blur placeholder to the photo. */
+const CONTAIN = { objectFit: "contain", objectPosition: "50% 50%" } as const;
+
+/** The whole photo: through the Sanity loader when it has a Sanity image, else a local file. */
+function Pic({ item, sizes }: { item: LightboxItem; sizes: string }) {
+  if (item.image) {
+    return <SanityImage key={item.key} image={item.image} alt={item.alt} fill sizes={sizes} style={CONTAIN} draggable={false} />;
+  }
+  return <Image key={item.key} src={item.src} alt={item.alt} fill sizes={sizes} className="object-contain" draggable={false} />;
+}
 
 export type LightboxItem = {
   key: string;
   src: string;
+  /** The Sanity image, when the photo comes from Sanity: it then loads from the Sanity CDN (spec 0001, AC-8). */
+  image?: SanityImageData;
   alt: string;
   title: string;
   /** Small gold label above the title (category, "3D design"…). */
@@ -101,10 +116,10 @@ export function Lightbox({
                   {item.maxWidth ? (
                     // Small photo: capped at its natural size, centred, never stretched.
                     <div className="absolute inset-0 m-auto" style={{ maxWidth: item.maxWidth, maxHeight: item.maxHeight }}>
-                      <Image key={item.key} src={item.src} alt={item.alt} fill sizes={`${item.maxWidth}px`} className="object-contain" draggable={false} />
+                      <Pic item={item} sizes={`${item.maxWidth}px`} />
                     </div>
                   ) : (
-                    <Image key={item.key} src={item.src} alt={item.alt} fill sizes="100vw" className="object-contain" draggable={false} />
+                    <Pic item={item} sizes="100vw" />
                   )}
                 </div>
                 <button type="button" onClick={() => go(1)} aria-label={`Next ${noun}`} className={cn(navBtn, "max-md:hidden")}>

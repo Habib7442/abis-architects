@@ -234,6 +234,7 @@ export function MasonryGallery<T extends GalleryImage>({
   const items: LightboxItem[] = filtered.map((i) => ({
     key: i.id,
     src: i.src,
+    image: i.image,
     alt: i.alt,
     title: categoryOf(i),
     meta: i.location ?? undefined,

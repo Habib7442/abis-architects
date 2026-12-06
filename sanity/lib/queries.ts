@@ -62,6 +62,8 @@ const INTERIORS_QUERY = defineQuery(`*[_type == "interiorsPage" && _id == "inter
 
 const PHOTOS_QUERY = defineQuery(`*[_type == "photo" && $showOn in showOn] | order(orderRank) ${PHOTO}`);
 
+const PHOTOS_BY_LEGACY_ID_QUERY = defineQuery(`*[_type == "photo" && legacyId in $ids] ${PHOTO}`);
+
 /* ------------------------------------------------------------------ Types */
 
 type Address = { street: string; city: string; region: string; postalCode: string; country: string };
@@ -261,5 +263,19 @@ export async function getPhotos(showOn: "projects" | "design"): Promise<SanityPh
   cacheTag("sanity");
 
   const docs = await client.fetch<PhotoDoc[]>(PHOTOS_QUERY, { showOn });
+  return docs.map(toPhoto);
+}
+
+/**
+ * Photos by their legacy ID (for example `26-104`), in no set order. A bridge for the flagship
+ * cards, whose data stays in lib/projects.ts until the `project` type lands (spec 0001 task 14).
+ * A photo that isn't published is simply absent.
+ */
+export async function getPhotosByLegacyId(ids: string[]): Promise<SanityPhoto[]> {
+  "use cache";
+  cacheLife("max");
+  cacheTag("sanity");
+
+  const docs = await client.fetch<PhotoDoc[]>(PHOTOS_BY_LEGACY_ID_QUERY, { ids });
   return docs.map(toPhoto);
 }
