@@ -232,7 +232,7 @@ export default async function DesignPage() {
       <section data-theme="dark" aria-labelledby="design-process" className={cn(darker, "border-y border-white/5 py-16 lg:py-24")}>
         <Reveal className={container}>
           <Heading id="design-process" eyebrow={c.process.eyebrow} lead={c.process.titleLead} accent={c.process.titleAccent} />
-          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-5 lg:gap-4">
+          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-5">
             {c.process.steps.map((s, i) => (
               <li key={s.title} className="reveal-item rounded-sm border border-white/10 bg-[#08090a] p-6" style={item(2 + i)}>
                 <span className="font-display text-[32px] leading-none font-semibold text-gold tabular-nums">{String(i + 1).padStart(2, "0")}</span>

@@ -84,14 +84,25 @@ export const getDesignContent = (site: Pick<Site, "designsDelivered" | "architec
   gallery: designGalleryCopy,
   process: {
     eyebrow: "How design works",
-    titleLead: "Five steps to",
-    titleAccent: "your drawings.",
+    titleLead: "Four steps from",
+    titleAccent: "vision to handover.",
     steps: [
-      { title: "Talk to us", text: "About your plot, needs and budget." },
-      { title: "Site visit", text: "We measure and study the plot." },
-      { title: "First plan", text: "You get a floor plan and a basic 3D view." },
-      { title: "Changes", text: "We refine it with you until it's right." },
-      { title: "Final drawings", text: "3D views and drawings, ready to build." },
+      {
+        title: "Consultation & Site Assessment",
+        text: "We begin by understanding your vision, requirements and budget. Our team visits the site, takes necessary measurements and assesses the project before planning begins.",
+      },
+      {
+        title: "Architectural Design & 3D Visualisation",
+        text: "We transform your ideas into practical architectural plans and detailed 3D visualisations.",
+      },
+      {
+        title: "Detailed Estimation & Project Planning",
+        text: "We provide a transparent cost estimate, material specifications and a realistic project timeline, ensuring clarity and confidence before execution begins.",
+      },
+      {
+        title: "Construction & Final Handover",
+        text: "From foundation to finishing, our team manages every stage of construction with a focus on quality, precision and timely execution. We hand over a thoughtfully designed and professionally constructed home, ready for you to live in.",
+      },
     ],
   },
   why: {
