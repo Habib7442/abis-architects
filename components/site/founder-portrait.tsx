@@ -51,26 +51,15 @@ export async function FounderPortrait({ className, style }: { className?: string
   const person = site.coFounder;
   return (
     <figure className={cn("relative mb-6 lg:mb-0", className)} style={style}>
-      <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-[#121416]">
-        {/* Faint blueprint grid (4%) */}
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.04)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.04)_1px,transparent_1px)] bg-size-[40px_40px]"
-        />
-        {/* Warm gold glow behind his head and shoulders */}
-        <div
-          aria-hidden
-          className="absolute top-[32%] left-1/2 aspect-square w-[95%] -translate-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(207_165_72/0.12),transparent)]"
-        />
-        {/* The person: bottom-anchored, 95% tall, centred (head ~8% below the top). The 2px dark
-            drop-shadow hides the cut-out's pale edge pixels; the bottom 12% fades into the panel. */}
-        <div className="absolute inset-x-0 bottom-0 h-[95%]">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-black">
+        {/* Shift top up 22% to trim the image's empty black headroom so his head aligns near the top (~10%) without clipping. */}
+        <div className="absolute inset-x-0 -top-[22%] bottom-0">
           <Image
             src={person.photo}
             alt={`Portrait of ${person.name}, ${person.role} of ${site.name}`}
             fill
             sizes="(min-width: 1080px) 40vw, 100vw"
-            className="object-contain object-bottom drop-shadow-[0_0_2px_#000] mask-[linear-gradient(to_bottom,black_88%,transparent_100%)]"
+            className="object-contain object-bottom mask-[linear-gradient(to_bottom,black_88%,transparent_100%)]"
           />
         </div>
       </div>
