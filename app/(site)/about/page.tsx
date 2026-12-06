@@ -8,6 +8,7 @@ import { ArrowUpRight, Award, BadgeCheck, Compass, House, ShieldCheck, Target } 
 import { Reveal } from "@/components/motion/reveal";
 import { FoundersPair } from "@/components/site/founder-portrait";
 import { Laurel } from "@/components/site/laurel";
+import { MustVisit } from "@/components/site/must-visit";
 import { StatsRow } from "@/components/site/stats-row";
 import { Chip, Eyebrow } from "@/components/ui/chip";
 import { getAboutContent } from "@/lib/content/about";
@@ -83,7 +84,8 @@ async function AboutHero() {
         <p className="reveal-item mt-6 max-w-[560px] type-lead text-slate lg:mt-8" style={item(2)}>
           {hero.lead}
         </p>
-        <WideImage {...image} priority className="reveal-item mt-12 lg:mt-16" />
+        <MustVisit className="reveal-item mt-6" style={item(3)} />
+        <WideImage {...image} priority className="reveal-item mt-10 lg:mt-14" />
       </Reveal>
     </section>
   );

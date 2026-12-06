@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CircleCheck, MessageCircle, Phone } from "lucide-react";
 import { EstimateForm } from "@/components/estimate/estimate-form";
+import { MustVisit } from "@/components/site/must-visit";
 import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/chip";
 import { estimate } from "@/lib/content/estimate";
@@ -86,6 +87,7 @@ export default async function EstimatePage() {
               Chat on WhatsApp
               <span className="sr-only">(opens in a new tab)</span>
             </a>
+            <MustVisit className="mt-6" />
           </div>
 
         </aside>

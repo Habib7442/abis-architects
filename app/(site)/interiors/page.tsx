@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import { InteriorsGallery } from "@/components/interiors/interiors-gallery";
 import { Reveal } from "@/components/motion/reveal";
+import { MustVisit } from "@/components/site/must-visit";
 import { SanityImage } from "@/components/site/sanity-image";
 import { CtaPanel } from "@/components/site/site-cta";
 import { buttonVariants } from "@/components/ui/button";
@@ -132,7 +133,8 @@ export default async function InteriorsPage() {
               {c.hero.gallery}
             </a>
           </div>
-          <p className="reveal-item mt-8 flex items-center gap-3 text-base text-[#c9ced3]" style={item(4)}>
+          <MustVisit className="reveal-item mt-6" style={item(4)} />
+          <p className="reveal-item mt-6 flex items-center gap-3 text-base text-[#c9ced3]" style={item(5)}>
             <span aria-hidden className="h-px w-8 shrink-0 bg-gold" />
             {c.hero.trust}
           </p>

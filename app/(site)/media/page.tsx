@@ -4,6 +4,7 @@ import { ThumbnailMarquee } from "@/components/home/thumbnail-marquee";
 import { AwardCards } from "@/components/media/award-cards";
 import { Reveal } from "@/components/motion/reveal";
 import { GoldSocials } from "@/components/site/gold-socials";
+import { MustVisit } from "@/components/site/must-visit";
 import { Eyebrow } from "@/components/ui/chip";
 import { awards, mediaPage as c } from "@/lib/media";
 import { getSite } from "@/sanity/lib/queries";
@@ -49,8 +50,9 @@ export default function MediaPage() {
           <p className="reveal-item mt-4 max-w-[56ch] text-[17px] leading-relaxed text-[#c9ced3]" style={item(2)}>
             {c.lead}
           </p>
+          <MustVisit className="reveal-item mt-6" style={item(3)} />
 
-          <div className="reveal-item mt-14 flex items-center gap-3 lg:mt-20" style={item(3)}>
+          <div className="reveal-item mt-14 flex items-center gap-3 lg:mt-20" style={item(4)}>
             <h2 className={h2}>{c.awardsTitle}</h2>
             <span className="grid h-7 min-w-7 place-items-center rounded-full border border-gold/50 px-2 font-sub text-xs font-bold text-gold">
               {awards.length}

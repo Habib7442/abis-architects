@@ -5,6 +5,7 @@ import { ArrowRight, MapPin } from "lucide-react";
 import { HeroParallax } from "@/components/home/hero-parallax";
 import { Reveal } from "@/components/motion/reveal";
 import { Laurel } from "@/components/site/laurel";
+import { MustVisit } from "@/components/site/must-visit";
 import { buttonVariants } from "@/components/ui/button";
 import { estimateHref } from "@/lib/site";
 import { getSite, type Site } from "@/sanity/lib/queries";
@@ -140,8 +141,10 @@ export async function Hero() {
             </Link>
           </div>
 
+          <MustVisit className="hero-item mt-5 lg:mt-6" style={step(4)} />
+
           {/* Stat pills (desktop; mobile has a vertical stack next to the founder) */}
-          <Awards site={site} className="hero-item mt-10 hidden lg:flex" style={step(4)} />
+          <Awards site={site} className="hero-item mt-8 hidden lg:flex" style={step(5)} />
         </div>
       </div>
 

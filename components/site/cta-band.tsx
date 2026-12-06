@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
+import { MustVisit } from "@/components/site/must-visit";
 import { buttonVariants } from "@/components/ui/button";
 import { getSite } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";
@@ -55,6 +56,7 @@ export async function CtaBand({
             {whatsappLabel}
           </a>
         </div>
+        <MustVisit className="reveal-item mt-7 items-center lg:justify-center" style={{ "--i": 3 } as CSSProperties} />
       </Reveal>
     </section>
   );

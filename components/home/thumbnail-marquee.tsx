@@ -5,7 +5,7 @@ import { useState, type CSSProperties } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { Clapperboard, X } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
-import { GoldSocials } from "@/components/site/gold-socials";
+import { MustVisit } from "@/components/site/must-visit";
 import { Chip } from "@/components/ui/chip";
 import { getHomeContent, type OnScreenVideo } from "@/lib/content/home";
 import { useSite } from "@/components/site/site-settings";
@@ -39,13 +39,7 @@ export function ThumbnailMarquee() {
               {onScreen.lead}
             </p>
             {/* Must visit: label above the icons on mobile, one line on desktop */}
-            <div className="reveal-item mt-6 flex flex-col items-start gap-3 lg:flex-row lg:items-center lg:gap-5" style={item(3)}>
-              <p className="flex items-center gap-3 font-sub text-xs font-bold tracking-[0.12em] text-[#a3a8a4] uppercase">
-                <span aria-hidden className="h-px w-6 bg-gold" />
-                Must visit
-              </p>
-              <GoldSocials sizeClass="size-10 lg:size-11" sizes="44px" />
-            </div>
+            <MustVisit className="reveal-item mt-6" style={item(3)} />
           </div>
         </div>
 

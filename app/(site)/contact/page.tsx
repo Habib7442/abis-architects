@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { ArrowUpRight, ChevronDown, Clock, GraduationCap, Mail, MapPin, Phone, ShieldCheck, Star } from "lucide-react";
 import { ContactForm } from "@/components/contact/contact-form";
 import { GoldSocials } from "@/components/site/gold-socials";
+import { MustVisit } from "@/components/site/must-visit";
 import { WhatsappIcon } from "@/components/site/social-icons";
 import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/chip";
@@ -118,6 +119,7 @@ export default async function ContactPage() {
             {contact.titleLead} <span className="text-gold">{contact.titleAccent}</span>
           </h1>
           <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed text-[#c9ced3]">{contact.lead}</p>
+          <MustVisit className="mt-6" />
 
           {/* 2. Quick contact cards */}
           <ul className="mt-10 grid gap-3 min-[480px]:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-4">
