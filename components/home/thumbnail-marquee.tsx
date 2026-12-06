@@ -111,14 +111,15 @@ function VideoCard({ video, index, copy, onPlay }: { video: OnScreenVideo; index
       </button>
     );
   }
-  // TODO(content): until the video's YouTube ID or reel URL is known, the card opens the Instagram profile.
+  const href = video.facebookUrl ?? video.instagramUrl ?? site.socials.instagram;
+  const platform = video.facebookUrl ? "Facebook" : "Instagram";
   return (
     <a
-      href={video.instagramUrl ?? site.socials.instagram}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       className={cls}
-      aria-label={copy ? undefined : `${video.title}, watch on Instagram (opens in a new tab)`}
+      aria-label={copy ? undefined : `${video.title}, watch on ${platform} (opens in a new tab)`}
       {...a11y}
     >
       {body}
@@ -149,7 +150,7 @@ function VideoLightbox({ video, onClose }: { video: OnScreenVideo | null; onClos
               <div className="flex min-h-0 flex-1 items-center justify-center px-(--pad) pb-[max(1.5rem,env(safe-area-inset-bottom))]">
                 <div className="aspect-video w-full max-w-[min(1200px,calc((100svh-112px)*16/9))] overflow-hidden rounded-sm bg-black">
                   <iframe
-                    src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0&playsinline=1`}
+                    src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0&playsinline=1${video.youtubeStart ? `&start=${video.youtubeStart}` : ""}`}
                     title={video.title}
                     allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                     allowFullScreen

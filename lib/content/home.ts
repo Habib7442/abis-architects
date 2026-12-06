@@ -1,34 +1,36 @@
 import { estimateHref } from "@/lib/site";
 import type { Site } from "@/sanity/lib/queries";
 
-/** One "On screen" video card. Without `youtubeId` or `instagramUrl` it links to the Instagram profile. */
+/** One "On screen" video card. Without `youtubeId`, `instagramUrl` or `facebookUrl` it links to Instagram. */
 export type OnScreenVideo = {
   src: string;
   title: string;
   youtubeId?: string;
+  youtubeStart?: number;
   instagramUrl?: string;
+  facebookUrl?: string;
   /** e.g. "4:32". Hidden when unknown. */
   duration?: string;
 };
 
 /** The "On screen" videos, shared with /media (lib/media.ts). */
 export const onScreenVideos: OnScreenVideo[] = [
-    { src: "/thumbnails/joyjyoti-5300-sqft.webp", title: "5300 sq.ft. three-storey luxury residence" },
-    { src: "/thumbnails/grand-villa-15600-sqft.webp", title: "The Grand Villa: a 15600 sq.ft. turnkey project" },
-    { src: "/thumbnails/doctor-couple-9100-sqft.webp", title: "9100 sq.ft. luxury residence for a doctor couple" },
-    { src: "/thumbnails/shani-mandir-sadarghat.webp", title: "Shani Mandir at Sadarghat, Silchar" },
-    { src: "/thumbnails/dream-house-26x75.webp", title: "26 x 75 ft dream house, complete turnkey" },
-    { src: "/thumbnails/hawaithang-mosque.webp", title: "The Grand Hawaithang Mosque" },
-    { src: "/thumbnails/budget-home-4550-sqft.webp", title: "4550 sq.ft. budget home, complete turnkey" },
-    { src: "/thumbnails/kabir-ahmed-house.webp", title: "Kabir Ahmed House" },
-    { src: "/thumbnails/architectural-styles.webp", title: "The architectural styles we practise" },
-    { src: "/thumbnails/podcast-visionary-founder.webp", title: "Podcast: the story of how and why we started" },
-    { src: "/thumbnails/crafting-your-dreams.webp", title: "Crafting your dreams with excellence" },
-    { src: "/thumbnails/grand-villa-render.webp", title: "The Grand Villa, from render to reality" },
-    { src: "/thumbnails/secret-dream-home.webp", title: "The secret to building a dream home" },
-    { src: "/thumbnails/dhriti-residence.webp", title: "Dhriti residence" },
-    { src: "/thumbnails/grand-villa-site-update.webp", title: "Site update: The Grand Villa" },
-    { src: "/thumbnails/our-vision.webp", title: "Our vision, by Ar. Abhijit Das" },
+    { src: "/thumbnails/joyjyoti-5300-sqft.webp", title: "5300 sq.ft. three-storey luxury residence", instagramUrl: "https://www.instagram.com/reel/C5bfshcNETn/" },
+    { src: "/thumbnails/grand-villa-15600-sqft.webp", title: "The Grand Villa: a 15600 sq.ft. turnkey project", instagramUrl: "https://www.instagram.com/reel/DfCdFPPSZ5v/" },
+    { src: "/thumbnails/doctor-couple-9100-sqft.webp", title: "9100 sq.ft. luxury residence for a doctor couple", youtubeId: "fRH-HXRWdag" },
+    { src: "/thumbnails/shani-mandir-sadarghat.webp", title: "Shani Mandir at Sadarghat, Silchar", youtubeId: "c3WVsNLQKh0" },
+    { src: "/thumbnails/dream-house-26x75.webp", title: "26 x 75 ft dream house, complete turnkey", instagramUrl: "https://www.instagram.com/reel/DbixWFMSGpW/" },
+    { src: "/thumbnails/hawaithang-mosque.webp", title: "The Grand Hawaithang Mosque", instagramUrl: "https://www.instagram.com/reel/DZ2M8_oyo2A/" },
+    { src: "/thumbnails/budget-home-4550-sqft.webp", title: "4550 sq.ft. budget home, complete turnkey", youtubeId: "aoqPj_KNefA" },
+    { src: "/thumbnails/kabir-ahmed-house.webp", title: "Kabir Ahmed House", instagramUrl: "https://www.instagram.com/reel/DeECEosSFW_/" },
+    { src: "/thumbnails/architectural-styles.webp", title: "The architectural styles we practise", youtubeId: "RL4e2vACzzE" },
+    { src: "/thumbnails/podcast-visionary-founder.webp", title: "Podcast: the story of how and why we started", facebookUrl: "https://www.facebook.com/reel/942202800659723" },
+    { src: "/thumbnails/crafting-your-dreams.webp", title: "Crafting your dreams with excellence", youtubeId: "fWsjCiFEtj0" },
+    { src: "/thumbnails/grand-villa-render.webp", title: "The Grand Villa, from render to reality", instagramUrl: "https://www.instagram.com/reel/C2v-f9ohxYY/" },
+    { src: "/thumbnails/secret-dream-home.webp", title: "The secret to building a dream home", facebookUrl: "https://www.facebook.com/reel/506052692041356" },
+    { src: "/thumbnails/dhriti-residence.webp", title: "Dhriti residence", youtubeId: "bnywEvg6w9U", youtubeStart: 13 },
+    { src: "/thumbnails/grand-villa-site-update.webp", title: "Site update: The Grand Villa", instagramUrl: "https://www.instagram.com/reel/DdI8SqlydC9/" },
+    { src: "/thumbnails/our-vision.webp", title: "Our vision, by Ar. Abhijit Das", youtubeId: "c-keA5mcggo" },
 ];
 
 /** Home page copy (figures from the Sanity settings). Stand-in for Sanity content until the CMS has it. */
