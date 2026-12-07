@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { ThumbnailMarquee } from "@/components/home/thumbnail-marquee";
 import { AwardCards } from "@/components/media/award-cards";
+import { EventGallery } from "@/components/media/event-gallery";
 import { Reveal } from "@/components/motion/reveal";
 import { GoldSocials } from "@/components/site/gold-socials";
 import { MustVisit } from "@/components/site/must-visit";
 import { Eyebrow } from "@/components/ui/chip";
-import { awards, mediaPage as c } from "@/lib/media";
+import { awardMoments, awards, mediaPage as c } from "@/lib/media";
 import { getSite } from "@/sanity/lib/queries";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -60,6 +61,16 @@ export default function MediaPage() {
           </div>
           <div className="mt-8">
             <AwardCards awards={awards} startIndex={4} />
+          </div>
+
+          <div className="reveal-item mt-14 flex items-center gap-3 lg:mt-20" style={item(4 + awards.length)}>
+            <h2 className={h2}>{c.momentsTitle}</h2>
+            <span className="grid h-7 min-w-7 place-items-center rounded-full border border-gold/50 px-2 font-sub text-xs font-bold text-gold">
+              {awardMoments.length}
+            </span>
+          </div>
+          <div className="mt-8">
+            <EventGallery moments={awardMoments} startIndex={5 + awards.length} />
           </div>
         </Reveal>
       </section>
