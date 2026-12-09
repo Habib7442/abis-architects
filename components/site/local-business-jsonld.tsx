@@ -12,7 +12,7 @@ export async function LocalBusinessJsonLd() {
     legalName: site.legalName,
     url: siteUrl,
     logo: new URL("/brand/abis-logo.webp", siteUrl).toString(),
-    image: new URL("/projects/raw/10-contemporary-tropical-homes/10-044.webp", siteUrl).toString(),
+    image: site.ogImage.url,
     telephone: "+919051633891",
     email: site.email,
     contactPoint: [

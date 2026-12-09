@@ -119,7 +119,7 @@ export const getHomeContent = (site: Pick<Site, "foundedYear">) => ({
     ],
   },
 
-  // The projects themselves are fixtures in lib/content/projects.ts.
+  // Showcase cards and Design vs Reality pairs live in Sanity (showcaseCard, designRealityPair).
   projects: {
     eyebrow: "Our work",
     // "Real families." is set in gold Conthrax by the component.
@@ -179,34 +179,5 @@ export const getHomeContent = (site: Pick<Site, "foundedYear">) => ({
     proof: "Every project on this site is real: designed and built by our own team.",
     viewAll: { label: "See all projects", href: "/construction" },
     designLabel: "3D design",
-    pairs: [
-      {
-        name: "The Grand Villa",
-        location: "Silchar",
-        // Design render cropped from ABIS's own "The Design / Final civil execution" post (29-113).
-        design: {
-          src: "/validation/grand-villa-3d.webp",
-          alt: "3D render of The Grand Villa, Silchar: a white classical home with a columned portico",
-        },
-        built: {
-          label: "On site",
-          src: "/validation/grand-villa-built.webp",
-          alt: "The Grand Villa in Silchar, built to the 3D design",
-        },
-      },
-      {
-        name: "SP Office Main Gate",
-        location: "Hailakandi",
-        design: {
-          src: "/validation/sp-gate-design.webp",
-          alt: "3D render of the main gate of the Superintendent of Police office, Hailakandi, lit at dusk",
-        },
-        built: {
-          label: "Built",
-          src: "/validation/sp-gate-built.webp",
-          alt: "The finished main gate of the Superintendent of Police office, Hailakandi",
-        },
-      },
-    ],
   },
 }) as const;

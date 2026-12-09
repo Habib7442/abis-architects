@@ -11,7 +11,7 @@ import { SanityImage } from "@/components/site/sanity-image";
 import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/chip";
 import { getDesignContent, toDesignGallery } from "@/lib/content/design";
-import { cropStyle, WATERMARK_SCALE } from "@/lib/projects";
+import { cropStyle, WATERMARK_SCALE } from "@/lib/project-types";
 import { estimateHref, siteUrl } from "@/lib/site";
 import { getPhotos, getSite } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";

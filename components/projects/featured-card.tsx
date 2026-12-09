@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { StatusBadge } from "@/components/projects/status-badge";
 import { SanityImage } from "@/components/site/sanity-image";
-import { cropStyle, WATERMARK_SCALE } from "@/lib/projects";
+import { cropStyle, WATERMARK_SCALE } from "@/lib/project-types";
 import { cn } from "@/lib/utils";
 import type { SanityProject } from "@/sanity/lib/queries";
 

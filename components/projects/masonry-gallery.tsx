@@ -5,7 +5,7 @@ import { useRef, useState, useSyncExternalStore, type CSSProperties } from "reac
 import { Reveal } from "@/components/motion/reveal";
 import { Lightbox, type LightboxItem } from "@/components/site/lightbox";
 import { SanityImage } from "@/components/site/sanity-image";
-import { cropStyle, statusLabel, WATERMARK_SCALE, type ProjectImage, type ProjectStatus } from "@/lib/projects";
+import { cropStyle, statusLabel, WATERMARK_SCALE, type ProjectImage, type ProjectStatus } from "@/lib/project-types";
 import { cn } from "@/lib/utils";
 import type { SanityImageData } from "@/sanity/lib/image";
 

@@ -1,4 +1,4 @@
-import { statusLabel, type ProjectStatus } from "@/lib/projects";
+import { statusLabel, type ProjectStatus } from "@/lib/project-types";
 import { cn } from "@/lib/utils";
 
 /** Status pill for use over images: dark glass pill, green dot (completed) or orange (under construction). */

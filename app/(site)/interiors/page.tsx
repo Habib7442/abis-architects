@@ -10,7 +10,7 @@ import { CtaPanel } from "@/components/site/site-cta";
 import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/chip";
 import { getInteriorsContent, interiorTagsOf } from "@/lib/content/interiors";
-import { cropStyle, WATERMARK_SCALE } from "@/lib/projects";
+import { cropStyle, WATERMARK_SCALE } from "@/lib/project-types";
 import { estimateHref, siteUrl } from "@/lib/site";
 import { hotspotPosition } from "@/sanity/lib/image";
 import { getInteriorsPage, getSite } from "@/sanity/lib/queries";

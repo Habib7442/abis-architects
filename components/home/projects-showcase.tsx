@@ -8,7 +8,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/chip";
 import { getHomeContent } from "@/lib/content/home";
 import { getShowcase, getSite } from "@/sanity/lib/queries";
-import { projectCategories } from "@/lib/content/projects";
+import { projectCategories } from "@/lib/project-types";
 import { cn } from "@/lib/utils";
 
 const item = (i: number) => ({ "--i": i }) as CSSProperties;

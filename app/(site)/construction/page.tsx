@@ -9,7 +9,7 @@ import { CurrentlyBuilding } from "@/components/sections/currently-building";
 import { MustVisit } from "@/components/site/must-visit";
 import { Chip } from "@/components/ui/chip";
 import { projectsPage as c } from "@/lib/content/projects-page";
-import { galleryCategories, galleryStatuses } from "@/lib/projects";
+import { galleryCategories, galleryStatuses } from "@/lib/project-types";
 import { getPhotos, getProjects, getSite } from "@/sanity/lib/queries";
 
 export async function generateMetadata(): Promise<Metadata> {

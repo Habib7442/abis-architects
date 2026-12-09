@@ -1,8 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { defineQuery } from "next-sanity";
-import type { GalleryCategory, ProjectStatus } from "@/lib/projects";
-import type { ProjectCategory } from "@/lib/content/projects";
-import type { WatermarkCorner } from "@/lib/project-images.generated";
+import type { GalleryCategory, ProjectCategory, ProjectStatus, WatermarkCorner } from "@/lib/project-types";
 import { site as codeSite, type Person } from "@/lib/site";
 import { client } from "./client";
 import { sanityImageUrl, type SanityImageData } from "./image";
@@ -62,6 +60,8 @@ const INTERIORS_QUERY = defineQuery(`*[_type == "interiorsPage" && _id == "inter
 }`);
 
 const PHOTOS_QUERY = defineQuery(`*[_type == "photo" && $showOn in showOn] | order(orderRank) ${PHOTO}`);
+
+const CURRENTLY_BUILDING_QUERY = defineQuery(`*[_type == "photo" && status == "under-construction"] | order(legacyId desc, _createdAt desc) ${PHOTO}`);
 
 const PHOTOS_BY_LEGACY_ID_QUERY = defineQuery(`*[_type == "photo" && legacyId in $ids] ${PHOTO}`);
 
@@ -310,6 +310,16 @@ export async function getPhotos(showOn: "projects" | "design"): Promise<SanityPh
   cacheTag("sanity");
 
   const docs = await client.fetch<PhotoDoc[]>(PHOTOS_QUERY, { showOn });
+  return docs.map(toPhoto);
+}
+
+/** Real site photos of work in progress (`status == "under-construction"`), newest first. */
+export async function getCurrentlyBuilding(): Promise<SanityPhoto[]> {
+  "use cache";
+  cacheLife("max");
+  cacheTag("sanity");
+
+  const docs = await client.fetch<PhotoDoc[]>(CURRENTLY_BUILDING_QUERY);
   return docs.map(toPhoto);
 }
 

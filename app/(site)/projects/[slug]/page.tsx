@@ -12,7 +12,7 @@ import { CtaBand } from "@/components/site/cta-band";
 import { SanityImage } from "@/components/site/sanity-image";
 import { Eyebrow } from "@/components/ui/chip";
 import { projectsPage } from "@/lib/content/projects-page";
-import { cropStyle, statusLabel, WATERMARK_SCALE } from "@/lib/projects";
+import { cropStyle, statusLabel, WATERMARK_SCALE } from "@/lib/project-types";
 import { estimateHref, siteUrl } from "@/lib/site";
 import { sanityImageUrl } from "@/sanity/lib/image";
 import { getProject, getProjects, type SanityProject } from "@/sanity/lib/queries";

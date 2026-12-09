@@ -1,8 +1,7 @@
 /**
- * /design copy and the 3D render gallery. Stand-in for the Sanity `service` document
- * (slug "design") until the CMS exists (prompts/017).
+ * /design copy and the 3D render gallery helper.
  */
-import { allImages, imageById, type ProjectImage } from "@/lib/projects";
+import type { ProjectImage } from "@/lib/project-types";
 import type { Site } from "@/sanity/lib/queries";
 
 export type DesignTag = "Homes" | "Villas" | "Commercial" | "Religious";
@@ -14,9 +13,6 @@ const TAG: Record<string, DesignTag> = {
   "Commercial & Hotels": "Commercial",
   "Religious & Institutional": "Religious",
 };
-
-/** 3D renders only: slide folders 03 to 15 (posters, collages and the logo are already skipped in lib/projects). */
-const RENDER_SLIDES = ["03", "04", "05", "06", "07", "09", "10", "12", "13", "14", "15"];
 
 /** A gallery photo with its /design filter tag. */
 export type DesignImage<T extends { category: string } = ProjectImage> = T & { tag: DesignTag };
@@ -33,13 +29,6 @@ export function toDesignGallery<T extends { category: string }>(images: T[]): De
   for (let i = 0; out.length < tagged.length; i++) groups.forEach((g) => g[i] && out.push(g[i]));
   return out;
 }
-
-// TODO(cleanup): the two lists below only feed scripts/sanity (migrate, check-uploads); the site
-// reads Sanity. Delete them with the rest of the migrated data (spec 0001 task 15).
-export const designImages: DesignImage[] = toDesignGallery(allImages.filter((i) => RENDER_SLIDES.includes(i.folder.slice(0, 2))));
-
-/** Dusk render; its watermark is cropped out with cropStyle. */
-export const designHero = imageById("10-044");
 
 /** The /design gallery copy (no settings), shared with the client gallery. */
 export const designGalleryCopy = {

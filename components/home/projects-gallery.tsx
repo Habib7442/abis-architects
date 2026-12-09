@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { Lightbox, type LightboxItem } from "@/components/site/lightbox";
 import { SanityImage } from "@/components/site/sanity-image";
-import { projectStatusLabel, type ProjectCategory, type ProjectStatus } from "@/lib/content/projects";
+import { projectStatusLabel, type ProjectCategory, type ProjectStatus } from "@/lib/project-types";
 import type { SanityShowcaseCard } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";
 
