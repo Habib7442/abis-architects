@@ -1,8 +1,11 @@
 import type { StructureResolver } from "sanity/structure";
+import { CaseIcon } from "@sanity/icons/Case";
 import { CogIcon } from "@sanity/icons/Cog";
 import { HomeIcon } from "@sanity/icons/Home";
 import { ImagesIcon } from "@sanity/icons/Images";
+import { ProjectsIcon } from "@sanity/icons/Projects";
 import { SortIcon } from "@sanity/icons/Sort";
+import { SplitVerticalIcon } from "@sanity/icons/SplitVertical";
 import { orderableDocumentListDeskItem } from "@sanity/orderable-document-list";
 import { SINGLETONS } from "./schemaTypes";
 
@@ -39,4 +42,29 @@ export const structure: StructureResolver = (S, context) =>
         .title("All photos")
         .icon(ImagesIcon)
         .child(S.documentTypeList("photo").title("All photos").defaultOrdering([{ field: "legacyId", direction: "asc" }])),
+      S.divider(),
+      orderableDocumentListDeskItem({
+        type: "project",
+        id: "flagship-projects",
+        title: "Flagship projects",
+        icon: CaseIcon,
+        S,
+        context,
+      }),
+      orderableDocumentListDeskItem({
+        type: "showcaseCard",
+        id: "showcase-cards",
+        title: "Showcase cards (Home)",
+        icon: ProjectsIcon,
+        S,
+        context,
+      }),
+      orderableDocumentListDeskItem({
+        type: "designRealityPair",
+        id: "design-reality-pairs",
+        title: "Design vs Reality",
+        icon: SplitVerticalIcon,
+        S,
+        context,
+      }),
     ]);

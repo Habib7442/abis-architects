@@ -1,9 +1,8 @@
 import type { MetadataRoute } from "next";
 import { cacheLife, cacheTag } from "next/cache";
-import { flagshipImages, flagships } from "@/lib/projects";
 import { siteUrl } from "@/lib/site";
 import { sanityImageUrl } from "@/sanity/lib/image";
-import { getSite } from "@/sanity/lib/queries";
+import { getProjects, getSite } from "@/sanity/lib/queries";
 
 const abs = (path: string) => new URL(path, siteUrl).toString();
 /** Next.js does not XML-escape `&` in `MetadataRoute.Sitemap` `images`; escape bare `&` for valid XML. */
@@ -19,7 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   cacheLife("max");
   cacheTag("sanity");
 
-  const site = await getSite();
+  const [site, projects] = await Promise.all([getSite(), getProjects()]);
   const lastModified = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -88,8 +87,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const projectRoutes: MetadataRoute.Sitemap = flagships.map((project) => {
-    const images = flagshipImages(project).map((img) => abs(img.src));
+  const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => {
+    const images = project.photos.map((photo) => escapeXmlUrl(sanityImageUrl(photo.image, { width: 1200 })));
 
     return {
       url: abs(`/projects/${project.slug}`),

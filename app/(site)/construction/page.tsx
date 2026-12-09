@@ -3,14 +3,14 @@ import type { CSSProperties } from "react";
 import { Building2 } from "lucide-react";
 import { DesignVsReality } from "@/components/home/design-vs-reality";
 import { Reveal } from "@/components/motion/reveal";
-import { FeaturedCard, getFlagshipCovers } from "@/components/projects/featured-card";
+import { FeaturedCard } from "@/components/projects/featured-card";
 import { MasonryGallery } from "@/components/projects/masonry-gallery";
 import { CurrentlyBuilding } from "@/components/sections/currently-building";
 import { MustVisit } from "@/components/site/must-visit";
 import { Chip } from "@/components/ui/chip";
 import { projectsPage as c } from "@/lib/content/projects-page";
-import { flagships, galleryCategories, galleryStatuses } from "@/lib/projects";
-import { getPhotos, getSite } from "@/sanity/lib/queries";
+import { galleryCategories, galleryStatuses } from "@/lib/projects";
+import { getPhotos, getProjects, getSite } from "@/sanity/lib/queries";
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
@@ -82,8 +82,9 @@ async function Header() {
 
 /* ------------------------------------------------------------------ 2. Featured (paper) */
 async function Featured() {
-  const covers = await getFlagshipCovers(flagships);
-  const [first, ...rest] = flagships;
+  const projects = await getProjects();
+  if (projects.length === 0) return null;
+  const [first, ...rest] = projects;
   return (
     <section aria-labelledby="featured-title" className="bg-paper py-16 lg:py-24">
       <div className={container}>
@@ -92,13 +93,13 @@ async function Featured() {
         </h2>
         <Reveal>
           <div className="reveal-item">
-            <FeaturedCard project={first} cover={covers[first.slug]} size="large" viewLabel={c.featured.viewLabel} priority />
+            <FeaturedCard project={first} size="large" viewLabel={c.featured.viewLabel} priority />
           </div>
         </Reveal>
         <Reveal className="mt-12 grid gap-12 md:grid-cols-3 md:gap-6 lg:mt-16 lg:gap-8">
           {rest.map((p, i) => (
             <div key={p.slug} className="reveal-item" style={item(i)}>
-              <FeaturedCard project={p} cover={covers[p.slug]} size="small" viewLabel={c.featured.viewLabel} />
+              <FeaturedCard project={p} size="small" viewLabel={c.featured.viewLabel} />
             </div>
           ))}
         </Reveal>

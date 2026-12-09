@@ -7,8 +7,8 @@ import { CurrentlyBuilding } from "@/components/sections/currently-building";
 import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/chip";
 import { getHomeContent } from "@/lib/content/home";
-import { getSite } from "@/sanity/lib/queries";
-import { projectCategories, projects } from "@/lib/content/projects";
+import { getShowcase, getSite } from "@/sanity/lib/queries";
+import { projectCategories } from "@/lib/content/projects";
 import { cn } from "@/lib/utils";
 
 const item = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -19,7 +19,8 @@ const item = (i: number) => ({ "--i": i }) as CSSProperties;
  * switches the tokens inside to the dark set (globals.css), so it reads the same in light mode.
  */
 export async function ProjectsShowcase() {
-  const c = getHomeContent(await getSite()).projects;
+  const [site, projects] = await Promise.all([getSite(), getShowcase()]);
+  const c = getHomeContent(site).projects;
   return (
     <section data-theme="dark" data-flow-start="tight" aria-labelledby="projects-title" className="bg-night py-16 text-white lg:py-24">
       <div className="mx-auto max-w-[1320px] px-(--pad)">

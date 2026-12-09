@@ -1,11 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import { useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { Lightbox, type LightboxItem } from "@/components/site/lightbox";
-import { projectStatusLabel, type Project, type ProjectCategory, type ProjectStatus } from "@/lib/content/projects";
+import { SanityImage } from "@/components/site/sanity-image";
+import { projectStatusLabel, type ProjectCategory, type ProjectStatus } from "@/lib/content/projects";
+import type { SanityShowcaseCard } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";
 
 type Filter = ProjectCategory | "all";
@@ -31,8 +32,8 @@ function spanClasses(i: number, n: number) {
 }
 
 /** Watermark crop (1.1 from the opposite corner) with the 1.05 hover zoom on top. */
-function imageStyle(p: Project): CSSProperties | undefined {
-  const crop = p.image.crop;
+function imageStyle(p: SanityShowcaseCard): CSSProperties | undefined {
+  const crop = p.crop;
   return crop ? { objectPosition: crop.position, transformOrigin: crop.origin } : undefined;
 }
 
@@ -48,10 +49,11 @@ function StatusBadge({ status }: { status: ProjectStatus }) {
   );
 }
 
-function toLightboxItem(p: Project): LightboxItem {
+function toLightboxItem(p: SanityShowcaseCard): LightboxItem {
   return {
     key: p.slug,
     src: p.image.src,
+    image: p.image,
     alt: p.image.alt,
     title: p.name,
     label: p.category,
@@ -70,7 +72,7 @@ export function ProjectsGallery({
   categories,
   allLabel,
 }: {
-  projects: Project[];
+  projects: SanityShowcaseCard[];
   categories: ProjectCategory[];
   allLabel: string;
 }) {
@@ -149,14 +151,14 @@ export function ProjectsGallery({
                 onClick={() => setOpen(i)}
                 className="group relative block size-full overflow-hidden rounded-sm bg-white/5 text-left"
               >
-                <Image
-                  src={p.image.src}
+                <SanityImage
+                  image={p.image}
                   alt={p.image.alt}
                   fill
                   sizes={i === 0 ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"}
                   className={cn(
                     "object-cover transition-transform duration-700 ease-arch motion-reduce:transition-none",
-                    p.image.crop
+                    p.crop
                       ? "scale-110 group-hover:scale-[1.155] motion-reduce:group-hover:scale-110"
                       : "group-hover:scale-105 motion-reduce:group-hover:scale-100",
                   )}

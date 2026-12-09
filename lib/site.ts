@@ -103,7 +103,7 @@ export const mainNav = [
  * Absolute site URL for metadata (canonical, OG images, sitemap, robots, JSON-LD).
  * Defaults to the production domain; override with NEXT_PUBLIC_SITE_URL if needed.
  */
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.abisarchitects.in").replace(/\/+$/, "");
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.abisarchitects.com").replace(/\/+$/, "");
 
 /** Every "Get free estimate" CTA links here (the Smart Estimator). */
 export const estimateHref = "/estimate";

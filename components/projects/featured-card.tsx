@@ -2,40 +2,28 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { StatusBadge } from "@/components/projects/status-badge";
 import { SanityImage } from "@/components/site/sanity-image";
-import { cropStyle, WATERMARK_SCALE, type Flagship } from "@/lib/projects";
+import { cropStyle, WATERMARK_SCALE } from "@/lib/projects";
 import { cn } from "@/lib/utils";
-import { getPhotosByLegacyId, type SanityPhoto } from "@/sanity/lib/queries";
-
-/**
- * Each flagship's cover photo from Sanity, by slug: the first of its `imageIds`, matched on the
- * photo's legacy ID. A bridge until the `project` type holds photo references (spec 0001 task 14).
- */
-export async function getFlagshipCovers(projects: Flagship[]): Promise<Record<string, SanityPhoto | undefined>> {
-  const photos = await getPhotosByLegacyId(projects.map((p) => p.imageIds[0]));
-  const byId = new Map(photos.map((p) => [p.id, p]));
-  return Object.fromEntries(projects.map((p) => [p.slug, byId.get(p.imageIds[0])]));
-}
+import type { SanityProject } from "@/sanity/lib/queries";
 
 /**
  * Flagship project card (links to /projects/[slug]). `size="large"`: 21:9 image (4:3 on phones),
  * title and link on one row below. `size="small"`: 4:3 image, details stacked below.
- * The cover loads from the Sanity CDN (spec 0001, AC-8). If it isn't published, the frame stays
- * empty rather than showing a stand in.
+ * The cover (`project.photos[0]`) loads from the Sanity CDN (spec 0001, AC-8).
  */
 export function FeaturedCard({
   project,
-  cover,
   size,
   viewLabel,
   priority = false,
 }: {
-  project: Flagship;
-  cover: SanityPhoto | undefined;
+  project: SanityProject;
   size: "large" | "small";
   viewLabel: string;
   priority?: boolean;
 }) {
   const large = size === "large";
+  const cover = project.photos[0];
   const crop = cover ? cropStyle(cover) : undefined;
 
   return (

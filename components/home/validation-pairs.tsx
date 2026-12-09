@@ -5,9 +5,11 @@ import { useState, type CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { Lightbox, type LightboxItem } from "@/components/site/lightbox";
+import { SanityImage } from "@/components/site/sanity-image";
+import type { SanityImageData } from "@/sanity/lib/image";
 import { cn } from "@/lib/utils";
 
-type Shot = { src: string; alt: string; crop?: { position: string; origin: string } };
+type Shot = { src: string; alt: string; image?: SanityImageData; crop?: { position: string; origin: string } };
 type Pair = {
   name: string;
   location: string;
@@ -44,32 +46,32 @@ export function ValidationPairs({ pairs, designLabel }: { pairs: readonly Pair[]
   const [open, setOpen] = useState<number | null>(null);
 
   const items: LightboxItem[] = pairs.flatMap((p) => [
-    { key: `${p.name}-design`, src: p.design.src, alt: p.design.alt, title: p.name, label: designLabel, meta: p.location },
-    { key: `${p.name}-built`, src: p.built.src, alt: p.built.alt, title: p.name, label: p.built.label, meta: p.location },
+    { key: `${p.name}-design`, src: p.design.src, image: p.design.image, alt: p.design.alt, title: p.name, label: designLabel, meta: p.location },
+    { key: `${p.name}-built`, src: p.built.src, image: p.built.image, alt: p.built.alt, title: p.name, label: p.built.label, meta: p.location },
   ]);
 
-  const shot = (s: Shot, index: number, label: string, tone: "dark" | "gold", reveal: string) => (
-    <button
-      type="button"
-      aria-haspopup="dialog"
-      onClick={() => setOpen(index)}
-      className={cn("group relative block aspect-[16/10] w-full overflow-hidden rounded-sm bg-white/5", reveal)}
-    >
-      <Image
-        src={s.src}
-        alt={s.alt}
-        fill
-        sizes={SIZES}
-        className={cn(
-          "object-cover transition-transform duration-700 ease-arch motion-reduce:transition-none",
-          s.crop ? "scale-110 group-hover:scale-[1.155] motion-reduce:group-hover:scale-110" : "group-hover:scale-105 motion-reduce:group-hover:scale-100",
+  const shot = (s: Shot, index: number, label: string, tone: "dark" | "gold", reveal: string) => {
+    const imgCls = cn(
+      "object-cover transition-transform duration-700 ease-arch motion-reduce:transition-none",
+      s.crop ? "scale-110 group-hover:scale-[1.155] motion-reduce:group-hover:scale-110" : "group-hover:scale-105 motion-reduce:group-hover:scale-100",
+    );
+    return (
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        onClick={() => setOpen(index)}
+        className={cn("group relative block aspect-[16/10] w-full overflow-hidden rounded-sm bg-white/5", reveal)}
+      >
+        {s.image ? (
+          <SanityImage image={s.image} alt={s.alt} fill sizes={SIZES} className={imgCls} style={cropStyle(s)} />
+        ) : (
+          <Image src={s.src} alt={s.alt} fill sizes={SIZES} className={imgCls} style={cropStyle(s)} />
         )}
-        style={cropStyle(s)}
-      />
-      <Pill tone={tone}>{label}</Pill>
-      <span className="sr-only">Open larger image</span>
-    </button>
-  );
+        <Pill tone={tone}>{label}</Pill>
+        <span className="sr-only">Open larger image</span>
+      </button>
+    );
+  };
 
   return (
     <>

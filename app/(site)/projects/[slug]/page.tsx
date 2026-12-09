@@ -1,28 +1,21 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { ChevronRight } from "lucide-react";
 import { ValidationPairs } from "@/components/home/validation-pairs";
 import { Reveal } from "@/components/motion/reveal";
-import { FeaturedCard, getFlagshipCovers } from "@/components/projects/featured-card";
+import { FeaturedCard } from "@/components/projects/featured-card";
 import { MasonryGallery } from "@/components/projects/masonry-gallery";
 import { StatusBadge } from "@/components/projects/status-badge";
 import { CtaBand } from "@/components/site/cta-band";
+import { SanityImage } from "@/components/site/sanity-image";
 import { Eyebrow } from "@/components/ui/chip";
 import { projectsPage } from "@/lib/content/projects-page";
-import {
-  cropStyle,
-  flagshipImages,
-  flagships,
-  getFlagship,
-  imageById,
-  statusLabel,
-  WATERMARK_SCALE,
-  type Flagship,
-} from "@/lib/projects";
+import { cropStyle, statusLabel, WATERMARK_SCALE } from "@/lib/projects";
 import { estimateHref, siteUrl } from "@/lib/site";
+import { sanityImageUrl } from "@/sanity/lib/image";
+import { getProject, getProjects, type SanityProject } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";
 
 const c = projectsPage.detail;
@@ -36,18 +29,20 @@ const item = (i: number) => ({ "--i": i }) as CSSProperties;
  */
 export const instant = false;
 
-/** Cache Components needs at least one param; all four flagship pages are prerendered. */
-export function generateStaticParams() {
-  return flagships.map((f) => ({ slug: f.slug }));
+/** Cache Components needs at least one param; all flagship pages from Sanity are prerendered. */
+export async function generateStaticParams() {
+  const projects = await getProjects();
+  return projects.map((f) => ({ slug: f.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const p = getFlagship(slug);
+  const p = await getProject(slug);
   if (!p) return {};
-  const cover = flagshipImages(p)[0];
+  const cover = p.photos[0];
   const title = `${p.name}, ${p.location} | Projects | The ABIS Architects`;
   const description = p.description.join(" ");
+  const ogUrl = cover ? sanityImageUrl(cover.image, { width: 1200, aspect: 1200 / 630 }) : undefined;
   return {
     title,
     description,
@@ -56,13 +51,13 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
       title,
       description,
       url: `/projects/${p.slug}`,
-      images: [{ url: cover.src, width: cover.width, height: cover.height, alt: cover.alt }],
+      ...(ogUrl ? { images: [{ url: ogUrl, width: 1200, height: 630, alt: cover.alt }] } : {}),
     },
-    twitter: { card: "summary_large_image", title, description, images: [cover.src] },
+    twitter: { card: "summary_large_image", title, description, ...(ogUrl ? { images: [ogUrl] } : {}) },
   };
 }
 
-function Breadcrumbs({ p }: { p: Flagship }) {
+function Breadcrumbs({ p }: { p: SanityProject }) {
   const crumbs = [
     { name: c.breadcrumbHome, href: "/" },
     { name: c.breadcrumbProjects, href: "/construction" },
@@ -105,14 +100,13 @@ function Breadcrumbs({ p }: { p: Flagship }) {
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
   const { slug } = await params;
-  const p = getFlagship(slug);
+  const [p, allProjects] = await Promise.all([getProject(slug), getProjects()]);
   if (!p) notFound();
 
-  const images = flagshipImages(p);
+  const images = p.photos;
   const cover = images[0];
-  const crop = cropStyle(cover);
-  const others = flagships.filter((f) => f.slug !== p.slug).slice(0, 3);
-  const covers = await getFlagshipCovers(others);
+  const crop = cover ? cropStyle(cover) : undefined;
+  const others = allProjects.filter((f) => f.slug !== p.slug).slice(0, 3);
 
   const facts = [
     { label: c.facts.category, value: p.category },
@@ -122,8 +116,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   ].filter(Boolean) as { label: string; value: string }[];
 
   const pair = p.pair && (() => {
-    const d = imageById(p.pair.design);
-    const b = imageById(p.pair.built);
+    const d = p.pair.design;
+    const b = p.pair.built;
     const opposite = cropStyle(d);
     return [
       {
@@ -131,10 +125,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         location: p.location,
         design: {
           src: d.src,
+          image: d.image,
           alt: d.alt,
           crop: opposite ? { position: String(opposite.objectPosition), origin: String(opposite.transformOrigin) } : undefined,
         },
-        built: { label: p.pair.builtLabel, src: b.src, alt: b.alt },
+        built: { label: p.pair.builtLabel, src: b.src, image: b.image, alt: b.alt },
       },
     ];
   })();
@@ -147,18 +142,18 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           <Breadcrumbs p={p} />
 
           <div className="relative mt-6 aspect-[4/3] overflow-hidden rounded-sm bg-concrete-2 md:aspect-[21/9]">
-            <Image
-              src={cover.src}
-              alt={cover.alt}
-              fill
-              sizes="(min-width: 1320px) 1176px, 100vw"
-              placeholder="blur"
-              blurDataURL={cover.blurDataURL}
-              loading="eager"
-              fetchPriority="high"
-              className="object-cover"
-              style={crop ? { ...crop, scale: String(WATERMARK_SCALE) } : undefined}
-            />
+            {cover && (
+              <SanityImage
+                image={cover.image}
+                alt={cover.alt}
+                fill
+                sizes="(min-width: 1320px) 1176px, 100vw"
+                loading="eager"
+                fetchPriority="high"
+                className="object-cover"
+                style={crop ? { ...crop, scale: String(WATERMARK_SCALE) } : undefined}
+              />
+            )}
             <span aria-hidden className="absolute inset-x-0 bottom-0 h-3/4 bg-linear-to-t from-black/85 via-black/50 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-8 lg:p-10">
               <p className="type-chip text-gold [text-shadow:0_1px_8px_rgb(0_0_0/0.6)]">{p.category}</p>
@@ -256,7 +251,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           <Reveal className={cn("mt-10 grid gap-12 md:grid-cols-3 md:gap-6 lg:gap-8")}>
             {others.map((o, i) => (
               <div key={o.slug} className="reveal-item" style={item(i)}>
-                <FeaturedCard project={o} cover={covers[o.slug]} size="small" viewLabel={projectsPage.featured.viewLabel} />
+                <FeaturedCard project={o} size="small" viewLabel={projectsPage.featured.viewLabel} />
               </div>
             ))}
           </Reveal>

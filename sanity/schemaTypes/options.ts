@@ -13,6 +13,15 @@ export const PHOTO_CATEGORIES = [
   "Interiors",
 ] as const;
 
+/** Category for home showcase cards. Same values as `ProjectCategory` in lib/content/projects.ts. */
+export const SHOWCASE_CATEGORIES = ["Homes", "Commercial", "Religious", "Interiors"] as const;
+
+/** Category for flagship projects. */
+export const PROJECT_CATEGORIES = ["Villas", "Homes", "Commercial", "Religious", "Institutional", "Interiors"] as const;
+
+/** Estimator pre-selection type for flagship projects. */
+export const ESTIMATE_TYPES = ["villa", "religious", "institutional", "hotel", "home", "commercial"] as const;
+
 /**
  * Photo locations: the distinct values in today's data (Silchar, Hailakandi) plus the service
  * cities, with "Other". Empty means no location is shown, as today.

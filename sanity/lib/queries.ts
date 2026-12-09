@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { defineQuery } from "next-sanity";
 import type { GalleryCategory, ProjectStatus } from "@/lib/projects";
+import type { ProjectCategory } from "@/lib/content/projects";
 import type { WatermarkCorner } from "@/lib/project-images.generated";
 import { site as codeSite, type Person } from "@/lib/site";
 import { client } from "./client";
@@ -63,6 +64,52 @@ const INTERIORS_QUERY = defineQuery(`*[_type == "interiorsPage" && _id == "inter
 const PHOTOS_QUERY = defineQuery(`*[_type == "photo" && $showOn in showOn] | order(orderRank) ${PHOTO}`);
 
 const PHOTOS_BY_LEGACY_ID_QUERY = defineQuery(`*[_type == "photo" && legacyId in $ids] ${PHOTO}`);
+
+const SHOWCASE_QUERY = defineQuery(`*[_type == "showcaseCard" && defined(photo->_id)] | order(orderRank) {
+  "slug": slug.current,
+  name,
+  category,
+  location,
+  status,
+  cropPosition,
+  cropOrigin,
+  "image": photo-> ${image("image", "alt")}
+}`);
+
+const PAIRS_QUERY = defineQuery(`*[_type == "designRealityPair" && ($homeOnly == false || showOnHome == true)] | order(orderRank) {
+  name,
+  location,
+  "render": {
+    ...${image("render.image", "render.alt")},
+    "watermark": render.watermark
+  },
+  "built": ${image("built.image", "built.alt")},
+  builtLabel
+}`);
+
+const PROJECT_PROJECTION = /* groq */ `{
+  "slug": slug.current,
+  name,
+  category,
+  location,
+  status,
+  services,
+  description,
+  "photos": photos[defined(@->_id)]-> ${PHOTO},
+  estimateType,
+  "pair": select(
+    defined(pair.design->_id) && defined(pair.built->_id) => {
+      "design": pair.design-> ${PHOTO},
+      "built": pair.built-> ${PHOTO},
+      "builtLabel": pair.builtLabel
+    },
+    null
+  )
+}`;
+
+const PROJECTS_QUERY = defineQuery(`*[_type == "project"] | order(orderRank) ${PROJECT_PROJECTION}`);
+
+const PROJECT_BY_SLUG_QUERY = defineQuery(`*[_type == "project" && slug.current == $slug][0] ${PROJECT_PROJECTION}`);
 
 /* ------------------------------------------------------------------ Types */
 
@@ -278,4 +325,175 @@ export async function getPhotosByLegacyId(ids: string[]): Promise<SanityPhoto[]>
 
   const docs = await client.fetch<PhotoDoc[]>(PHOTOS_BY_LEGACY_ID_QUERY, { ids });
   return docs.map(toPhoto);
+}
+
+export type SanityShowcaseCard = {
+  slug: string;
+  name: string;
+  category: ProjectCategory;
+  location: string | null;
+  status?: ProjectStatus;
+  image: SanityImageData & { src: string };
+  crop?: { position: string; origin: string };
+};
+
+/** Home "Our projects" showcase cards from Sanity, in drag order (`orderRank`). */
+export async function getShowcase(): Promise<SanityShowcaseCard[]> {
+  "use cache";
+  cacheLife("max");
+  cacheTag("sanity");
+
+  const docs = await client.fetch<
+    {
+      slug: string;
+      name: string;
+      category: ProjectCategory;
+      location: string | null;
+      status: ProjectStatus | null;
+      cropPosition: string | null;
+      cropOrigin: string | null;
+      image: SanityImageData;
+    }[]
+  >(SHOWCASE_QUERY);
+
+  return docs.map((d) => ({
+    slug: d.slug,
+    name: d.name,
+    category: d.category,
+    location: d.location ?? null,
+    ...(d.status ? { status: d.status } : {}),
+    image: { ...d.image, src: d.image.asset.url },
+    ...(d.cropPosition && d.cropOrigin ? { crop: { position: d.cropPosition, origin: d.cropOrigin } } : {}),
+  }));
+}
+
+export type SanityPairShot = {
+  src: string;
+  alt: string;
+  image: SanityImageData;
+  crop?: { position: string; origin: string };
+};
+
+export type SanityDesignRealityPair = {
+  name: string;
+  location: string;
+  design: SanityPairShot;
+  built: SanityPairShot & { label: string };
+};
+
+const WATERMARK_ORIGIN: Record<Exclude<WatermarkCorner, never>, string> = {
+  tl: "100% 100%",
+  tr: "0% 100%",
+  bl: "100% 0%",
+  br: "0% 0%",
+};
+
+/** Design vs Reality pairs from Sanity, in drag order (`orderRank`). */
+export async function getPairs({ homeOnly = false }: { homeOnly?: boolean } = {}): Promise<SanityDesignRealityPair[]> {
+  "use cache";
+  cacheLife("max");
+  cacheTag("sanity");
+
+  const docs = await client.fetch<
+    {
+      name: string;
+      location: string;
+      render: SanityImageData & { watermark?: WatermarkCorner | "none" | null };
+      built: SanityImageData;
+      builtLabel: string;
+    }[]
+  >(PAIRS_QUERY, { homeOnly });
+
+  return docs.map((d) => {
+    const wm = d.render.watermark && d.render.watermark !== "none" ? d.render.watermark : null;
+    return {
+      name: d.name,
+      location: d.location,
+      design: {
+        src: d.render.asset.url,
+        alt: d.render.alt,
+        image: d.render,
+        ...(wm ? { crop: { position: "50% 50%", origin: WATERMARK_ORIGIN[wm] } } : {}),
+      },
+      built: {
+        label: d.builtLabel,
+        src: d.built.asset.url,
+        alt: d.built.alt,
+        image: d.built,
+      },
+    };
+  });
+}
+
+export type SanityProject = {
+  slug: string;
+  name: string;
+  category: string;
+  location: string;
+  status?: ProjectStatus;
+  services: string[] | null;
+  description: string[];
+  photos: SanityPhoto[];
+  estimateType: string;
+  pair?: {
+    design: SanityPhoto;
+    built: SanityPhoto;
+    builtLabel: string;
+  };
+};
+
+type ProjectDoc = {
+  slug: string;
+  name: string;
+  category: string;
+  location: string;
+  status: ProjectStatus | null;
+  services: string[] | null;
+  description: string[] | null;
+  photos: PhotoDoc[] | null;
+  estimateType: string;
+  pair: { design: PhotoDoc; built: PhotoDoc; builtLabel: string } | null;
+};
+
+function toProject(d: ProjectDoc): SanityProject {
+  return {
+    slug: d.slug,
+    name: d.name,
+    category: d.category,
+    location: d.location,
+    ...(d.status ? { status: d.status } : {}),
+    services: d.services?.length ? d.services : null,
+    description: d.description ?? [],
+    photos: (d.photos ?? []).map(toPhoto),
+    estimateType: d.estimateType,
+    ...(d.pair
+      ? {
+          pair: {
+            design: toPhoto(d.pair.design),
+            built: toPhoto(d.pair.built),
+            builtLabel: d.pair.builtLabel,
+          },
+        }
+      : {}),
+  };
+}
+
+/** All flagship projects from Sanity, in drag order (`orderRank`). */
+export async function getProjects(): Promise<SanityProject[]> {
+  "use cache";
+  cacheLife("max");
+  cacheTag("sanity");
+
+  const docs = await client.fetch<ProjectDoc[]>(PROJECTS_QUERY);
+  return docs.map(toProject);
+}
+
+/** One flagship project by slug from Sanity, or `null` when not found. */
+export async function getProject(slug: string): Promise<SanityProject | null> {
+  "use cache";
+  cacheLife("max");
+  cacheTag("sanity");
+
+  const doc = await client.fetch<ProjectDoc | null>(PROJECT_BY_SLUG_QUERY, { slug });
+  return doc ? toProject(doc) : null;
 }

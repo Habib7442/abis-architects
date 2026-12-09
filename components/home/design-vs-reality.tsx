@@ -6,7 +6,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/chip";
 import { getHomeContent } from "@/lib/content/home";
-import { getSite } from "@/sanity/lib/queries";
+import { getPairs, getSite } from "@/sanity/lib/queries";
 import { cn } from "@/lib/utils";
 
 const item = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -17,7 +17,8 @@ const item = (i: number) => ({ "--i": i }) as CSSProperties;
  */
 /** `showViewAll={false}` on /projects itself (the button would link to the same page). */
 export async function DesignVsReality({ showViewAll = true, className }: { showViewAll?: boolean; className?: string }) {
-  const c = getHomeContent(await getSite()).designVsReality;
+  const [site, pairs] = await Promise.all([getSite(), getPairs({ homeOnly: showViewAll })]);
+  const c = getHomeContent(site).designVsReality;
   return (
     <section data-theme="dark" aria-labelledby="design-vs-reality-title" className={cn("bg-night py-16 text-white lg:py-24", className)}>
       <div className="mx-auto max-w-[1320px] px-(--pad)">
@@ -40,7 +41,7 @@ export async function DesignVsReality({ showViewAll = true, className }: { showV
           </p>
         </Reveal>
 
-        <ValidationPairs pairs={c.pairs} designLabel={c.designLabel} />
+        <ValidationPairs pairs={pairs} designLabel={c.designLabel} />
 
         <Reveal className="mt-16 flex flex-col items-center gap-6 text-center lg:mt-20">
           <p className="reveal-item flex max-w-[52ch] items-start gap-3 text-left text-base leading-[1.6] text-mist sm:items-center">
